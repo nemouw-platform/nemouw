@@ -10,17 +10,12 @@ export interface Contact {
   phone: string | null
 }
 
-/** The page's main actions: chat on WhatsApp, and call when there is a number */
-export function ContactActions({
-  contact,
-  tone,
-}: {
-  contact: Contact
-  /** "brand": on the purple hero; "accent": on the green call to action */
-  tone: "brand" | "accent"
-}) {
+/**
+ * The page's main actions, on a colored block (the hero, the call to
+ * action): chat on WhatsApp, and call when there is a number
+ */
+export function ContactActions({ contact }: { contact: Contact }) {
   const t = useTranslations("PublicProfile.contact")
-  const onBrand = tone === "brand"
 
   return (
     <div className="flex flex-wrap gap-3">
@@ -29,7 +24,7 @@ export function ContactActions({
           href={whatsappLink(contact.whatsapp)}
           target="_blank"
           rel="noopener noreferrer"
-          tone={onBrand ? "light" : "ink"}
+          tone="light"
         >
           <MessageCircleIcon aria-hidden />
           {t("whatsapp")}
@@ -38,7 +33,7 @@ export function ContactActions({
       {contact.phone && (
         <PillLink
           href={telLink(contact.phone)}
-          tone={onBrand || contact.whatsapp ? "ghost" : "ink"}
+          tone={contact.whatsapp ? "ghost" : "light"}
         >
           <PhoneIcon aria-hidden />
           {t("call")}

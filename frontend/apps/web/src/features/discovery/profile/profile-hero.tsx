@@ -57,7 +57,7 @@ export function ProfileHero({
             </p>
           )}
         </div>
-        <ContactActions contact={contact} tone="brand" />
+        <ContactActions contact={contact} />
       </div>
 
       <ProfileImages profile={profile} name={name} />
@@ -90,7 +90,7 @@ function ProfileImages({
       <div className="relative mx-auto aspect-square w-full max-w-56 sm:max-w-sm">
         <div
           aria-hidden
-          className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] bg-brand-accent rtl:-translate-x-4"
+          className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] bg-highlight rtl:-translate-x-4"
         />
         <div className="relative flex size-full items-center justify-center overflow-hidden rounded-[2.5rem] bg-secondary">
           {photo}

@@ -33,14 +33,12 @@ export function ProfileAbout({
         </Block>
       )}
       {conditions.length > 0 && (
-        <Block tone="accent" className="flex flex-col gap-5">
+        <Block tone="highlight" className="flex flex-col gap-5">
           <Display>{t("conditions")}</Display>
           <ul className="flex flex-wrap gap-2">
             {conditions.map((condition) => (
               <li key={condition}>
-                <Pill className="bg-white/70 text-brand-accent-foreground">
-                  {condition}
-                </Pill>
+                <Pill className="bg-white text-brand">{condition}</Pill>
               </li>
             ))}
           </ul>

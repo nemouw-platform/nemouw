@@ -1,21 +1,25 @@
 import type { SpecialistPublicProfile } from "@workspace/api"
 import { useFormatter, useLocale, useTranslations } from "next-intl"
 
-import { Display, type BlockTone } from "@/components/public/blocks"
+import {
+  BLOCK_TONES,
+  Display,
+  type BlockTone,
+} from "@/components/public/blocks"
 import { cn } from "@workspace/ui/lib/utils"
 
-const TILE_TONES: Record<BlockTone, string> = {
-  brand: "bg-brand text-brand-foreground",
-  accent: "bg-brand-accent text-brand-accent-foreground",
-  card: "bg-card text-card-foreground",
-  warm: "bg-warm text-foreground",
-  soft: "bg-secondary text-foreground",
-}
 type RangeFormat = Intl.NumberFormat & {
   formatRange(start: number, end: number): string
 }
 
-const TONE_ORDER: BlockTone[] = ["card", "accent", "warm", "soft"]
+/** Wide screens: every fact on one row, however many there are */
+const WIDE_COLUMNS: Record<number, string> = {
+  1: "lg:grid-cols-1",
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+}
+const TONE_ORDER: BlockTone[] = ["card", "highlight", "warm", "soft"]
 
 /** The numbers a patient checks first, as big tiles: experience, ages, price, language */
 export function ProfileFacts({
@@ -85,13 +89,19 @@ export function ProfileFacts({
   if (facts.length === 0) return null
 
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <dl
+      className={cn(
+        // Phones: two a row, a lone last tile spans both
+        "grid grid-cols-2 gap-3 sm:gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1",
+        WIDE_COLUMNS[facts.length]
+      )}
+    >
       {facts.map((fact, index) => (
         <div
           key={fact.label}
           className={cn(
             "flex min-h-36 flex-col justify-between gap-4 rounded-[2rem] p-6",
-            TILE_TONES[TONE_ORDER[index % TONE_ORDER.length]!]
+            BLOCK_TONES[TONE_ORDER[index % TONE_ORDER.length]!]
           )}
         >
           <dt className="text-sm font-medium opacity-75">{fact.label}</dt>

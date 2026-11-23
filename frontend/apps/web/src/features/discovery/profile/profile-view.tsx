@@ -69,7 +69,7 @@ export async function ProfileView({
       <ProfileCredentials credentials={profile.credentials ?? []} />
       {hasContact && (
         <Block
-          tone="accent"
+          tone="highlight"
           className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between"
         >
           <div className="flex max-w-xl flex-col gap-3">
@@ -80,7 +80,7 @@ export async function ProfileView({
               {t("cta.description", { name: fullName(profile) })}
             </p>
           </div>
-          <ContactActions contact={contact} tone="accent" />
+          <ContactActions contact={contact} />
         </Block>
       )}
       <StickyContactBar contact={contact} />

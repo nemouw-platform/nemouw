@@ -6,11 +6,11 @@ import { cn } from "@workspace/ui/lib/utils"
  * Pages are built from these so they all share it.
  */
 
-const BLOCK_TONES = {
+export const BLOCK_TONES = {
   /** The logo purple, white text: the one block a page leads with */
   brand: "bg-brand text-brand-foreground",
-  /** The leaf green, dark text: calls to action, highlights */
-  accent: "bg-brand-accent text-brand-accent-foreground",
+  /** The secondary violet, white text: calls to action, highlights */
+  highlight: "bg-highlight text-highlight-foreground",
   /** White (dark gray in dark mode): content */
   card: "bg-card text-card-foreground",
   /** Warm off-white: quiet facts */
@@ -84,13 +84,11 @@ export function Pill({ className, ...props }: React.ComponentProps<"span">) {
 }
 
 const PILL_BUTTON_TONES = {
-  /** White on a brand block */
+  /** White, on a colored block */
   light: "bg-white text-brand hover:bg-white/90",
   /** Near-black: on the page */
   dark: "bg-foreground text-background hover:bg-foreground/85",
-  /** Dark green: on the green block, in either theme */
-  ink: "bg-brand-accent-foreground text-white hover:bg-brand-accent-foreground/85",
-  /** Outlined, for the second action on a brand block */
+  /** Outlined, for the second action on a colored block */
   ghost: "ring-2 ring-current/35 hover:bg-white/10",
 } as const
 
