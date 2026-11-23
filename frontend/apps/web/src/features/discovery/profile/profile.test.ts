@@ -4,9 +4,37 @@ import {
   formatClock,
   fullName,
   mapsLink,
+  readUsername,
   telLink,
   whatsappLink,
 } from "@/features/discovery/profile/profile"
+
+describe("readUsername", () => {
+  it("takes a plain username as it is", () => {
+    expect(readUsername("rana.h")).toEqual({
+      username: "rana.h",
+      canonical: true,
+    })
+  })
+
+  it.each([
+    ["the @ shown on the site", "@rana.h"],
+    ["an encoded @", "%40rana.h"],
+    ["capitals", "Rana.H"],
+  ])("rewrites %s to the plain username", (_, segment) => {
+    expect(readUsername(segment)).toEqual({
+      username: "rana.h",
+      canonical: false,
+    })
+  })
+
+  it.each(["ab", "rana h", "%E0%A4%A", "a".repeat(31), "@"])(
+    "refuses %s",
+    (segment) => {
+      expect(readUsername(segment)).toBeNull()
+    }
+  )
+})
 
 describe("profile helpers", () => {
   it("joins the name parts it has", () => {

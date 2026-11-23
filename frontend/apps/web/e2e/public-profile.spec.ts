@@ -61,6 +61,10 @@ test.describe("public profile", () => {
       page.getByText("Verified by Lebanese Syndicate of Speech Therapists")
     ).toBeVisible()
 
+    // The "@username" people copy from the site leads to the same page
+    await page.goto(`/en/specialists/@${username}`)
+    await expect(page).toHaveURL(new RegExp(`/en/specialists/${username}$`))
+
     // Reaching them
     await expect(
       page.getByRole("link", { name: "Message on WhatsApp" }).first()
@@ -70,6 +74,12 @@ test.describe("public profile", () => {
   test("an unknown username shows not found, kept out of search engines", async ({
     page,
   }) => {
+    // Something that cannot be a username never reaches the backend
+    await page.goto("/en/specialists/rana%20h")
+    await expect(
+      page.getByRole("heading", { name: "We couldn't find this specialist" })
+    ).toBeVisible()
+
     await letRateLimitRefill(page)
     // The page streams, so the status stays 200; Next marks it noindex
     await page.goto("/en/specialists/no-such-person-here")

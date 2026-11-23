@@ -1,5 +1,28 @@
 import type { SpecialistLocation } from "@workspace/api"
 
+/** The backend's username rule (stored lowercase) */
+const USERNAME = /^[a-z0-9._-]{3,30}$/
+
+/**
+ * The username in a profile URL, as the backend stores it: decoded, without
+ * the "@" people copy from the site ("@rana.h" is shown everywhere), and
+ * lowercase. `canonical` is false when the URL should be rewritten to it.
+ * Null when it cannot be a username at all.
+ */
+export function readUsername(
+  segment: string
+): { username: string; canonical: boolean } | null {
+  let decoded = segment
+  try {
+    decoded = decodeURIComponent(segment)
+  } catch {
+    // A stray "%": keep it as typed, and let the rule below refuse it
+  }
+  const username = decoded.trim().replace(/^@/, "").toLowerCase()
+  if (!USERNAME.test(username)) return null
+  return { username, canonical: username === decoded }
+}
+
 /** "Omar Antar" */
 export function fullName(person: {
   first_name?: string
