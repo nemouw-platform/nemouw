@@ -31,7 +31,12 @@ test.describe("syndicate", () => {
 
     // The queue: the new specialist waits, with one credential to review
     const row = page.getByRole("link", { name: new RegExp(`@${username}`) })
-    await expect(row).toContainText("1 credential to review")
+    // The queue fetches each specialist's profile, under the rate limit, and
+    // every run adds specialists: give it time until the backend sends them
+    // with the queue (asked of the backend team)
+    await expect(row).toContainText("1 credential to review", {
+      timeout: 30_000,
+    })
     await row.click()
     await expect(page).toHaveURL(/\/en\/syndicate\/specialist\?id=/)
     // The page shown: Next keeps visited ones in the DOM, hidden

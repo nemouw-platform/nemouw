@@ -65,3 +65,10 @@ export type WeekDay = Schemas["WeekDay"]
 export type SpecialistAvailability = Schemas["SpecialistAvailability"]
 export type SpecialistAvailabilityWriteRequest =
   Schemas["SpecialistAvailabilityWriteRequest"]
+
+/** A specialty (speech therapy, ...), named in each locale like a condition */
+export type Specialty = Schemas["Specialty"]
+/** What anyone sees of a verified specialist, in the locale asked for */
+export type SpecialistPublicProfile = Schemas["SpecialistPublicProfile"]
+/** A verified, unexpired credential, with the syndicate that verified it */
+export type PublicCredential = Schemas["PublicCredential"]

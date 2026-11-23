@@ -1,16 +1,11 @@
 import type { Condition } from "@workspace/api"
 
+import { localizedLabel } from "@/lib/localized-label"
 import { includesFolded } from "@/lib/search"
 
 /** A condition's name in the page's language, else in English */
 export function conditionLabel(condition: Condition, locale: string): string {
-  const translated =
-    locale === "fr"
-      ? condition.label_fr
-      : locale === "ar"
-        ? condition.label_ar
-        : undefined
-  return translated || condition.label || condition.name || ""
+  return localizedLabel(condition, locale)
 }
 
 /** The conditions in the order that language sorts their names */
