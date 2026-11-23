@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getTranslations } from "next-intl/server"
+import NextTopLoader from "nextjs-toploader"
 
 import "@workspace/ui/globals.css"
 import { localeDirection } from "@workspace/i18n"
@@ -36,6 +37,14 @@ export default async function LocaleLayout({
       className={cn("font-sans antialiased", fontClassNames(locale))}
     >
       <body>
+        {/* A thin bar across the top while a link's page loads; the
+            theme's primary, so it follows light and dark mode */}
+        <NextTopLoader
+          color="var(--primary)"
+          height={3}
+          showSpinner={false}
+          shadow={false}
+        />
         <NextIntlClientProvider>
           <ThemeProvider>{children}</ThemeProvider>
         </NextIntlClientProvider>
