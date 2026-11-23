@@ -717,5 +717,44 @@
       "saving": "Enregistrement…",
       "saved": "Enregistré"
     }
+  },
+  "PublicProfile": {
+    "metaDescription": "{name}, {specialty}. Profil vérifié par son syndicat sur Nemouw.",
+    "verified": "Profil vérifié",
+    "contact": {
+      "whatsapp": "Écrire sur WhatsApp",
+      "call": "Appeler"
+    },
+    "facts": {
+      "experience": "{count, plural, one {An d'expérience} other {Ans d'expérience}}",
+      "ages": "Âges pris en charge",
+      "price": "Par séance",
+      "language": "Parle",
+      "from": "Dès {value}",
+      "upTo": "Jusqu'à {value}"
+    },
+    "about": "À propos de {name}",
+    "conditions": "Troubles pris en charge",
+    "credentials": {
+      "title": "Justificatifs vérifiés",
+      "verifiedBy": "Vérifié par {syndicate}"
+    },
+    "places": {
+      "title": "Où et quand",
+      "main": "Principal",
+      "hours": "Horaires",
+      "closed": "Fermé",
+      "directions": "Itinéraire",
+      "elsewhere": "Autres horaires"
+    },
+    "cta": {
+      "title": "Envie d'échanger avec {name} ?",
+      "description": "Écrivez à {name} pour poser une question ou réserver une première séance."
+    },
+    "notFound": {
+      "title": "Ce spécialiste est introuvable",
+      "description": "Le lien est peut-être mal saisi, ou ce profil n'est plus public.",
+      "backHome": "Retour à l'accueil"
+    }
   }
 }
