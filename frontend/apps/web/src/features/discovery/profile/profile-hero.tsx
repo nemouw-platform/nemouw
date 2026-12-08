@@ -3,6 +3,7 @@ import { BadgeCheckIcon, UserRoundIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Block, Display, Pill } from "@/components/public/blocks"
+import { LeafMark } from "@/components/public/leaf-mark"
 import {
   ContactActions,
   type Contact,
@@ -92,12 +93,9 @@ export function ProfileHero({
   )
 }
 
-/** Faint rings in the far corner, echoing the logo's curves */
+/** The logo's leaves, large and faint, rising from the far corner */
 function Decoration() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute -end-28 -bottom-44 size-96 rounded-full border-[3.5rem] border-white/5" />
-      <div className="absolute -end-10 -bottom-20 size-56 rounded-full bg-white/4" />
-    </div>
+    <LeafMark className="pointer-events-none absolute -end-6 -bottom-12 h-72 text-white/[0.07] sm:-end-4 sm:-bottom-16 sm:h-96 rtl:-scale-x-100" />
   )
 }
