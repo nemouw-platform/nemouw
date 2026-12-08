@@ -21,6 +21,10 @@ interface TextFieldProps {
   error?: FieldError
   autoFocus?: boolean
   disabled?: boolean
+  /** Shown and selectable, not editable (e.g. once verified) */
+  readOnly?: boolean
+  /** Replaces the field's usual hint, e.g. why it is locked */
+  description?: React.ReactNode
 }
 
 /** The public username: Latin, as it becomes the profile's link */

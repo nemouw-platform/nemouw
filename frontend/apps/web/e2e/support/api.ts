@@ -37,3 +37,13 @@ export async function callApi<T = unknown>(
     return (text ? JSON.parse(text) : undefined) as T
   }
 }
+
+/**
+ * Waits for the backend's per-IP rate limit (about 5 requests a second) to
+ * refill after a burst of setup calls. The Next server shares it (same
+ * machine), and logins are never retried, so pages and sign-ins that follow
+ * the setup would otherwise fail with "Too many attempts".
+ */
+export function letRateLimitRefill(page: Page) {
+  return page.waitForTimeout(3000)
+}

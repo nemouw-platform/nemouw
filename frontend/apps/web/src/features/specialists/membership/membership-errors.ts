@@ -14,6 +14,8 @@ export type MembershipFailure =
   | { kind: "memberNumberTaken" }
   /** The syndicate cannot change once the profile is verified */
   | { kind: "syndicateLocked" }
+  /** Nor can the member number */
+  | { kind: "memberNumberLocked" }
   /** Onboarding was already done, e.g. in another tab */
   | { kind: "alreadyOnboarded" }
   | { kind: "general" }
@@ -22,6 +24,7 @@ const BY_CODE: Partial<Record<string, MembershipFailure>> = {
   USERNAME_TAKEN: { kind: "usernameTaken" },
   MEMBER_NUMBER_TAKEN: { kind: "memberNumberTaken" },
   SYNDICATE_LOCKED: { kind: "syndicateLocked" },
+  MEMBER_NUMBER_LOCKED: { kind: "memberNumberLocked" },
   PROFILE_ALREADY_EXISTS: { kind: "alreadyOnboarded" },
 }
 

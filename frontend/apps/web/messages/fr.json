@@ -255,7 +255,8 @@
       "usernameTaken": "Ce nom d'utilisateur est déjà pris. Essayez-en un autre.",
       "usernameUnavailable": "Ce nom d'utilisateur n'est pas disponible. Essayez-en un autre.",
       "memberNumberTaken": "Ce numéro d'adhérent est déjà enregistré auprès de ce syndicat.",
-      "syndicateLocked": "Votre syndicat a vérifié votre profil : votre syndicat ne peut plus changer. Contactez le support Nemouw s'il est erroné."
+      "syndicateLocked": "Votre syndicat a vérifié votre profil : votre syndicat ne peut plus changer. Contactez le support Nemouw s'il est erroné.",
+      "memberNumberLocked": "Votre syndicat a vérifié votre profil : votre numéro de membre ne peut plus changer. Contactez le support Nemouw s'il est erroné."
     }
   },
   "Dashboard": {
@@ -569,6 +570,7 @@
     "membership": {
       "title": "Adhésion au syndicat",
       "description": "Votre syndicat s'en sert pour vérifier vos titres.",
+      "lockedDescription": "Votre syndicat vous a vérifié avec ces informations : elles ne peuvent plus changer. Contactez le support Nemouw en cas d'erreur.",
       "locked": "Verrouillé : votre syndicat a vérifié votre profil.",
       "save": "Enregistrer l'adhésion",
       "saving": "Enregistrement…",
