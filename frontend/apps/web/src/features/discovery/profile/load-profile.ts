@@ -24,18 +24,3 @@ export async function loadPublicProfile(
     throw error
   }
 }
-
-/** The names a profile shows by id: specialties, conditions, countries */
-export async function loadLookups() {
-  "use cache"
-  cacheLife("hours")
-
-  const [specialties, conditions, countries] = await Promise.all([
-    publicApi.specialties.list(),
-    publicApi.conditions.list(false),
-    publicApi.countries.list(false),
-  ])
-  return { specialties, conditions, countries }
-}
-
-export type Lookups = Awaited<ReturnType<typeof loadLookups>>

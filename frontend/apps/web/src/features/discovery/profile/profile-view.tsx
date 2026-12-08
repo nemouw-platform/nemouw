@@ -3,10 +3,8 @@ import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import type { Contact } from "@/features/discovery/profile/contact-actions"
-import {
-  loadLookups,
-  loadPublicProfile,
-} from "@/features/discovery/profile/load-profile"
+import { loadLookups } from "@/features/discovery/load-lookups"
+import { loadPublicProfile } from "@/features/discovery/profile/load-profile"
 import {
   ProfileAbout,
   ProfileCredentials,
