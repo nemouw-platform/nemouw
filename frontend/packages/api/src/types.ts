@@ -72,3 +72,6 @@ export type Specialty = Schemas["Specialty"]
 export type SpecialistPublicProfile = Schemas["SpecialistPublicProfile"]
 /** A verified, unexpired credential, with the syndicate that verified it */
 export type PublicCredential = Schemas["PublicCredential"]
+/** One specialist in search results, with the one location that matched */
+export type SpecialistSearchResult = Schemas["SpecialistSearchResult"]
+export type SpecialistSearchPage = Schemas["SpecialistSearchPage"]

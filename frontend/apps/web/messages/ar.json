@@ -761,5 +761,80 @@
       "action": "مشاركة",
       "copied": "تم نسخ الرابط"
     }
+  },
+  "Search": {
+    "metaTitle": "ابحث عن أخصائي",
+    "title": "ابحث عن أخصائي",
+    "description": "أخصائيو النطق والعلاج الوظيفي والعلاج النفسي الحركي والتربية المختصة وغيرهم، وكلهم موثّقون من نقاباتهم.",
+    "bar": {
+      "query": "عمّ تبحث؟",
+      "queryPlaceholder": "حالة، اسم أو اختصاص",
+      "location": "أين؟",
+      "locationPlaceholder": "المدينة أو المنطقة",
+      "submit": "بحث",
+      "nearMe": "بالقرب مني",
+      "nearYou": "بالقرب منك",
+      "clearNear": "إيقاف البحث بالقرب منك",
+      "locateUnavailable": "لا يستطيع هذا المتصفح تحديد موقعك. اكتب اسم مدينة بدلًا من ذلك.",
+      "locateDenied": "تعذّر الحصول على موقعك. اسمح به في المتصفح أو اكتب اسم مدينة."
+    },
+    "filters": {
+      "label": "عوامل التصفية",
+      "all": "كل عوامل التصفية",
+      "allCount": "كل عوامل التصفية ({count})",
+      "allTitle": "كل عوامل التصفية",
+      "clear": "مسح",
+      "clearAll": "مسح الكل",
+      "show": "عرض النتائج",
+      "conditions": "الحالة",
+      "specialty": "الاختصاص",
+      "availability": "المواعيد",
+      "age": "العمر",
+      "price": "السعر",
+      "language": "اللغة",
+      "gender": "الجنس",
+      "experience": "الخبرة",
+      "conditionsSearch": "ابحث عن حالة",
+      "conditionsNone": "لا توجد حالة مطابقة.",
+      "days": "الأيام",
+      "from": "من",
+      "to": "حتى",
+      "ageHint": "فقط الأخصائيون الذين يعالجون هذا العمر.",
+      "agePlaceholder": "مثلًا 6",
+      "agePill": "العمر {age}",
+      "upTo": "حتى {price}",
+      "female": "أنثى",
+      "male": "ذكر",
+      "atLeastYears": "{count, plural, one {سنة واحدة فأكثر} two {سنتان فأكثر} few {# سنوات فأكثر} many {# سنة فأكثر} other {# سنة فأكثر}}",
+      "andMore": "{first} +{count}"
+    },
+    "sort": {
+      "label": "الترتيب",
+      "recommended": "المقترَح",
+      "distance": "الأقرب",
+      "experience": "الأكثر خبرة",
+      "price": "الأقل سعرًا"
+    },
+    "results": {
+      "count": "{count, plural, =0 {لا يوجد أخصائيون} one {أخصائي واحد} two {أخصائيان} few {# أخصائيين} many {# أخصائيًا} other {# أخصائي}}",
+      "emptyTitle": "لا نتائج مطابقة حاليًا",
+      "emptyDescription": "جرّب عوامل تصفية أقل، أو مدينة أخرى، أو كلمات مختلفة.",
+      "startOver": "ابدأ بحثًا جديدًا"
+    },
+    "result": {
+      "verified": "ملف موثّق",
+      "distance": "على بعد {km} كم",
+      "years": "{count, plural, one {سنة خبرة واحدة} two {سنتا خبرة} few {# سنوات خبرة} many {# سنة خبرة} other {# سنة خبرة}}",
+      "ages": "الأعمار {ages}",
+      "moreConditions": "+{count}",
+      "perSession": "للجلسة",
+      "viewProfile": "عرض الملف"
+    },
+    "pagination": {
+      "label": "صفحات النتائج",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "page": "الصفحة {page}"
+    }
   }
 }

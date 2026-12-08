@@ -761,5 +761,80 @@
       "action": "Partager",
       "copied": "Lien copié"
     }
+  },
+  "Search": {
+    "metaTitle": "Trouver un spécialiste",
+    "title": "Trouver un spécialiste",
+    "description": "Orthophonistes, ergothérapeutes, psychomotriciens, éducateurs spécialisés et plus, tous vérifiés par leur syndicat.",
+    "bar": {
+      "query": "Que cherchez-vous ?",
+      "queryPlaceholder": "Un trouble, un nom ou une spécialité",
+      "location": "Où ?",
+      "locationPlaceholder": "Ville ou quartier",
+      "submit": "Rechercher",
+      "nearMe": "Près de moi",
+      "nearYou": "Près de vous",
+      "clearNear": "Ne plus chercher près de vous",
+      "locateUnavailable": "Ce navigateur ne peut pas vous localiser. Saisissez plutôt une ville.",
+      "locateDenied": "Impossible d'obtenir votre position. Autorisez-la dans votre navigateur ou saisissez une ville."
+    },
+    "filters": {
+      "label": "Filtres",
+      "all": "Tous les filtres",
+      "allCount": "Tous les filtres ({count})",
+      "allTitle": "Tous les filtres",
+      "clear": "Effacer",
+      "clearAll": "Tout effacer",
+      "show": "Voir les résultats",
+      "conditions": "Trouble",
+      "specialty": "Spécialité",
+      "availability": "Disponibilité",
+      "age": "Âge",
+      "price": "Prix",
+      "language": "Langue",
+      "gender": "Genre",
+      "experience": "Expérience",
+      "conditionsSearch": "Chercher un trouble",
+      "conditionsNone": "Aucun trouble ne correspond.",
+      "days": "Jours",
+      "from": "De",
+      "to": "Jusqu'à",
+      "ageHint": "Seulement les spécialistes qui prennent en charge cet âge.",
+      "agePlaceholder": "ex. 6",
+      "agePill": "{age} ans",
+      "upTo": "Jusqu'à {price}",
+      "female": "Femme",
+      "male": "Homme",
+      "atLeastYears": "{count, plural, one {# an et +} other {# ans et +}}",
+      "andMore": "{first} +{count}"
+    },
+    "sort": {
+      "label": "Trier par",
+      "recommended": "Recommandés",
+      "distance": "Les plus proches",
+      "experience": "Les plus expérimentés",
+      "price": "Prix le plus bas"
+    },
+    "results": {
+      "count": "{count, plural, =0 {Aucun spécialiste} one {# spécialiste} other {# spécialistes}}",
+      "emptyTitle": "Personne ne correspond pour l'instant",
+      "emptyDescription": "Essayez moins de filtres, une autre ville ou d'autres mots.",
+      "startOver": "Nouvelle recherche"
+    },
+    "result": {
+      "verified": "Profil vérifié",
+      "distance": "à {km} km",
+      "years": "{count, plural, one {# an d'expérience} other {# ans d'expérience}}",
+      "ages": "{ages} ans",
+      "moreConditions": "+{count}",
+      "perSession": "par séance",
+      "viewProfile": "Voir le profil"
+    },
+    "pagination": {
+      "label": "Pages de résultats",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {page}"
+    }
   }
 }
