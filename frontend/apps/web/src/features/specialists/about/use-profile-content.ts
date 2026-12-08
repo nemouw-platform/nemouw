@@ -16,7 +16,7 @@ function byLocale(rows: SpecialistProfileResponse[]): ContentByLocale {
 
 /**
  * The specialist's public text in each language, loaded once. `replace` swaps
- * in what a save returned.
+ * in what a save returned; `remove` drops a language that was deleted.
  */
 export function useProfileContent() {
   const [content, setContent] = React.useState<ContentByLocale>({})
@@ -30,5 +30,13 @@ export function useProfileContent() {
     setContent((current) => ({ ...current, [row.locale_code!]: row }))
   }, [])
 
-  return { content, isLoading, failed, error, retry, replace }
+  const remove = React.useCallback((locale: ApiLocale) => {
+    setContent((current) => {
+      const next = { ...current }
+      delete next[locale]
+      return next
+    })
+  }, [])
+
+  return { content, isLoading, failed, error, retry, replace, remove }
 }

@@ -5,6 +5,7 @@ import {
   asPrimaryRequest,
   createLocationSchema,
   toLocationRequest,
+  splitCoordinates,
   toLocationValues,
   type LocationValues,
 } from "@/features/specialists/locations/location-schema"
@@ -14,6 +15,7 @@ const t = ((key: string, values?: object) =>
   values ? `${key} ${JSON.stringify(values)}` : key) as FormErrorsTranslator
 const schema = createLocationSchema({ country: "Country", city: "City" }, t, {
   phoneFormat: "phoneFormat",
+  coordinatesPair: "coordinatesPair",
 })
 
 const saved: SpecialistLocation = {
@@ -49,6 +51,70 @@ describe("createLocationSchema", () => {
     expect(issues({ city: "Beirut", phone: "+9611" })).toEqual({
       phone: "phoneFormat",
     })
+  })
+})
+
+describe("coordinates", () => {
+  const values: LocationValues = toLocationValues(undefined, "lb")
+  const issues = (change: Partial<LocationValues>) => {
+    const result = schema.safeParse({ ...values, city: "Beirut", ...change })
+    return result.success
+      ? {}
+      : Object.fromEntries(
+          result.error.issues.map((i) => [i.path[0], i.message])
+        )
+  }
+
+  it("are optional, but come as a pair", () => {
+    expect(issues({})).toEqual({})
+    expect(issues({ latitude: "33.89" })).toEqual({
+      longitude: "coordinatesPair",
+    })
+    expect(issues({ longitude: "35.5" })).toEqual({
+      latitude: "coordinatesPair",
+    })
+  })
+
+  it("stay on the globe", () => {
+    expect(issues({ latitude: "91", longitude: "35" })).toHaveProperty(
+      "latitude"
+    )
+    expect(issues({ latitude: "33", longitude: "-181" })).toHaveProperty(
+      "longitude"
+    )
+    expect(issues({ latitude: "abc", longitude: "35" })).toHaveProperty(
+      "latitude"
+    )
+    expect(issues({ latitude: "-33,89", longitude: "35.5" })).toEqual({})
+  })
+
+  it("are sent as numbers, rounded to 6 decimals, and cleared when empty", () => {
+    const pinned = toLocationRequest({
+      ...toLocationValues(saved, "x"),
+      latitude: "33.89412345",
+      longitude: "35,5",
+    })
+    expect(pinned).toMatchObject({ latitude: 33.894123, longitude: 35.5 })
+    // A full replacement: left out means cleared
+    expect(toLocationRequest(toLocationValues(saved, "x"))).not.toHaveProperty(
+      "latitude"
+    )
+    expect(
+      toLocationValues({ ...saved, latitude: 33.9, longitude: 35.5 }, "x")
+    ).toMatchObject({ latitude: "33.9", longitude: "35.5" })
+  })
+
+  it("split from a pasted Google Maps pair", () => {
+    expect(splitCoordinates("33.89381, 35.50178")).toEqual({
+      latitude: "33.89381",
+      longitude: "35.50178",
+    })
+    expect(splitCoordinates("(33.9,-35.5)")).toEqual({
+      latitude: "33.9",
+      longitude: "-35.5",
+    })
+    expect(splitCoordinates("33.9")).toBeNull()
+    expect(splitCoordinates("Hamra Street")).toBeNull()
   })
 })
 
