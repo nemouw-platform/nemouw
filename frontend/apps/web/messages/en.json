@@ -255,7 +255,8 @@
       "usernameTaken": "This username is taken. Try another.",
       "usernameUnavailable": "This username isn't available. Try another.",
       "memberNumberTaken": "This member number is already registered with this syndicate.",
-      "syndicateLocked": "Your syndicate verified your profile, so your syndicate can't change any more. Contact Nemouw support if it is wrong."
+      "syndicateLocked": "Your syndicate verified your profile, so your syndicate can't change any more. Contact Nemouw support if it is wrong.",
+      "memberNumberLocked": "Your syndicate verified your profile, so your member number can't change any more. Contact Nemouw support if it is wrong."
     }
   },
   "Dashboard": {
@@ -569,6 +570,7 @@
     "membership": {
       "title": "Syndicate membership",
       "description": "Your syndicate uses these to verify your credentials.",
+      "lockedDescription": "Your syndicate verified you with these details, so they can't change any more. Contact Nemouw support if something is wrong.",
       "locked": "Locked: your syndicate has verified your profile.",
       "save": "Save membership",
       "saving": "Saving…",

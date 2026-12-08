@@ -17,6 +17,7 @@ describe("classifyMembershipError", () => {
     [apiError(409, "USERNAME_TAKEN"), "usernameTaken"],
     [apiError(409, "MEMBER_NUMBER_TAKEN"), "memberNumberTaken"],
     [apiError(409, "SYNDICATE_LOCKED"), "syndicateLocked"],
+    [apiError(409, "MEMBER_NUMBER_LOCKED"), "memberNumberLocked"],
     [apiError(409, "PROFILE_ALREADY_EXISTS"), "alreadyOnboarded"],
   ] as const)("maps %s to %s", (error, kind) => {
     expect(classify(error)).toEqual({ kind })

@@ -20,8 +20,8 @@ import { useMembershipErrors } from "@/features/specialists/membership/use-membe
 
 /**
  * Changes the syndicate and member number. Once the syndicate has verified
- * the profile it is locked (the backend refuses: SYNDICATE_LOCKED); the
- * member number can still be corrected.
+ * the profile both are locked (the backend refuses: SYNDICATE_LOCKED,
+ * MEMBER_NUMBER_LOCKED), so the form only shows them.
  */
 export function MembershipForm() {
   const t = useTranslations("Settings.membership")
@@ -66,22 +66,31 @@ export function MembershipForm() {
     onError: membershipErrors,
   })
   const { errors } = form.formState
+  const lockNote = locked && (
+    <span className="flex items-center gap-1.5">
+      <LockIcon aria-hidden className="size-3.5" />
+      {t("locked")}
+    </span>
+  )
 
   return (
     <FormCard
       title={t("title")}
-      description={t("description")}
+      description={locked ? t("lockedDescription") : t("description")}
       onSubmit={submit}
       formError={formError}
       savedMessage={saved && t("saved")}
       submit={
-        <SubmitButton
-          pending={isPending}
-          pendingLabel={t("saving")}
-          size="default"
-        >
-          {t("save")}
-        </SubmitButton>
+        // Nothing can change once verified: no button
+        !locked && (
+          <SubmitButton
+            pending={isPending}
+            pendingLabel={t("saving")}
+            size="default"
+          >
+            {t("save")}
+          </SubmitButton>
+        )
       }
     >
       <SyndicateField
@@ -89,18 +98,14 @@ export function MembershipForm() {
         control={form.control}
         error={errors.syndicate_id}
         disabled={locked}
-        description={
-          locked && (
-            <span className="flex items-center gap-1.5">
-              <LockIcon aria-hidden className="size-3.5" />
-              {t("locked")}
-            </span>
-          )
-        }
+        description={lockNote}
       />
       <MemberNumberField
         registration={form.register("syndicate_member_number")}
         error={errors.syndicate_member_number}
+        // readOnly, not disabled: the value stays selectable to copy
+        readOnly={locked}
+        {...(lockNote && { description: lockNote })}
       />
     </FormCard>
   )

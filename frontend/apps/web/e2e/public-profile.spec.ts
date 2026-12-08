@@ -1,16 +1,8 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
+import { letRateLimitRefill } from "./support/api"
 import { requireSyndicates } from "./support/onboarding"
 import { verifiedSpecialist } from "./support/public-profile"
-
-/**
- * The Next server renders profiles by calling the backend from this same
- * machine, so it shares the rate limit (about 5 requests a second per IP)
- * that the test's own setup calls just used up: let it refill
- */
-function letRateLimitRefill(page: Page) {
-  return page.waitForTimeout(3000)
-}
 
 test.describe("public profile", () => {
   test.beforeEach(async ({ page }) => requireSyndicates(page))
@@ -18,7 +10,7 @@ test.describe("public profile", () => {
   test("a verified specialist's page shows who they are and how to reach them", async ({
     page,
   }) => {
-    const username = await verifiedSpecialist(page)
+    const { username } = await verifiedSpecialist(page)
     // Anyone can see it: no session needed
     await page.context().clearCookies()
     await letRateLimitRefill(page)

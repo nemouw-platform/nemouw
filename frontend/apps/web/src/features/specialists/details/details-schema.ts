@@ -31,9 +31,9 @@ export const PRIMARY_LANGUAGES = [
   "fr",
 ] as const satisfies readonly ApiLocale[]
 
-// Sanity caps (the backend only asks for 0 or more)
-const MAX_YEARS_OF_EXPERIENCE = 70
-const MAX_AGE = 120
+/** The backend's limit on years of experience and on ages treated */
+const MAX_YEARS_OF_EXPERIENCE = 100
+const MAX_AGE = 100
 /** The backend's PriceRangeUpdate.MAX_PRICE */
 const MAX_PRICE = 99_999_999.99
 interface DetailsMessages {
