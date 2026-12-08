@@ -12,6 +12,12 @@
     --color-brand: var(--brand);
     --color-brand-foreground: var(--brand-foreground);
     --color-brand-accent: var(--brand-accent);
+    --color-brand-accent-foreground: var(--brand-accent-foreground);
+    --color-warm: var(--warm);
+    --color-highlight: var(--highlight);
+    --color-highlight-foreground: var(--highlight-foreground);
+    --color-whatsapp: var(--whatsapp);
+    --color-whatsapp-foreground: var(--whatsapp-foreground);
     /* Hardware color for device mockups: dark in both themes */
     --color-device: oklch(0.17 0.012 315);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -104,6 +110,16 @@
     --brand: oklch(0.383 0.121 315.5);
     --brand-foreground: oklch(1 0 0);
     --brand-accent: oklch(0.729 0.059 128.9);
+    /* Text on the leaf color: dark in both themes (the color stays light) */
+    --brand-accent-foreground: oklch(0.24 0.035 130);
+    /* The palette's warm neutral, for quiet blocks on public pages */
+    --warm: oklch(0.966 0.008 73.7);
+    /* The palette's secondary violet as a surface (white text: 4.6:1) */
+    --highlight: oklch(0.574 0.148 303.2);
+    --highlight-foreground: oklch(1 0 0);
+    /* WhatsApp's green (#25D366) for its buttons; dark text reads on it */
+    --whatsapp: oklch(0.77 0.2 149);
+    --whatsapp-foreground: oklch(0.24 0.06 152);
 }
 
 /* Derived: the palette defines light colors only */
@@ -142,6 +158,12 @@
     --brand: oklch(0.32 0.1 315.5);
     --brand-foreground: oklch(1 0 0);
     --brand-accent: oklch(0.78 0.07 128.9);
+    --brand-accent-foreground: oklch(0.22 0.035 130);
+    --warm: oklch(0.24 0.012 60);
+    --highlight: oklch(0.52 0.14 303.2);
+    --highlight-foreground: oklch(1 0 0);
+    --whatsapp: oklch(0.77 0.2 149);
+    --whatsapp-foreground: oklch(0.24 0.06 152);
 }
 
 @layer base {

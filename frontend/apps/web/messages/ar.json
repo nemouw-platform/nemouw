@@ -717,5 +717,47 @@
       "saving": "جارٍ الحفظ…",
       "saved": "تم الحفظ"
     }
+  },
+  "PublicProfile": {
+    "metaDescription": "{name}، {specialty}. ملف موثّق من النقابة على نمو.",
+    "verified": "ملف موثّق",
+    "contact": {
+      "whatsapp": "تواصل عبر واتساب",
+      "call": "اتصال",
+      "whatsappShort": "واتساب",
+      "perSession": "{price} / الجلسة",
+      "cardLabel": "التواصل مع {name}"
+    },
+    "facts": {
+      "experience": "{count, plural, zero {سنوات خبرة} one {سنة خبرة} two {سنتا خبرة} few {سنوات خبرة} many {سنة خبرة} other {سنة خبرة}}",
+      "ages": "الأعمار المعالَجة",
+      "price": "للجلسة",
+      "language": "اللغة",
+      "from": "من {value}",
+      "upTo": "حتى {value}"
+    },
+    "about": "نبذة عن {name}",
+    "conditions": "الحالات المعالَجة",
+    "credentials": {
+      "title": "المستندات الموثّقة",
+      "verifiedBy": "وثّقتها {syndicate}"
+    },
+    "places": {
+      "title": "أين ومتى",
+      "main": "الرئيسي",
+      "hours": "ساعات العمل",
+      "closed": "مغلق",
+      "directions": "الاتجاهات",
+      "elsewhere": "ساعات أخرى"
+    },
+    "notFound": {
+      "title": "لم نجد هذا الأخصائي",
+      "description": "قد يكون الرابط خاطئًا، أو لم يعد هذا الملف متاحًا للعامة.",
+      "backHome": "العودة إلى الصفحة الرئيسية"
+    },
+    "share": {
+      "action": "مشاركة",
+      "copied": "تم نسخ الرابط"
+    }
   }
 }

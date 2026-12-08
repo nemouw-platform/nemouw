@@ -717,5 +717,47 @@
       "saving": "Saving…",
       "saved": "Saved"
     }
+  },
+  "PublicProfile": {
+    "metaDescription": "{name}, {specialty}. Verified by their syndicate on Nemouw.",
+    "verified": "Verified specialist",
+    "contact": {
+      "whatsapp": "Message on WhatsApp",
+      "call": "Call",
+      "whatsappShort": "WhatsApp",
+      "perSession": "{price} / session",
+      "cardLabel": "Contact {name}"
+    },
+    "facts": {
+      "experience": "{count, plural, one {Year of experience} other {Years of experience}}",
+      "ages": "Ages treated",
+      "price": "Per session",
+      "language": "Speaks",
+      "from": "From {value}",
+      "upTo": "Up to {value}"
+    },
+    "about": "About {name}",
+    "conditions": "Conditions treated",
+    "credentials": {
+      "title": "Verified credentials",
+      "verifiedBy": "Verified by {syndicate}"
+    },
+    "places": {
+      "title": "Where and when",
+      "main": "Main",
+      "hours": "Opening hours",
+      "closed": "Closed",
+      "directions": "Directions",
+      "elsewhere": "Other hours"
+    },
+    "notFound": {
+      "title": "We couldn't find this specialist",
+      "description": "The link may be mistyped, or this profile isn't public any more.",
+      "backHome": "Back to home"
+    },
+    "share": {
+      "action": "Share",
+      "copied": "Link copied"
+    }
   }
 }
