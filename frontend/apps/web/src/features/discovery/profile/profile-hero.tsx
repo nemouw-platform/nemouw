@@ -1,9 +1,10 @@
 import type { SpecialistPublicProfile } from "@workspace/api"
-import { BadgeCheckIcon, UserRoundIcon } from "lucide-react"
+import { BadgeCheckIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Block, Display, Pill } from "@/components/public/blocks"
 import { LeafMark } from "@/components/public/leaf-mark"
+import { SpecialistPhoto } from "@/components/public/specialist-photo"
 import {
   ContactActions,
   type Contact,
@@ -35,22 +36,11 @@ export function ProfileHero({
     >
       <Decoration />
 
-      <div className="relative size-28 shrink-0 overflow-hidden rounded-full bg-secondary ring-4 ring-white/20 sm:size-40 lg:size-48">
-        {profile.profile_picture_url ? (
-          // CDN images the backend resized; next/image adds nothing here
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={profile.profile_picture_url}
-            alt={name}
-            className="size-full object-cover"
-          />
-        ) : (
-          <UserRoundIcon
-            aria-hidden
-            className="absolute inset-0 m-auto size-1/2 text-brand/60"
-          />
-        )}
-      </div>
+      <SpecialistPhoto
+        src={profile.profile_picture_url}
+        alt={name}
+        className="size-28 ring-4 ring-white/20 sm:size-40 lg:size-48"
+      />
 
       <div className="relative flex min-w-0 flex-col items-start gap-5">
         {specialty && (

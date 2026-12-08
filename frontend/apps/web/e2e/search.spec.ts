@@ -20,9 +20,7 @@ test.describe("search", () => {
     ).toBeVisible()
 
     // Free text
-    await page
-      .getByPlaceholder("A condition, a name or a specialty")
-      .fill("Haddad")
+    await page.getByPlaceholder("Condition, name or specialty").fill("Haddad")
     await page.getByRole("button", { name: "Search", exact: true }).click()
     await expect(page).toHaveURL(/[?&]q=Haddad/)
     const results = page.getByRole("article")

@@ -62,7 +62,8 @@ export function SearchBar() {
       }}
       className="flex flex-col gap-2"
     >
-      <div className="flex flex-col gap-2 rounded-[1.75rem] bg-card p-2 text-card-foreground shadow-lg md:flex-row md:items-center md:gap-0 md:rounded-full">
+      {/* Phones: a soft stacked card; wider screens: one bold pill */}
+      <div className="flex flex-col gap-1 rounded-3xl bg-card p-1.5 text-card-foreground shadow-sm ring-1 ring-black/5 md:flex-row md:items-center md:gap-0 md:rounded-full md:p-2 md:shadow-lg">
         <label className="relative flex flex-1 items-center">
           <SearchIcon
             aria-hidden
@@ -75,12 +76,12 @@ export function SearchBar() {
             onChange={(event) => setQ(event.target.value)}
             placeholder={t("queryPlaceholder")}
             maxLength={100}
-            className="h-12 rounded-full border-0 bg-transparent ps-12 text-base shadow-none focus-visible:ring-0 dark:bg-transparent"
+            className="h-11 rounded-full border-0 bg-transparent ps-12 text-base shadow-none focus-visible:ring-0 md:h-12 dark:bg-transparent"
           />
         </label>
         <div
           aria-hidden
-          className="mx-4 h-px bg-border md:mx-0 md:h-8 md:w-px"
+          className="mx-4 h-px bg-border/60 md:mx-0 md:h-8 md:w-px md:bg-border"
         />
         <div className="relative flex flex-1 items-center">
           <MapPinIcon
@@ -89,7 +90,7 @@ export function SearchBar() {
           />
           {filters.near ? (
             // Searching around the visitor: say so, with a way back
-            <span className="flex h-12 flex-1 items-center gap-2 ps-12 text-base font-medium">
+            <span className="flex h-11 flex-1 items-center gap-2 ps-12 text-base font-medium md:h-12">
               {t("nearYou")}
               <button
                 type="button"
@@ -108,7 +109,7 @@ export function SearchBar() {
                 onChange={(event) => setLocation(event.target.value)}
                 placeholder={t("locationPlaceholder")}
                 maxLength={100}
-                className="h-12 rounded-full border-0 bg-transparent ps-12 pe-12 text-base shadow-none focus-visible:ring-0 dark:bg-transparent"
+                className="h-11 rounded-full border-0 bg-transparent ps-12 pe-12 text-base shadow-none focus-visible:ring-0 md:h-12 dark:bg-transparent"
               />
             </label>
           )}
@@ -131,7 +132,7 @@ export function SearchBar() {
         </div>
         <button
           type="submit"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-base font-bold text-primary-foreground transition-colors outline-none hover:bg-primary/90 focus-visible:ring-4 focus-visible:ring-ring/50"
+          className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary/90 focus-visible:ring-4 focus-visible:ring-ring/50 md:mt-0 md:h-12 md:font-bold"
         >
           <SearchIcon aria-hidden className="size-5" />
           {t("submit")}

@@ -768,7 +768,7 @@
     "description": "Speech, occupational and psychomotor therapists, special educators and more, all verified by their syndicate.",
     "bar": {
       "query": "What are you looking for?",
-      "queryPlaceholder": "A condition, a name or a specialty",
+      "queryPlaceholder": "Condition, name or specialty",
       "location": "Where?",
       "locationPlaceholder": "City or area",
       "submit": "Search",

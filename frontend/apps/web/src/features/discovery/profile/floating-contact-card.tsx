@@ -1,11 +1,12 @@
 "use client"
 
 import { cn } from "@workspace/ui/lib/utils"
-import { PhoneIcon, UserRoundIcon } from "lucide-react"
+import { PhoneIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
 import { PillLink } from "@/components/public/blocks"
+import { SpecialistPhoto } from "@/components/public/specialist-photo"
 import { WhatsappIcon } from "@/components/public/whatsapp-icon"
 import type { Contact } from "@/features/discovery/profile/contact-actions"
 import {
@@ -49,17 +50,7 @@ export function FloatingContactCard({
           : "invisible translate-y-6 opacity-0"
       )}
     >
-      <span className="relative size-10 shrink-0 overflow-hidden rounded-full bg-secondary sm:size-11">
-        {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt="" className="size-full object-cover" />
-        ) : (
-          <UserRoundIcon
-            aria-hidden
-            className="absolute inset-0 m-auto size-1/2 text-brand/60"
-          />
-        )}
-      </span>
+      <SpecialistPhoto src={photo} className="size-10 sm:size-11" />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate font-bold">{name}</span>
         {price && (

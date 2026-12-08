@@ -68,7 +68,7 @@ export async function SearchView({
             <Display as="h1" size="xl">
               {t("title")}
             </Display>
-            <p className="max-w-2xl text-lg text-pretty text-brand-foreground/85">
+            <p className="max-w-2xl text-base text-pretty text-brand-foreground/85 sm:text-lg">
               {t("description")}
             </p>
           </div>
