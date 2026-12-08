@@ -76,6 +76,25 @@ test.describe("specialist dashboard", () => {
     await expect(page.getByText("2 of 6 done")).toBeVisible()
   })
 
+  test("emptying a language removes its text", async ({ page }) => {
+    await page.getByRole("link", { name: "Profile" }).first().click()
+    await page.getByRole("tab", { name: "Français" }).click()
+    const french = page.getByRole("tabpanel", { name: "Français" })
+    const bio = french.getByRole("textbox", { name: "Bio" })
+    await bio.fill("J'aide les enfants à trouver leurs mots.")
+    await french.getByRole("button", { name: "Save French text" }).click()
+    await expect(french.getByRole("status")).toHaveText("Saved")
+
+    // Every field empty: the French text goes, so patients reading in French
+    // get another language rather than an empty profile
+    await bio.fill("")
+    await french.getByRole("button", { name: "Save French text" }).click()
+    await expect(french.getByRole("status")).toHaveText("Removed")
+    await page.reload()
+    await page.getByRole("tab", { name: "Français" }).click()
+    await expect(bio).toHaveValue("")
+  })
+
   test("the phone field starts on the visitor's country, found on the server", async ({
     page,
   }) => {

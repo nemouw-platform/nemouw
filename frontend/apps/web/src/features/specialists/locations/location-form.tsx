@@ -17,6 +17,7 @@ import { FormCard } from "@/features/dashboard/form-card"
 import {
   createLocationSchema,
   LOCATION_FIELDS,
+  splitCoordinates,
   toLocationRequest,
   toLocationValues,
   type LocationValues,
@@ -54,7 +55,10 @@ export function LocationForm({
       createLocationSchema(
         { country: t("country"), city: t("city") },
         tFormErrors,
-        { phoneFormat: t("phoneFormat") }
+        {
+          phoneFormat: t("phoneFormat"),
+          coordinatesPair: t("coordinatesPair"),
+        }
       ),
     [t, tFormErrors]
   )
@@ -99,6 +103,16 @@ export function LocationForm({
       ) : undefined,
   }))
   const id = (name: string) => `${name}-${location?.id ?? "new"}`
+
+  /** "33.8938, 35.5018" pasted from Google Maps fills both fields */
+  const pasteCoordinates = (event: React.ClipboardEvent<HTMLInputElement>) => {
+    const pair = splitCoordinates(event.clipboardData.getData("text"))
+    if (!pair) return
+    event.preventDefault()
+    const options = { shouldDirty: true, shouldValidate: true }
+    form.setValue("latitude", pair.latitude, options)
+    form.setValue("longitude", pair.longitude, options)
+  }
   // The main location stays main until another one takes its place
   const canChoosePrimary = hasOthers && !location?.is_primary
 
@@ -176,6 +190,30 @@ export function LocationForm({
           error={errors.address_line2}
           {...form.register("address_line2")}
         />
+        <FormTextField
+          id={id("latitude")}
+          label={t("latitude")}
+          placeholder={t("latitudePlaceholder")}
+          inputMode="decimal"
+          dir="ltr"
+          error={errors.latitude}
+          onPaste={pasteCoordinates}
+          {...form.register("latitude")}
+        />
+        <FormTextField
+          id={id("longitude")}
+          label={t("longitude")}
+          placeholder={t("longitudePlaceholder")}
+          inputMode="decimal"
+          dir="ltr"
+          error={errors.longitude}
+          onPaste={pasteCoordinates}
+          {...form.register("longitude")}
+        />
+        {/* Under both fields: how to find the numbers */}
+        <p className="-mt-3 text-sm text-pretty text-muted-foreground sm:col-span-2">
+          {t("coordinatesHint")}
+        </p>
       </div>
       {canChoosePrimary && (
         <Controller

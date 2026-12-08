@@ -61,6 +61,13 @@ export function createSpecialistsApi(client: ApiClient) {
       ),
 
     /**
+     * Deletes one locale's text, so the public profile falls back to another
+     * language instead of showing it empty
+     */
+    removeContent: (locale: ApiLocale, options?: CallOptions) =>
+      client.delete<void>(`/specialists/me/profiles/${locale}`, options),
+
+    /**
      * Sets or replaces the profile picture (JPEG, PNG or WebP, up to 2 MB;
      * stored as a 512 x 512 WebP). 413 FILE_TOO_LARGE, 415
      * UNSUPPORTED_FILE_TYPE, 422 on `file` (missing or unreadable), 429, 503
