@@ -723,7 +723,10 @@
     "verified": "Verified specialist",
     "contact": {
       "whatsapp": "Message on WhatsApp",
-      "call": "Call"
+      "call": "Call",
+      "whatsappShort": "WhatsApp",
+      "perSession": "{price} / session",
+      "cardLabel": "Contact {name}"
     },
     "facts": {
       "experience": "{count, plural, one {Year of experience} other {Years of experience}}",
@@ -747,14 +750,14 @@
       "directions": "Directions",
       "elsewhere": "Other hours"
     },
-    "cta": {
-      "title": "Ready to talk to {name}?",
-      "description": "Send {name} a message to ask a question or book a first session."
-    },
     "notFound": {
       "title": "We couldn't find this specialist",
       "description": "The link may be mistyped, or this profile isn't public any more.",
       "backHome": "Back to home"
+    },
+    "share": {
+      "action": "Share",
+      "copied": "Link copied"
     }
   }
 }

@@ -723,7 +723,10 @@
     "verified": "ملف موثّق",
     "contact": {
       "whatsapp": "تواصل عبر واتساب",
-      "call": "اتصال"
+      "call": "اتصال",
+      "whatsappShort": "واتساب",
+      "perSession": "{price} / الجلسة",
+      "cardLabel": "التواصل مع {name}"
     },
     "facts": {
       "experience": "{count, plural, zero {سنوات خبرة} one {سنة خبرة} two {سنتا خبرة} few {سنوات خبرة} many {سنة خبرة} other {سنة خبرة}}",
@@ -747,14 +750,14 @@
       "directions": "الاتجاهات",
       "elsewhere": "ساعات أخرى"
     },
-    "cta": {
-      "title": "هل تريد التواصل مع {name}؟",
-      "description": "راسل {name} لطرح سؤال أو حجز جلسة أولى."
-    },
     "notFound": {
       "title": "لم نجد هذا الأخصائي",
       "description": "قد يكون الرابط خاطئًا، أو لم يعد هذا الملف متاحًا للعامة.",
       "backHome": "العودة إلى الصفحة الرئيسية"
+    },
+    "share": {
+      "action": "مشاركة",
+      "copied": "تم نسخ الرابط"
     }
   }
 }

@@ -1,5 +1,8 @@
 import type { SpecialistLocation } from "@workspace/api"
 
+/** The hero's contact buttons; the phone bar shows once they scroll away */
+export const HERO_CONTACT_ID = "profile-contact"
+
 /** The backend's username rule (stored lowercase) */
 const USERNAME = /^[a-z0-9._-]{3,30}$/
 
@@ -21,6 +24,41 @@ export function readUsername(
   const username = decoded.trim().replace(/^@/, "").toLowerCase()
   if (!USERNAME.test(username)) return null
   return { username, canonical: username === decoded }
+}
+
+type RangeFormat = Intl.NumberFormat & {
+  // In every browser we support; missing from this TypeScript lib
+  formatRange(start: number, end: number): string
+}
+
+/**
+ * A range as the language writes it ("$40 – $60", "3–12"); one end alone is
+ * worded by `from` / `upTo` ("From $40"). Null when neither end is set.
+ */
+export function formatRange(
+  min: number | null | undefined,
+  max: number | null | undefined,
+  formatter: Intl.NumberFormat,
+  words: { from: (value: string) => string; upTo: (value: string) => string }
+): string | null {
+  const show = (value: number) => formatter.format(value)
+  if (min != null && max != null) {
+    return min === max
+      ? show(min)
+      : (formatter as RangeFormat).formatRange(min, max)
+  }
+  if (min != null) return words.from(show(min))
+  if (max != null) return words.upTo(show(max))
+  return null
+}
+
+/** Session prices: whole amounts in the profile's currency */
+export function priceFormat(locale: string, currency = "USD") {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  })
 }
 
 /** "Omar Antar" */

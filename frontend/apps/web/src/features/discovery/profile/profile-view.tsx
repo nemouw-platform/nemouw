@@ -2,12 +2,7 @@ import type { Locale } from "@workspace/i18n"
 import { getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 
-import { Block, Display } from "@/components/public/blocks"
-import {
-  ContactActions,
-  StickyContactBar,
-  type Contact,
-} from "@/features/discovery/profile/contact-actions"
+import type { Contact } from "@/features/discovery/profile/contact-actions"
 import {
   loadLookups,
   loadPublicProfile,
@@ -19,7 +14,12 @@ import {
 import { ProfileFacts } from "@/features/discovery/profile/profile-facts"
 import { ProfileHero } from "@/features/discovery/profile/profile-hero"
 import { ProfilePlaces } from "@/features/discovery/profile/profile-places"
-import { fullName } from "@/features/discovery/profile/profile"
+import { FloatingContactCard } from "@/features/discovery/profile/floating-contact-card"
+import {
+  formatRange,
+  fullName,
+  priceFormat,
+} from "@/features/discovery/profile/profile"
 import { localizedLabel } from "@/lib/localized-label"
 
 /** A specialist's public page; a 404 when there is no such verified specialist */
@@ -45,15 +45,24 @@ export async function ProfileView({
     .filter((c) => c !== undefined)
     .map((c) => localizedLabel(c, locale))
     .sort((a, b) => a.localeCompare(b, locale))
+  const sessionPrice = formatRange(
+    profile.session_price_min,
+    profile.session_price_max,
+    priceFormat(locale, profile.price_currency),
+    {
+      from: (value) => t("facts.from", { value }),
+      upTo: (value) => t("facts.upTo", { value }),
+    }
+  )
   const locations = profile.locations ?? []
   const contact: Contact = {
     whatsapp: profile.whatsapp_number ?? null,
     phone: (locations.find((l) => l.is_primary) ?? locations[0])?.phone ?? null,
   }
-  const hasContact = Boolean(contact.whatsapp || contact.phone)
 
   return (
-    <div className="flex flex-col gap-4 pb-24 sm:gap-5 md:pb-0">
+    // Room at the bottom for the floating contact card
+    <div className="flex flex-col gap-4 pb-28 sm:gap-5">
       <ProfileHero
         profile={profile}
         specialty={specialty && localizedLabel(specialty, locale)}
@@ -67,23 +76,12 @@ export async function ProfileView({
         countries={lookups.countries}
       />
       <ProfileCredentials credentials={profile.credentials ?? []} />
-      {hasContact && (
-        <Block
-          tone="highlight"
-          className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between"
-        >
-          <div className="flex max-w-xl flex-col gap-3">
-            <Display>
-              {t("cta.title", { name: profile.first_name ?? "" })}
-            </Display>
-            <p className="text-lg text-pretty">
-              {t("cta.description", { name: fullName(profile) })}
-            </p>
-          </div>
-          <ContactActions contact={contact} />
-        </Block>
-      )}
-      <StickyContactBar contact={contact} />
+      <FloatingContactCard
+        contact={contact}
+        name={fullName(profile)}
+        photo={profile.profile_picture_url ?? null}
+        price={sessionPrice && t("contact.perSession", { price: sessionPrice })}
+      />
     </div>
   )
 }
