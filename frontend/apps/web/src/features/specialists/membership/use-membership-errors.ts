@@ -17,7 +17,7 @@ interface Options {
 /**
  * The onError for forms that set the username, syndicate or member number:
  * puts each failure on its field, or says it above the button (with
- * `setFormError`, e.g. the syndicate is locked). Returns false for failures
+ * `setFormError`, e.g. the syndicate or member number is locked). Returns false for failures
  * the general message covers.
  */
 export function useMembershipErrors<TValues extends FieldValues>(
@@ -46,8 +46,10 @@ export function useMembershipErrors<TValues extends FieldValues>(
         onField("syndicate_member_number", t("memberNumberTaken"))
         return true
       case "syndicateLocked":
+      case "memberNumberLocked":
+        // Verified in the meantime (e.g. while this tab was open)
         if (!setFormError) return false
-        setFormError(t("syndicateLocked"))
+        setFormError(t(failure.kind))
         return true
       case "alreadyOnboarded":
         if (!onAlreadyOnboarded) return false

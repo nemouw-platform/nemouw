@@ -10,10 +10,14 @@ type WithId = { id: string }
 
 /**
  * A specialist with every part of a public profile filled in, verified by
- * the seeded syndicate owner (who is signed in afterwards). Their username.
+ * the seeded syndicate owner (who is signed in afterwards). Their username
+ * and email (their password is PASSWORD).
  */
-export async function verifiedSpecialist(page: Page): Promise<string> {
-  await signUp(page, uniqueEmail("public"))
+export async function verifiedSpecialist(
+  page: Page
+): Promise<{ username: string; email: string }> {
+  const email = uniqueEmail("public")
+  await signUp(page, email)
   const username = await onboard(page)
   const me = await callApi<WithId>(page, "GET", "/specialists/me")
 
@@ -91,5 +95,5 @@ export async function verifiedSpecialist(page: Page): Promise<string> {
   await logInAsOwner(page)
   await callApi(page, "POST", `/credentials/${credential.id}/verify`)
   await callApi(page, "POST", `/specialists/by-id/${me.id}/verify`)
-  return username
+  return { username, email }
 }
