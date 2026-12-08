@@ -3,7 +3,14 @@ export { createAuthApi, type AuthApi } from "./auth"
 export { createConditionsApi, type ConditionsApi } from "./conditions"
 export { createCountriesApi, type CountriesApi } from "./countries"
 export { createCredentialsApi, type CredentialsApi } from "./credentials"
-export { createDiscoveryApi, type DiscoveryApi } from "./discovery"
+export {
+  createDiscoveryApi,
+  searchQuery,
+  type DiscoveryApi,
+  type FieldFilter,
+  type FilterOperator,
+  type SpecialistSearchParams,
+} from "./discovery"
 export { createLocationsApi, type LocationsApi } from "./locations"
 export { createReviewsApi, type ReviewsApi } from "./reviews"
 export { createSpecialistsApi, type SpecialistsApi } from "./specialists"
