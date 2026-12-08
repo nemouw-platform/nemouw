@@ -7,11 +7,12 @@ import {
   ContactActions,
   type Contact,
 } from "@/features/discovery/profile/contact-actions"
-import { fullName } from "@/features/discovery/profile/profile"
+import { fullName, HERO_CONTACT_ID } from "@/features/discovery/profile/profile"
+import { ShareButton } from "@/features/discovery/profile/share-button"
 
 /**
- * The profile's opening block: who they are, that they are verified, and
- * how to reach them, beside their cover image and photo
+ * The profile's opening block: their photo, who they are and that they are
+ * verified, how to reach them, and a way to share the page
  */
 export function ProfileHero({
   profile,
@@ -28,24 +29,45 @@ export function ProfileHero({
   return (
     <Block
       tone="brand"
-      className="grid items-center gap-10 overflow-hidden md:grid-cols-[1.15fr_1fr] lg:gap-14"
+      // A soft glow of the highlight violet toward the far corner
+      className="relative flex flex-col gap-6 overflow-hidden bg-linear-to-br from-brand from-45% to-highlight/70 sm:flex-row sm:items-center sm:gap-10 rtl:bg-linear-to-bl"
     >
-      <div className="flex flex-col items-start gap-6">
-        <div className="flex flex-wrap gap-2">
-          <Pill className="bg-brand-accent text-brand-accent-foreground">
-            <BadgeCheckIcon aria-hidden />
-            {t("verified")}
-          </Pill>
-          {specialty && (
-            <Pill className="bg-white/12 text-brand-foreground">
-              {specialty}
-            </Pill>
-          )}
-        </div>
-        <div className="flex flex-col gap-4">
-          <Display as="h1" size="xl">
-            {name}
-          </Display>
+      <Decoration />
+
+      <div className="relative size-28 shrink-0 overflow-hidden rounded-full bg-secondary ring-4 ring-white/20 sm:size-40 lg:size-48">
+        {profile.profile_picture_url ? (
+          // CDN images the backend resized; next/image adds nothing here
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={profile.profile_picture_url}
+            alt={name}
+            className="size-full object-cover"
+          />
+        ) : (
+          <UserRoundIcon
+            aria-hidden
+            className="absolute inset-0 m-auto size-1/2 text-brand/60"
+          />
+        )}
+      </div>
+
+      <div className="relative flex min-w-0 flex-col items-start gap-5">
+        {specialty && (
+          <Pill className="bg-white/12 text-brand-foreground">{specialty}</Pill>
+        )}
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-3">
+            <Display as="h1" size="xl">
+              {name}
+            </Display>
+            <BadgeCheckIcon
+              role="img"
+              aria-label={t("verified")}
+              className="size-8 shrink-0 sm:size-10"
+            >
+              <title>{t("verified")}</title>
+            </BadgeCheckIcon>
+          </div>
           {profile.title && (
             <p className="text-xl font-semibold text-brand-foreground/90 sm:text-2xl">
               {profile.title}
@@ -57,59 +79,25 @@ export function ProfileHero({
             </p>
           )}
         </div>
-        <ContactActions contact={contact} />
+        <div id={HERO_CONTACT_ID}>
+          <ContactActions contact={contact} />
+        </div>
       </div>
 
-      <ProfileImages profile={profile} name={name} />
+      <ShareButton
+        title={name}
+        className="absolute end-4 top-4 sm:end-6 sm:top-6"
+      />
     </Block>
   )
 }
 
-/** The cover image with the photo over its corner; the photo alone without one */
-function ProfileImages({
-  profile,
-  name,
-}: {
-  profile: SpecialistPublicProfile
-  name: string
-}) {
-  const photo = profile.profile_picture_url ? (
-    // CDN images the backend resized; next/image adds nothing here
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={profile.profile_picture_url}
-      alt={name}
-      className="size-full object-cover"
-    />
-  ) : (
-    <UserRoundIcon aria-hidden className="size-1/2 text-brand/60" />
-  )
-
-  if (!profile.cover_image_url) {
-    return (
-      <div className="relative mx-auto aspect-square w-full max-w-56 sm:max-w-sm">
-        <div
-          aria-hidden
-          className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] bg-highlight rtl:-translate-x-4"
-        />
-        <div className="relative flex size-full items-center justify-center overflow-hidden rounded-[2.5rem] bg-secondary">
-          {photo}
-        </div>
-      </div>
-    )
-  }
-
+/** Faint rings in the far corner, echoing the logo's curves */
+function Decoration() {
   return (
-    <div className="relative ps-10 pb-10 sm:ps-12 sm:pb-12">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={profile.cover_image_url}
-        alt=""
-        className="aspect-[4/3] w-full rounded-[2rem] object-cover"
-      />
-      <div className="absolute start-0 bottom-0 flex size-32 items-center justify-center overflow-hidden rounded-[1.75rem] bg-secondary ring-8 ring-brand sm:size-40">
-        {photo}
-      </div>
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div className="absolute -end-28 -bottom-44 size-96 rounded-full border-[3.5rem] border-white/5" />
+      <div className="absolute -end-10 -bottom-20 size-56 rounded-full bg-white/4" />
     </div>
   )
 }

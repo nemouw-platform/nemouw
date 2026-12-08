@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import {
   formatClock,
+  formatRange,
   fullName,
   mapsLink,
   readUsername,
@@ -34,6 +35,26 @@ describe("readUsername", () => {
       expect(readUsername(segment)).toBeNull()
     }
   )
+})
+
+describe("formatRange", () => {
+  const words = {
+    from: (value: string) => `From ${value}`,
+    upTo: (value: string) => `Up to ${value}`,
+  }
+  const usd = new Intl.NumberFormat("en", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  })
+
+  it("writes both ends, one value, or one end in words", () => {
+    expect(formatRange(40, 60, usd, words)).toBe("$40 – $60")
+    expect(formatRange(40, 40, usd, words)).toBe("$40")
+    expect(formatRange(40, null, usd, words)).toBe("From $40")
+    expect(formatRange(undefined, 60, usd, words)).toBe("Up to $60")
+    expect(formatRange(null, null, usd, words)).toBeNull()
+  })
 })
 
 describe("profile helpers", () => {

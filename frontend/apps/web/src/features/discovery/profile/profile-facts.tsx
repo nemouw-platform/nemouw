@@ -8,9 +8,7 @@ import {
 } from "@/components/public/blocks"
 import { cn } from "@workspace/ui/lib/utils"
 
-type RangeFormat = Intl.NumberFormat & {
-  formatRange(start: number, end: number): string
-}
+import { formatRange, priceFormat } from "@/features/discovery/profile/profile"
 
 /** Wide screens: every fact on one row, however many there are */
 const WIDE_COLUMNS: Record<number, string> = {
@@ -31,28 +29,9 @@ export function ProfileFacts({
   const format = useFormatter()
   const locale = useLocale()
 
-  // "$40–60", written as the language writes ranges and currencies
-  const moneyFormat = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency: profile.price_currency ?? "USD",
-    maximumFractionDigits: 0,
-  })
-  const numberFormat = new Intl.NumberFormat(locale)
-  const range = (
-    min: number | null | undefined,
-    max: number | null | undefined,
-    formatter: Intl.NumberFormat
-  ) => {
-    const show = (value: number) => formatter.format(value)
-    if (min != null && max != null) {
-      return min === max
-        ? show(min)
-        : // In every browser we support; missing from this TypeScript lib
-          (formatter as RangeFormat).formatRange(min, max)
-    }
-    if (min != null) return t("from", { value: show(min) })
-    if (max != null) return t("upTo", { value: show(max) })
-    return null
+  const words = {
+    from: (value: string) => t("from", { value }),
+    upTo: (value: string) => t("upTo", { value }),
   }
 
   const years = profile.years_of_experience
@@ -62,18 +41,20 @@ export function ProfileFacts({
       label: t("experience", { count: years }),
     },
     {
-      value: range(
+      value: formatRange(
         profile.min_age_treated,
         profile.max_age_treated,
-        numberFormat
+        new Intl.NumberFormat(locale),
+        words
       ),
       label: t("ages"),
     },
     {
-      value: range(
+      value: formatRange(
         profile.session_price_min,
         profile.session_price_max,
-        moneyFormat
+        priceFormat(locale, profile.price_currency),
+        words
       ),
       label: t("price"),
     },

@@ -1,7 +1,8 @@
-import { MessageCircleIcon, PhoneIcon } from "lucide-react"
+import { PhoneIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { PillLink } from "@/components/public/blocks"
+import { WhatsappIcon } from "@/components/public/whatsapp-icon"
 import { telLink, whatsappLink } from "@/features/discovery/profile/profile"
 
 /** How a patient reaches the specialist: WhatsApp first, else a call */
@@ -11,8 +12,8 @@ export interface Contact {
 }
 
 /**
- * The page's main actions, on a colored block (the hero, the call to
- * action): chat on WhatsApp, and call when there is a number
+ * The hero's actions, on its purple: chat on WhatsApp, and call when there
+ * is a number
  */
 export function ContactActions({ contact }: { contact: Contact }) {
   const t = useTranslations("PublicProfile.contact")
@@ -26,7 +27,7 @@ export function ContactActions({ contact }: { contact: Contact }) {
           rel="noopener noreferrer"
           tone="light"
         >
-          <MessageCircleIcon aria-hidden />
+          <WhatsappIcon />
           {t("whatsapp")}
         </PillLink>
       )}
@@ -39,36 +40,6 @@ export function ContactActions({ contact }: { contact: Contact }) {
           {t("call")}
         </PillLink>
       )}
-    </div>
-  )
-}
-
-/**
- * On phones, the chat button stays at the bottom of the screen while the
- * profile scrolls
- */
-export function StickyContactBar({ contact }: { contact: Contact }) {
-  const t = useTranslations("PublicProfile.contact")
-  const href = contact.whatsapp
-    ? whatsappLink(contact.whatsapp)
-    : contact.phone && telLink(contact.phone)
-  if (!href) return null
-
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/90 p-3 backdrop-blur md:hidden">
-      <PillLink
-        href={href}
-        target={contact.whatsapp ? "_blank" : undefined}
-        rel={contact.whatsapp ? "noopener noreferrer" : undefined}
-        className="w-full"
-      >
-        {contact.whatsapp ? (
-          <MessageCircleIcon aria-hidden />
-        ) : (
-          <PhoneIcon aria-hidden />
-        )}
-        {contact.whatsapp ? t("whatsapp") : t("call")}
-      </PillLink>
     </div>
   )
 }

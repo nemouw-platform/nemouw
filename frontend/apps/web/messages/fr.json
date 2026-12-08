@@ -723,7 +723,10 @@
     "verified": "Profil vérifié",
     "contact": {
       "whatsapp": "Écrire sur WhatsApp",
-      "call": "Appeler"
+      "call": "Appeler",
+      "whatsappShort": "WhatsApp",
+      "perSession": "{price} / séance",
+      "cardLabel": "Contacter {name}"
     },
     "facts": {
       "experience": "{count, plural, one {An d'expérience} other {Ans d'expérience}}",
@@ -747,14 +750,14 @@
       "directions": "Itinéraire",
       "elsewhere": "Autres horaires"
     },
-    "cta": {
-      "title": "Envie d'échanger avec {name} ?",
-      "description": "Écrivez à {name} pour poser une question ou réserver une première séance."
-    },
     "notFound": {
       "title": "Ce spécialiste est introuvable",
       "description": "Le lien est peut-être mal saisi, ou ce profil n'est plus public.",
       "backHome": "Retour à l'accueil"
+    },
+    "share": {
+      "action": "Partager",
+      "copied": "Lien copié"
     }
   }
 }

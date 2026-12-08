@@ -20,7 +20,7 @@ export function ProfileAbout({
   return (
     <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
       {profile.bio && (
-        <Block tone="card" className="flex flex-col gap-5">
+        <Block tone="card" className="flex h-fit flex-col gap-5">
           <Display>{t("about", { name: profile.first_name ?? "" })}</Display>
           <p
             // The bio may be in another language than the page
@@ -33,7 +33,7 @@ export function ProfileAbout({
         </Block>
       )}
       {conditions.length > 0 && (
-        <Block tone="highlight" className="flex flex-col gap-5">
+        <Block tone="highlight" className="flex h-fit flex-col gap-5">
           <Display>{t("conditions")}</Display>
           <ul className="flex flex-wrap gap-2">
             {conditions.map((condition) => (

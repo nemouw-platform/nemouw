@@ -88,6 +88,8 @@ const PILL_BUTTON_TONES = {
   light: "bg-white text-brand hover:bg-white/90",
   /** Near-black: on the page */
   dark: "bg-foreground text-background hover:bg-foreground/85",
+  /** WhatsApp's green, for chatting on WhatsApp */
+  whatsapp: "bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90",
   /** Outlined, for the second action on a colored block */
   ghost: "ring-2 ring-current/35 hover:bg-white/10",
 } as const

@@ -30,14 +30,16 @@ test.describe("public profile", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "Rana Haddad" })
     ).toBeVisible()
-    await expect(page.getByText("Verified specialist")).toBeVisible()
+    await expect(
+      page.getByRole("img", { name: "Verified specialist" })
+    ).toBeVisible()
     await expect(
       page.getByText("Helping children find their words, one session at a time")
     ).toBeVisible()
 
     // The facts
     await expect(page.getByText("Years of experience")).toBeVisible()
-    await expect(page.getByText("$40 – $60")).toBeVisible()
+    await expect(page.getByText("$40 – $60", { exact: true })).toBeVisible()
     await expect(page.getByText("3–12")).toBeVisible()
     await expect(page.getByText("Arabic")).toBeVisible()
 
@@ -69,6 +71,24 @@ test.describe("public profile", () => {
     await expect(
       page.getByRole("link", { name: "Message on WhatsApp" }).first()
     ).toHaveAttribute("href", "https://wa.me/96176533682")
+
+    // The floating contact card shows only once the hero's buttons have
+    // scrolled away: one set of contact buttons on screen at a time
+    const card = page.getByRole("complementary", {
+      name: "Contact Rana Haddad",
+    })
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect(card).toBeHidden()
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await expect(card).toBeVisible()
+    await expect(card.getByText("$40 – $60 / session")).toBeVisible()
+    await expect(
+      card.getByRole("link", { name: "WhatsApp", exact: true })
+    ).toHaveAttribute("href", "https://wa.me/96176533682")
+    await expect(card.getByRole("link", { name: "Call" })).toHaveAttribute(
+      "href",
+      "tel:+9611345678"
+    )
   })
 
   test("an unknown username shows not found, kept out of search engines", async ({
