@@ -57,6 +57,8 @@ export async function verifiedSpecialist(
         city: "Beirut",
         address_line1: "Hamra Street, building 12",
         phone: "+9611345678",
+        latitude: 33.8938,
+        longitude: 35.5018,
         is_primary: true,
       },
     }

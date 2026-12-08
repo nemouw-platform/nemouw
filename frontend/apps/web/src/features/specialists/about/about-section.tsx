@@ -24,7 +24,7 @@ export function AboutSection() {
   const t = useTranslations("Profile.about")
   const tFormErrors = useTranslations("Form.errors")
   const pageLocale = useLocale() as Locale
-  const { content, isLoading, failed, error, retry, replace } =
+  const { content, isLoading, failed, error, retry, replace, remove } =
     useProfileContent()
 
   return (
@@ -72,6 +72,7 @@ export function AboutSection() {
                 locale={locale}
                 content={content[locale]}
                 onSaved={replace}
+                onRemoved={remove}
               />
             </TabsContent>
           ))}

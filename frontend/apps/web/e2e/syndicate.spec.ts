@@ -87,7 +87,8 @@ test.describe("syndicate", () => {
     await queue.getByRole("tab", { name: "Verified" }).click()
     await expect(
       queue.getByRole("link", { name: new RegExp(`@${username}`) })
-    ).toContainText("Credentials reviewed")
+      // The queue loads again, one profile per specialist (see above)
+    ).toContainText("Credentials reviewed", { timeout: 30_000 })
   })
 
   test("invite, rename and remove staff", async ({ page }) => {

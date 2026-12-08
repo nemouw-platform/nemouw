@@ -31,7 +31,8 @@
       },
       "wholeNumber": "Saisissez un nombre entier, par exemple 5",
       "tooLarge": "Saisissez {max} ou moins",
-      "amount": "Saisissez un montant comme 40 ou 40,50"
+      "amount": "Saisissez un montant comme 40 ou 40,50",
+      "between": "Saisissez un nombre entre {min} et {max}"
     }
   },
   "PhoneInput": {
@@ -381,7 +382,7 @@
       "languages": "Langues",
       "written": "Biographie rédigée",
       "formTitle": "En {language}",
-      "formDescription": "Affiché aux patients qui consultent Nemouw en {language}.",
+      "formDescription": "Affiché aux patients qui consultent Nemouw en {language}. Videz tous les champs et enregistrez pour retirer cette langue.",
       "titleLabel": "Titre professionnel",
       "titlePlaceholder": "Orthophoniste",
       "titleHint": "Affiché sous votre nom",
@@ -393,7 +394,8 @@
       "bioCount": "{count} / {max} caractères",
       "save": "Enregistrer le texte en {language}",
       "saving": "Enregistrement…",
-      "saved": "Enregistré"
+      "saved": "Enregistré",
+      "removed": "Supprimé"
     }
   },
   "Credentials": {
@@ -536,7 +538,13 @@
       "cancel": "Annuler",
       "add": "Ajouter le lieu",
       "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "saving": "Enregistrement…",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "latitudePlaceholder": "33.8938",
+      "longitudePlaceholder": "35.5018",
+      "coordinatesHint": "Facultatif, pour que les patients proches vous trouvent. Dans Google Maps, faites un clic droit sur votre cabinet, cliquez sur les chiffres en haut pour les copier, puis collez-les ici.",
+      "coordinatesPair": "Remplissez la latitude et la longitude, ou aucune des deux"
     }
   },
   "Conditions": {

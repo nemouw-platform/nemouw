@@ -67,6 +67,23 @@ test.describe("search", () => {
     expect(username).toMatch(/^rana\./)
   })
 
+  test("near me finds specialists whose clinic is pinned, nearest first", async ({
+    page,
+  }) => {
+    await requireSyndicates(page)
+    // Her clinic is pinned in Hamra, Beirut
+    await verifiedSpecialist(page)
+    await page.context().clearCookies()
+    await letRateLimitRefill(page)
+
+    // What "Near me" sets, from a point a few hundred metres away
+    await page.goto("/en/specialists?q=Haddad&near=33.896,35.483&sort=distance")
+    const first = page.getByRole("article").first()
+    await expect(first).toContainText("Rana Haddad")
+    await expect(first).toContainText(/Beirut · [\d.]+ km away/)
+    await expect(page.getByText("Near you")).toBeVisible()
+  })
+
   test("a hand-edited URL with nonsense still searches", async ({ page }) => {
     await page.goto("/en/specialists?age=-4&lang=xx&sort=random&page=0")
     await expect(

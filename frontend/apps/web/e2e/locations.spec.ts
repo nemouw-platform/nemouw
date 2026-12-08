@@ -26,6 +26,29 @@ test.describe("locations and hours", () => {
     await page.getByLabel("Address", { exact: true }).fill("Bliss Street")
     // No geo-IP header locally: the phone field starts on Lebanon
     await page.getByLabel("Phone", { exact: true }).fill("01 123 456")
+
+    // Coordinates come as a pair
+    const latitude = page.getByLabel("Latitude")
+    await latitude.fill("33.8938")
+    await page.getByRole("button", { name: "Add location" }).click()
+    await expect(
+      page.getByText("Fill in both latitude and longitude, or neither")
+    ).toBeVisible()
+    // Pasting the pair Google Maps copies fills both
+    await latitude.fill("")
+    await latitude.evaluate((input) => {
+      const data = new DataTransfer()
+      data.setData("text", "33.8938, 35.5018")
+      input.dispatchEvent(
+        new ClipboardEvent("paste", {
+          clipboardData: data,
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+    })
+    await expect(latitude).toHaveValue("33.8938")
+    await expect(page.getByLabel("Longitude")).toHaveValue("35.5018")
     await page.getByRole("button", { name: "Add location" }).click()
 
     // The popup moves straight on to its opening hours

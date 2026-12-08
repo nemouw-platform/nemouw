@@ -66,6 +66,23 @@ export function createFieldRules(t: FormErrorsTranslator) {
         .max(EMAIL_MAX_LENGTH, t("tooLong", { max: EMAIL_MAX_LENGTH }))
         .regex(EMAIL_SHAPE, t("field.MUST_BE_EMAIL")),
 
+    /**
+     * A decimal number between `min` and `max` typed into a text box, or
+     * blank (e.g. a latitude). Stays a string, like optionalCount.
+     */
+    optionalDecimal: (min: number, max: number) =>
+      z
+        .string()
+        .trim()
+        .refine(
+          (value) =>
+            value === "" ||
+            (/^-?\d+([.,]\d+)?$/.test(value) &&
+              parseAmount(value) >= min &&
+              parseAmount(value) <= max),
+          { message: t("between", { min, max }) }
+        ),
+
     /** An email address, or blank */
     optionalEmail: () =>
       z

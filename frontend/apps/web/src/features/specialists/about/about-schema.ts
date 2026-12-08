@@ -48,6 +48,11 @@ export function toWriteRequest(
   return Object.fromEntries(filled.map((field) => [field, values[field]]))
 }
 
+/** Every field empty: the language has nothing to show, so it is removed */
+export function isEmpty(values: AboutValues): boolean {
+  return ABOUT_FIELDS.every((field) => values[field].trim() === "")
+}
+
 /** True when this language has the text patients read most: the bio */
 export function hasBio(content: SpecialistProfileResponse | undefined) {
   return Boolean(content?.bio?.trim())

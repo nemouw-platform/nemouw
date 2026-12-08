@@ -31,7 +31,8 @@
       },
       "wholeNumber": "أدخل عددًا صحيحًا، مثل 5",
       "tooLarge": "أدخل {max} أو أقل",
-      "amount": "أدخل مبلغًا مثل 40 أو 40.50"
+      "amount": "أدخل مبلغًا مثل 40 أو 40.50",
+      "between": "أدخل رقمًا بين {min} و{max}"
     }
   },
   "PhoneInput": {
@@ -381,7 +382,7 @@
       "languages": "اللغات",
       "written": "تحتوي على نبذة",
       "formTitle": "باللغة {language}",
-      "formDescription": "تظهر للمرضى الذين يتصفحون نمو باللغة {language}.",
+      "formDescription": "تظهر للمرضى الذين يتصفحون نمو باللغة {language}. أفرغ كل الحقول واحفظ لإزالة هذه اللغة.",
       "titleLabel": "اللقب المهني",
       "titlePlaceholder": "أخصائية نطق ولغة",
       "titleHint": "يظهر تحت اسمك",
@@ -393,7 +394,8 @@
       "bioCount": "{count} / {max} حرف",
       "save": "حفظ النص باللغة {language}",
       "saving": "جارٍ الحفظ…",
-      "saved": "تم الحفظ"
+      "saved": "تم الحفظ",
+      "removed": "تمت الإزالة"
     }
   },
   "Credentials": {
@@ -536,7 +538,13 @@
       "cancel": "إلغاء",
       "add": "إضافة المكان",
       "save": "حفظ",
-      "saving": "جارٍ الحفظ…"
+      "saving": "جارٍ الحفظ…",
+      "latitude": "خط العرض",
+      "longitude": "خط الطول",
+      "latitudePlaceholder": "33.8938",
+      "longitudePlaceholder": "35.5018",
+      "coordinatesHint": "اختياري، ليجدك المرضى القريبون. في خرائط Google، انقر بزر الفأرة الأيمن على عيادتك ثم انقر على الأرقام في الأعلى لنسخها، والصقها هنا.",
+      "coordinatesPair": "املأ خط العرض وخط الطول معًا، أو اتركهما فارغين"
     }
   },
   "Conditions": {

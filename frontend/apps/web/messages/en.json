@@ -31,7 +31,8 @@
       },
       "wholeNumber": "Enter a whole number, like 5",
       "tooLarge": "Enter {max} or less",
-      "amount": "Enter an amount like 40 or 40.50"
+      "amount": "Enter an amount like 40 or 40.50",
+      "between": "Enter a number between {min} and {max}"
     }
   },
   "PhoneInput": {
@@ -381,7 +382,7 @@
       "languages": "Languages",
       "written": "Has a bio",
       "formTitle": "In {language}",
-      "formDescription": "Shown to patients browsing Nemouw in {language}.",
+      "formDescription": "Shown to patients browsing Nemouw in {language}. Leave every field empty and save to remove this language.",
       "titleLabel": "Professional title",
       "titlePlaceholder": "Speech and language therapist",
       "titleHint": "Shown under your name",
@@ -393,7 +394,8 @@
       "bioCount": "{count} / {max} characters",
       "save": "Save {language} text",
       "saving": "Saving…",
-      "saved": "Saved"
+      "saved": "Saved",
+      "removed": "Removed"
     }
   },
   "Credentials": {
@@ -536,7 +538,13 @@
       "cancel": "Cancel",
       "add": "Add location",
       "save": "Save",
-      "saving": "Saving…"
+      "saving": "Saving…",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "latitudePlaceholder": "33.8938",
+      "longitudePlaceholder": "35.5018",
+      "coordinatesHint": "Optional, so patients nearby find you. In Google Maps, right-click your clinic and click the numbers at the top to copy them, then paste here.",
+      "coordinatesPair": "Fill in both latitude and longitude, or neither"
     }
   },
   "Conditions": {
