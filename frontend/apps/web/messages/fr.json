@@ -768,7 +768,7 @@
     "description": "Orthophonistes, ergothérapeutes, psychomotriciens, éducateurs spécialisés et plus, tous vérifiés par leur syndicat.",
     "bar": {
       "query": "Que cherchez-vous ?",
-      "queryPlaceholder": "Un trouble, un nom ou une spécialité",
+      "queryPlaceholder": "Trouble, nom ou spécialité",
       "location": "Où ?",
       "locationPlaceholder": "Ville ou quartier",
       "submit": "Rechercher",

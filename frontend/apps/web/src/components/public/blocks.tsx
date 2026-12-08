@@ -41,7 +41,7 @@ export function Block({
 
 const DISPLAY_SIZES = {
   /** The page's h1 */
-  xl: "text-5xl sm:text-6xl lg:text-7xl leading-[0.95]",
+  xl: "text-4xl sm:text-6xl lg:text-7xl leading-[0.95]",
   /** A section's title */
   lg: "text-3xl sm:text-4xl leading-tight",
   /** A big figure in a fact tile */

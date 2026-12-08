@@ -1,13 +1,9 @@
 import type { SpecialistSearchResult } from "@workspace/api"
-import {
-  BadgeCheckIcon,
-  ChevronRightIcon,
-  MapPinIcon,
-  UserRoundIcon,
-} from "lucide-react"
+import { BadgeCheckIcon, ChevronRightIcon, MapPinIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
 import { Pill } from "@/components/public/blocks"
+import { SpecialistPhoto } from "@/components/public/specialist-photo"
 import {
   formatRange,
   fullName,
@@ -71,22 +67,11 @@ export function ResultCard({
 
   return (
     <article className="group relative flex flex-col gap-5 rounded-[2rem] bg-card p-5 text-card-foreground ring-1 ring-foreground/5 transition-shadow hover:shadow-lg sm:flex-row sm:items-center sm:gap-6 sm:p-6">
-      <span className="relative size-20 shrink-0 overflow-hidden rounded-full bg-secondary sm:size-24">
-        {result.profile_picture_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={result.profile_picture_url}
-            alt=""
-            loading="lazy"
-            className="size-full object-cover"
-          />
-        ) : (
-          <UserRoundIcon
-            aria-hidden
-            className="absolute inset-0 m-auto size-1/2 text-brand/60"
-          />
-        )}
-      </span>
+      <SpecialistPhoto
+        src={result.profile_picture_url}
+        lazy
+        className="size-20 sm:size-24"
+      />
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
