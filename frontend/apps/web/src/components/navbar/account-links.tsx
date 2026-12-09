@@ -17,8 +17,8 @@ interface AccountLinksProps {
 
 /**
  * The account actions at the end of the navbar, for whoever is visiting:
- * log in and sign up, or (signed in) log out, plus the dashboard for a
- * specialist. Read from the session cookie on the server, so the right
+ * log in and sign up, or (signed in) log out, plus a way into their area
+ * (the specialist dashboard, the syndicate's reviews). Read from the session cookie on the server, so the right
  * buttons arrive with the page; the rest of the page still prerenders.
  */
 export function AccountLinks(props: AccountLinksProps) {
@@ -39,13 +39,16 @@ async function SessionLinks({
     return <GuestLinks className={className} size={size} />
   }
   const t = await getTranslations("Navbar")
+  // Their own area (a specialist's dashboard, syndicate staff's reviews);
+  // roles without one (patients, admins here) have no button
+  const home = homePathFor(session.role)
 
   return (
     <div className={className}>
       <SignOutButton size={size} />
-      {session.role === "specialist" && (
+      {home !== "/" && (
         <Link
-          href={homePathFor(session.role)}
+          href={home}
           className={buttonVariants({ size })}
         >
           <LayoutDashboardIcon data-icon="inline-start" />
