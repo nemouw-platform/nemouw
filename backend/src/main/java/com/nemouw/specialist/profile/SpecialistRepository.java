@@ -92,6 +92,7 @@ class SpecialistRepository {
         return jdbc.sql("""
                         SELECT EXISTS (SELECT 1 FROM specialists
                                        WHERE syndicate_id = :syndicateId AND syndicate_member_number = :number
+                                         AND verification_status = 'active'
                                          AND (CAST(:excludeId AS uuid) IS NULL OR id <> :excludeId))
                         """)
                 .param("syndicateId", syndicateId)

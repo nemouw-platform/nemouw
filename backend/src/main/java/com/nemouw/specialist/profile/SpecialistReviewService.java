@@ -11,6 +11,7 @@ import com.nemouw.specialist.profile.SpecialistDtos.SpecialistResponse;
 import com.nemouw.user.api.AccountService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,7 +46,7 @@ class SpecialistReviewService {
         SpecialistRow current = lock(specialistId);
         requireReviewable(current);
         if (current.verificationStatus() == SpecialistVerificationStatus.ACTIVE) return respond(current);
-        specialists.markVerified(specialistId, reviewerId);
+        markVerified(specialistId, reviewerId);
         log.info("SPECIALIST_VERIFIED specialist={} reviewer={}", specialistId, reviewerId);
         return respond(find(specialistId));
     }
@@ -83,6 +84,14 @@ class SpecialistReviewService {
 
     private SpecialistRow find(UUID specialistId) {
         return specialists.findById(specialistId).orElseThrow(SpecialistReviewService::notFound);
+    }
+
+    private void markVerified(UUID specialistId, UUID reviewerId) {
+        try {
+            specialists.markVerified(specialistId, reviewerId);
+        } catch (DuplicateKeyException e) {
+            throw new ApiException(ErrorCode.MEMBER_NUMBER_TAKEN);
+        }
     }
 
     private SpecialistRow lock(UUID specialistId) {
