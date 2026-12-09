@@ -201,7 +201,6 @@ class SpecialistService {
      */
     private static RuntimeException conflict(DuplicateKeyException e) {
         String m = String.valueOf(e.getMostSpecificCause().getMessage());
-        if (m.contains("uq_specialists_syndicate_member")) return new ApiException(ErrorCode.MEMBER_NUMBER_TAKEN);
         if (m.contains("specialists_user_id_key")) return new ApiException(ErrorCode.PROFILE_ALREADY_EXISTS);
         if (m.contains("specialists_username_key") || m.contains("uq_user_identifiers_type_identifier")) {
             return new ApiException(ErrorCode.USERNAME_TAKEN);

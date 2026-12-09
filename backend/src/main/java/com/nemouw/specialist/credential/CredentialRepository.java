@@ -43,13 +43,13 @@ class CredentialRepository {
                 .list();
     }
 
-    /** Credential owners with a suspended or deleted account are left out. */
+    /** Pending credentials of suspended or deleted owners are excluded. */
     List<CredentialRow> findBySyndicate(UUID syndicateId, CredentialVerificationStatus status) {
         return jdbc.sql(SELECT + """
                     JOIN specialists s ON s.id = c.specialist_id
                     JOIN users u ON u.id = s.user_id
                     WHERE s.syndicate_id = :syndicateId
-                      AND u.status = :active
+                      AND (c.verification_status <> :pending OR u.status = :active)
                       AND (CAST(:status AS text) IS NULL OR c.verification_status = :status)
                     ORDER BY c.created_at, c.id
                     """)
@@ -66,7 +66,7 @@ class CredentialRepository {
                         SELECT 1 FROM specialist_credentials c
                         JOIN specialists s ON s.id = c.specialist_id
                         JOIN users u ON u.id = s.user_id
-                        WHERE c.id = :id AND (u.status = :active OR c.verification_status <> 'pending')""")
+                        WHERE c.id = :id AND u.status = :active)""")
                 .param("id", credentialId)
                 .param("active", UserStatus.ACTIVE.code())
                 .query(Boolean.class)
