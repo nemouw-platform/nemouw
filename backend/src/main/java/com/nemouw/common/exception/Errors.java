@@ -35,6 +35,10 @@ public final class Errors {
         return new ApiException(ErrorCode.ACCOUNT_DELETED);
     }
 
+    public static ApiException accountNotReviewable() {
+        return new ApiException(ErrorCode.ACCOUNT_NOT_REVIEWABLE);
+    }
+
     public static ApiException invalidRefreshToken() {
         return new ApiException(ErrorCode.INVALID_TOKEN, "Invalid or expired refresh token");
     }

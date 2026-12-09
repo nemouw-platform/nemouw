@@ -43,7 +43,7 @@ class CredentialReviewService {
 
     @Transactional
     CredentialResponse verify(UUID credentialId, UUID reviewerId) {
-        locked(credentialId);
+        lockReviewable(credentialId);
         credentials.markVerified(credentialId, reviewerId);
         log.info("CREDENTIAL_VERIFIED credential={} reviewer={}", credentialId, reviewerId);
         return respond(credentialId);
@@ -55,7 +55,7 @@ class CredentialReviewService {
                 .required("rejection_reason", req.rejectionReason())
                 .maxLength("rejection_reason", req.rejectionReason(), DESCRIPTION_MAX)
                 .throwIfInvalid();
-        locked(credentialId);
+        lockReviewable(credentialId);
         credentials.markRejected(credentialId, reviewerId, strip(req.rejectionReason()));
         log.info("CREDENTIAL_REJECTED credential={} reviewer={}", credentialId, reviewerId);
         return respond(credentialId);
@@ -65,8 +65,9 @@ class CredentialReviewService {
         return links.issue(credentials.find(credentialId).orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND)));
     }
 
-    private void locked(UUID credentialId) {
+    private void lockReviewable(UUID credentialId) {
         credentials.lock(credentialId).orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND));
+        if (!credentials.ownerIsActive(credentialId)) throw Errors.accountNotReviewable();
     }
 
     private CredentialResponse respond(UUID credentialId) {

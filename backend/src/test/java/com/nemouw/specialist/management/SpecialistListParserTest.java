@@ -3,7 +3,9 @@ package com.nemouw.specialist.management;
 import com.nemouw.common.enums.UserStatus;
 import com.nemouw.common.exception.FieldError;
 import com.nemouw.common.exception.ValidationException;
-import com.nemouw.specialist.management.SpecialistListParser.Query;
+import com.nemouw.common.query.ListQuery;
+import com.nemouw.common.query.Pagination;
+import com.nemouw.specialist.management.ManagedSpecialistRepository.Filter;
 import com.nemouw.specialist.profile.SpecialistVerificationStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.util.LinkedMultiValueMap;
@@ -16,6 +18,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class SpecialistListParserTest {
     private static final UUID ID = UUID.fromString("11111111-1111-1111-1111-111111111111");
+    private static final UUID SYNDICATE = UUID.fromString("22222222-2222-2222-2222-222222222222");
 
     private static MultiValueMap<String, String> params(String... keyValues) {
         var map = new LinkedMultiValueMap<String, String>();
@@ -31,42 +34,36 @@ class SpecialistListParserTest {
 
     @Test
     void defaultsToTheFirstPageOfTwentyWithNoFilters() {
-        Query query = SpecialistListParser.forAdmin(params());
+        ListQuery<Filter> query = SpecialistListParser.forAdmin(params());
 
-        assertThat(query.page()).isEqualTo(1);
-        assertThat(query.pageSize()).isEqualTo(20);
-        assertThat(query.filter()).isEqualTo(new ManagedSpecialistRepository.Filter(null, null, null, null, null, null));
+        assertThat(query.pagination()).isEqualTo(new Pagination(1, 20));
+        assertThat(query.filter()).isEqualTo(new Filter(null, null, null, null, null, null));
     }
 
     @Test
     void readsEveryAdminFilter() {
-        Query query = SpecialistListParser.forAdmin(params(
+        ListQuery<Filter> query = SpecialistListParser.forAdmin(params(
                 "verification_status", "pending", "user_status", "suspended", "syndicate_id", ID.toString(),
                 "specialty_id", ID.toString(), "country_id", ID.toString(), "page", "3", "page_size", "50"));
 
-        assertThat(query.filter().verificationStatus()).isEqualTo(SpecialistVerificationStatus.PENDING);
-        assertThat(query.filter().userStatus()).isEqualTo(UserStatus.SUSPENDED);
-        assertThat(query.filter().syndicateId()).isEqualTo(ID);
-        assertThat(query.filter().specialtyId()).isEqualTo(ID);
-        assertThat(query.filter().countryId()).isEqualTo(ID);
-        assertThat(query.offset()).isEqualTo(100);
+        assertThat(query.filter()).isEqualTo(new Filter(SpecialistVerificationStatus.PENDING, UserStatus.SUSPENDED,
+                ID, ID, ID, null));
+        assertThat(query.pagination().offset()).isEqualTo(100);
     }
 
     @Test
     void ignoresScopeFiltersOnASyndicateList() {
-        Query query = SpecialistListParser.forSyndicate(params(
+        ListQuery<Filter> query = SpecialistListParser.forSyndicate(SYNDICATE, params(
                 "syndicate_id", ID.toString(), "specialty_id", ID.toString(), "country_id", "not-a-uuid"));
 
-        assertThat(query.filter().syndicateId()).isNull();
-        assertThat(query.filter().specialtyId()).isNull();
-        assertThat(query.filter().countryId()).isNull();
+        assertThat(query.filter()).isEqualTo(new Filter(null, null, SYNDICATE, null, null, null));
     }
 
     @Test
-    void scopesTheQueryToTheSyndicateFromThePath() {
-        Query query = SpecialistListParser.forSyndicate(params("verification_status", "active")).inSyndicate(ID);
+    void scopesASyndicateListToTheSyndicateFromThePath() {
+        ListQuery<Filter> query = SpecialistListParser.forSyndicate(SYNDICATE, params("verification_status", "active"));
 
-        assertThat(query.filter().syndicateId()).isEqualTo(ID);
+        assertThat(query.filter().syndicateId()).isEqualTo(SYNDICATE);
         assertThat(query.filter().verificationStatus()).isEqualTo(SpecialistVerificationStatus.ACTIVE);
     }
 

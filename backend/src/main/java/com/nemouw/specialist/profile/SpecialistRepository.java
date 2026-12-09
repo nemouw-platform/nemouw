@@ -1,8 +1,8 @@
 package com.nemouw.specialist.profile;
 
+import com.nemouw.common.enums.Currency;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
-import com.nemouw.common.enums.Currency;
 
 import java.util.*;
 
@@ -61,11 +61,16 @@ class SpecialistRepository {
                 .optional();
     }
 
-    boolean syndicateExists(UUID syndicateId) {
-        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM syndicates WHERE id = :id)")
-                .param("id", syndicateId)
-                .query(Boolean.class)
-                .single();
+    /** Sends the specialist back to the review queue, clearing the previous decision. */
+    void markPending(UUID id) {
+        jdbc.sql("""
+                    UPDATE specialists
+                    SET verification_status = :status, reviewed_by = NULL, reviewed_at = NULL,
+                        rejection_reason = NULL
+                    WHERE id = :id""")
+                .param("status", SpecialistVerificationStatus.PENDING.code())
+                .param("id", id)
+                .update();
     }
 
     /**
