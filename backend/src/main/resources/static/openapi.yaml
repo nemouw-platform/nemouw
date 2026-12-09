@@ -1266,7 +1266,7 @@ paths:
       tags:
         - Specialist Management
       summary: List a syndicate's specialists
-      description: Every specialist of the syndicate in any verification or account status, unlike public discovery.
+      description: Every specialist of the syndicate in any verification or account status, unlike public discovery. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate"
@@ -1282,7 +1282,7 @@ paths:
             $ref: "#/components/schemas/UserStatus"
         - name: search
           in: query
-          description: Matches username.
+          description: Matches username, full name or syndicate member number (case-insensitive).
           schema:
             type: string
         - $ref: "#/components/parameters/Page"
@@ -1306,7 +1306,7 @@ paths:
       tags:
         - Specialist Management
       summary: List all specialists
-      description: Global counterpart of `listSyndicateSpecialists`.
+      description: Global counterpart of `listSyndicateSpecialists`. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
       x-required-roles:
         - admin
       parameters:
@@ -1335,7 +1335,7 @@ paths:
             format: uuid
         - name: search
           in: query
-          description: Matches username.
+          description: Matches username, full name or syndicate member number (case-insensitive).
           schema:
             type: string
         - $ref: "#/components/parameters/Page"
@@ -1359,7 +1359,7 @@ paths:
       operationId: listSyndicateCredentialQueue
       tags:
         - Verification
-      summary: List a syndicate's credential review queue
+      summary: List a syndicate's credential review queue. Credentials of suspended or deleted specialists are not listed.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate"
@@ -1403,6 +1403,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/credentials/{credentialId}/reject":
     post:
       operationId: rejectCredential
@@ -1433,6 +1435,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/credentials/{credentialId}/document":
     get:
       operationId: getCredentialDocumentLink
@@ -1502,6 +1506,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/specialists/by-id/{specialistId}/reject":
     post:
       operationId: rejectSpecialist
@@ -1533,6 +1539,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/specialists/by-id/{specialistId}/suspend":
     post:
       operationId: suspendSpecialist
@@ -1649,6 +1657,7 @@ paths:
       summary: Update the authenticated specialist's profile
       description: |
         Partial update. syndicate_id and syndicate_member_number are locked after verification; changing syndicate_id needs syndicate_member_number in the same request.
+        A rejected specialist who changes syndicate_id or syndicate_member_number returns to pending and is reviewed again by that syndicate.
       requestBody:
         required: true
         content:
@@ -2364,7 +2373,9 @@ paths:
         - Discovery
       summary: Search specialists
       description: |
-        Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary. A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`. Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
+        Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary. 
+        A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`. 
+        Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
       security: []
       parameters:
         - name: search
@@ -3098,6 +3109,10 @@ components:
           format: uuid
         username:
           type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
         syndicate_id:
           type: string
           format: uuid
@@ -3110,8 +3125,12 @@ components:
           $ref: "#/components/schemas/SpecialistVerificationStatus"
         user_status:
           $ref: "#/components/schemas/UserStatus"
+        is_discoverable:
+          type: boolean
+          description: True when the profile is visible in public discovery (verification active, account active, not deleted).
         pending_credentials_count:
           type: integer
+          description: Credentials waiting for review. 0 for suspended or deleted accounts.
         created_at:
           type: string
           format: date-time
@@ -4288,3 +4307,13 @@ components:
             status: 503
             code: MEDIA_BUSY
             message: Try again shortly
+    AccountNotReviewable:
+      description: The account is suspended or deleted, so it cannot be reviewed
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            status: 409
+            code: ACCOUNT_NOT_REVIEWABLE
+            message: The account is suspended or deleted, so it cannot be reviewed

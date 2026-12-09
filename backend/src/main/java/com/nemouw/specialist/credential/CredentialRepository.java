@@ -1,5 +1,6 @@
 package com.nemouw.specialist.credential;
 
+import com.nemouw.common.enums.UserStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.core.simple.JdbcClient.StatementSpec;
 import org.springframework.stereotype.Repository;
@@ -42,20 +43,34 @@ class CredentialRepository {
                 .list();
     }
 
-    /**
-     * A null status returns every status. Oldest first, so the queue is worked in order.
-     */
+    /** Credential owners with a suspended or deleted account are left out. */
     List<CredentialRow> findBySyndicate(UUID syndicateId, CredentialVerificationStatus status) {
         return jdbc.sql(SELECT + """
-                        JOIN specialists s ON s.id = c.specialist_id
-                        WHERE s.syndicate_id = :syndicateId
-                          AND (CAST(:status AS text) IS NULL OR c.verification_status = :status)
-                        ORDER BY c.created_at, c.id
-                        """)
+                    JOIN specialists s ON s.id = c.specialist_id
+                    JOIN users u ON u.id = s.user_id
+                    WHERE s.syndicate_id = :syndicateId
+                      AND u.status = :active
+                      AND (CAST(:status AS text) IS NULL OR c.verification_status = :status)
+                    ORDER BY c.created_at, c.id
+                    """)
                 .param("syndicateId", syndicateId)
+                .param("active", UserStatus.ACTIVE.code())
                 .param("status", status == null ? null : status.code())
                 .query(CredentialRow.class)
                 .list();
+    }
+
+    boolean ownerIsActive(UUID credentialId) {
+        return jdbc.sql("""
+                    SELECT EXISTS (
+                        SELECT 1 FROM specialist_credentials c
+                        JOIN specialists s ON s.id = c.specialist_id
+                        JOIN users u ON u.id = s.user_id
+                        WHERE c.id = :id AND (u.status = :active OR c.verification_status <> 'pending')""")
+                .param("id", credentialId)
+                .param("active", UserStatus.ACTIVE.code())
+                .query(Boolean.class)
+                .single();
     }
 
     Optional<CredentialRow> findOwned(UUID id, UUID specialistId) {

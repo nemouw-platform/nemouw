@@ -3,6 +3,7 @@ package com.nemouw.syndicate.staff;
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
 import com.nemouw.common.util.Validator;
+import com.nemouw.syndicate.SyndicateLookup;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateOwnerChangeRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffResponse;
 import org.slf4j.Logger;
@@ -21,16 +22,17 @@ class SyndicateOwnerService {
 
     private final SyndicateStaffRepository staff;
     private final SyndicateStaffAssembler assembler;
+    private final SyndicateLookup syndicates;
 
-    SyndicateOwnerService(SyndicateStaffRepository staff,
-                          SyndicateStaffAssembler assembler) {
+    SyndicateOwnerService(SyndicateStaffRepository staff, SyndicateStaffAssembler assembler, SyndicateLookup syndicates) {
         this.staff = staff;
         this.assembler = assembler;
+        this.syndicates = syndicates;
     }
 
     @Transactional
     SyndicateStaffResponse changeOwner(UUID syndicateId, SyndicateOwnerChangeRequest req) {
-        if (!staff.syndicateExists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
+        if (!syndicates.exists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
 
         new Validator().notNull("staff_id", req.staffId()).throwIfInvalid();
 

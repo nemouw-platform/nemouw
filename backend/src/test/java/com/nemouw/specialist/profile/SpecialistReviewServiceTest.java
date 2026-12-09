@@ -17,19 +17,11 @@ import java.util.UUID;
 
 import static com.nemouw.specialist.profile.SpecialistVerificationStatus.ACTIVE;
 import static com.nemouw.specialist.profile.SpecialistVerificationStatus.PENDING;
-import static com.nemouw.support.Fixtures.NOW;
-import static com.nemouw.support.Fixtures.OTHER_USER_ID;
-import static com.nemouw.support.Fixtures.USER_ID;
-import static com.nemouw.support.Fixtures.assertApiError;
+import static com.nemouw.support.Fixtures.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 class SpecialistReviewServiceTest {
     private static final UUID SPECIALIST_ID = UUID.fromString("5d0a7c34-81b2-4e69-a3f7-2c9e6b14d085");
@@ -121,6 +113,32 @@ class SpecialistReviewServiceTest {
         doThrow(Errors.accountDeleted()).when(accounts).suspend(USER_ID);
 
         assertApiError(() -> service.suspend(SPECIALIST_ID, REVIEWER_ID), ErrorCode.ACCOUNT_DELETED);
+    }
+
+    @Test
+    void verifyingASuspendedAccountIsRefusedAndTouchesNothing() {
+        when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING, UserStatus.SUSPENDED)));
+
+        assertApiError(() -> service.verify(SPECIALIST_ID, REVIEWER_ID), ErrorCode.ACCOUNT_NOT_REVIEWABLE);
+        verify(specialists, never()).markVerified(any(), any());
+    }
+
+    @Test
+    void rejectingADeletedAccountIsRefusedAndTouchesNothing() {
+        when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING, UserStatus.DELETED)));
+
+        assertApiError(() -> service.reject(SPECIALIST_ID, REVIEWER_ID, new SpecialistRejectionRequest("Licence not found")),
+                ErrorCode.ACCOUNT_NOT_REVIEWABLE);
+        verify(specialists, never()).markRejected(any(), any(), any());
+    }
+
+    @Test
+    void keepsTheEarlierVerificationOfASuspendedSpecialistUntouched() {
+        when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(ACTIVE, UserStatus.SUSPENDED)));
+
+        assertApiError(() -> service.verify(SPECIALIST_ID, REVIEWER_ID), ErrorCode.ACCOUNT_NOT_REVIEWABLE);
+        verify(specialists, never()).markVerified(any(), any());
+        verify(specialists, never()).markRejected(any(), any(), any());
     }
 
     private static SpecialistRow row(SpecialistVerificationStatus status) {

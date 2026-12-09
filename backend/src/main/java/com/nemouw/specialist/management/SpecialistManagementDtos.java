@@ -11,14 +11,17 @@ public final class SpecialistManagementDtos {
     private SpecialistManagementDtos() {
     }
 
-    public record SpecialistManagementRow(UUID id, String username, UUID syndicateId, String syndicateMemberNumber,
-                                          UUID specialtyId, SpecialistVerificationStatus verificationStatus,
-                                          UserStatus userStatus, int pendingCredentialsCount, Instant createdAt) {
+    public record SpecialistManagementRow(UUID id, String username, String firstName, String lastName,
+                                          UUID syndicateId, String syndicateMemberNumber, UUID specialtyId,
+                                          SpecialistVerificationStatus verificationStatus, UserStatus userStatus,
+                                          boolean isDiscoverable, int pendingCredentialsCount, Instant createdAt) {
 
         static SpecialistManagementRow from(ManagedSpecialistRow r) {
-            return new SpecialistManagementRow(r.id(), r.username(), r.syndicateId(), r.syndicateMemberNumber(),
-                    r.specialtyId(), SpecialistVerificationStatus.fromCode(r.verificationStatusCode()),
-                    UserStatus.fromCode(r.userStatusCode()), r.pendingCredentialsCount(), r.createdAt().toInstant());
+            return new SpecialistManagementRow(r.id(), r.username(), r.firstName(), r.lastName(), r.syndicateId(),
+                    r.syndicateMemberNumber(), r.specialtyId(),
+                    SpecialistVerificationStatus.fromCode(r.verificationStatusCode()),
+                    UserStatus.fromCode(r.userStatusCode()), r.isDiscoverable(), r.pendingCredentialsCount(),
+                    r.createdAt().toInstant());
         }
     }
 

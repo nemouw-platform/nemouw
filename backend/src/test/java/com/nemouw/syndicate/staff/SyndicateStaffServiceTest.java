@@ -3,6 +3,7 @@ package com.nemouw.syndicate.staff;
 import com.nemouw.common.enums.LocaleCode;
 import com.nemouw.common.enums.UserRole;
 import com.nemouw.common.exception.*;
+import com.nemouw.syndicate.SyndicateLookup;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffEmailRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffInviteRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffResponse;
@@ -39,7 +40,8 @@ class SyndicateStaffServiceTest {
     private final InviteService invites = mock(InviteService.class);
     private final SyndicateStaffAssembler assembler = mock(SyndicateStaffAssembler.class);
     private final TransactionTemplate tx = mock(TransactionTemplate.class);
-    private final SyndicateStaffService service = new SyndicateStaffService(staff, accounts, invites, assembler, tx);
+    private final SyndicateLookup syndicates = mock(SyndicateLookup.class);
+    private final SyndicateStaffService service = new SyndicateStaffService(staff, syndicates, accounts, invites, assembler, tx);
 
     SyndicateStaffServiceTest() {
         when(tx.execute(any())).thenAnswer(call ->
@@ -63,11 +65,11 @@ class SyndicateStaffServiceTest {
     }
 
     private void givenSyndicate() {
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
     }
 
     private void givenInviteCanSucceed() {
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
         when(invites.createPendingAccount(any(), any(), any(), any())).thenReturn(INVITE);
         when(staff.insertMember(any(), any(), any())).thenReturn(STAFF_ID);
         givenMember();
@@ -86,7 +88,7 @@ class SyndicateStaffServiceTest {
         void listsTheStaffOfAKnownSyndicateInOneAssemblerCall() {
             List<SyndicateStaffRow> rows = List.of(StaffRows.owner(), StaffRows.member());
             List<SyndicateStaffResponse> responses = rows.stream().map(StaffRows::response).toList();
-            when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+            when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
             when(staff.findBySyndicate(SYNDICATE_ID)).thenReturn(rows);
             when(assembler.toResponses(rows)).thenReturn(responses);
 
@@ -201,7 +203,7 @@ class SyndicateStaffServiceTest {
 
         @Test
         void passesOnAnEmailThatIsAlreadyRegisteredWithoutAddingAMember() {
-            when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+            when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
             when(invites.createPendingAccount(any(), any(), any(), any())).thenThrow(Errors.emailTaken());
 
             assertApiError(() -> service.invite(SYNDICATE_ID, invite("Layla", "Khoury", "a@b.org", "Registrar")),

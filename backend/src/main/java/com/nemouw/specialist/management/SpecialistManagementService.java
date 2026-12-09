@@ -2,9 +2,12 @@ package com.nemouw.specialist.management;
 
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
-import com.nemouw.specialist.management.SpecialistListParser.Query;
+import com.nemouw.common.query.ListQuery;
+import com.nemouw.common.query.Pagination;
+import com.nemouw.specialist.management.ManagedSpecialistRepository.Filter;
 import com.nemouw.specialist.management.SpecialistManagementDtos.SpecialistManagementPage;
 import com.nemouw.specialist.management.SpecialistManagementDtos.SpecialistManagementRow;
+import com.nemouw.syndicate.SyndicateLookup;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.MultiValueMap;
@@ -16,15 +19,17 @@ import java.util.UUID;
 @Service
 class SpecialistManagementService {
     private final ManagedSpecialistRepository specialists;
+    private final SyndicateLookup syndicates;
 
-    SpecialistManagementService(ManagedSpecialistRepository specialists) {
+    SpecialistManagementService(ManagedSpecialistRepository specialists, SyndicateLookup syndicates) {
         this.specialists = specialists;
+        this.syndicates = syndicates;
     }
 
     @Transactional(readOnly = true)
     SpecialistManagementPage listForSyndicate(UUID syndicateId, MultiValueMap<String, String> params) {
-        if (!specialists.syndicateExists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
-        return page(SpecialistListParser.forSyndicate(params).inSyndicate(syndicateId));
+        if (!syndicates.exists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
+        return page(SpecialistListParser.forSyndicate(syndicateId, params));
     }
 
     @Transactional(readOnly = true)
@@ -32,9 +37,10 @@ class SpecialistManagementService {
         return page(SpecialistListParser.forAdmin(params));
     }
 
-    private SpecialistManagementPage page(Query query) {
-        List<SpecialistManagementRow> data = specialists.search(query.filter(), query.pageSize(), query.offset())
-                .stream().map(SpecialistManagementRow::from).toList();
-        return new SpecialistManagementPage(data, query.page(), query.pageSize(), specialists.count(query.filter()));
+    private SpecialistManagementPage page(ListQuery<Filter> query) {
+        Pagination pagination = query.pagination();
+        List<SpecialistManagementRow> data = specialists.search(query.filter(), pagination).stream()
+                .map(SpecialistManagementRow::from).toList();
+        return new SpecialistManagementPage(data, pagination.page(), pagination.pageSize(), specialists.count(query.filter()));
     }
 }

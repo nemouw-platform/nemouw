@@ -5,14 +5,14 @@ import com.nemouw.specialist.availability.WeekDay;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-/** SQL fragments shared by search and the public profile. */
-final class PublicSql {
+/** SQL fragments shared by search, the public profile and the specialist management lists. */
+public final class PublicSql {
     static final String DEFAULT_LOCALE = "en";
 
     /** Verified profile and an active, non-deleted account. */
-    static final String DISCOVERABLE = """
-            s.verification_status = 'active' AND s.deleted_at IS NULL
-              AND u.status = 'active' AND u.deleted_at IS NULL""";
+    public static final String DISCOVERABLE = """
+        s.verification_status = 'active' AND s.deleted_at IS NULL
+          AND u.status = 'active' AND u.deleted_at IS NULL""";
 
     static final String COVERS_AGE = "COALESCE(s.min_age_treated, 0) <= :patientAge"
             + " AND COALESCE(s.max_age_treated, 150) >= :patientAge";

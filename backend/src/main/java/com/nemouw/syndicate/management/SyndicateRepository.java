@@ -40,13 +40,6 @@ class SyndicateRepository {
                 .optional();
     }
 
-    boolean existsById(UUID id) {
-        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM syndicates WHERE id = :id)")
-                .param("id", id)
-                .query(Boolean.class)
-                .single();
-    }
-
     boolean existsByCountryAndSpecialty(UUID countryId, UUID specialtyId) {
         return jdbc.sql("""
                         SELECT EXISTS (SELECT 1 FROM syndicates
