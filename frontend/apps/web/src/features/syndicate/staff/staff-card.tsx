@@ -33,7 +33,7 @@ export function StaffCard({
   const invited = member.user?.user_status === "pending"
 
   return (
-    <li className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium">{name}</span>
@@ -83,6 +83,6 @@ export function StaffCard({
           </Button>
         </div>
       )}
-    </li>
+    </div>
   )
 }

@@ -2,7 +2,7 @@
 
 import { buttonVariants } from "@workspace/ui/components/button"
 import { isApiError } from "@workspace/api"
-import { Card, CardContent } from "@workspace/ui/components/card"
+import { DataList, EmptyState } from "@workspace/ui/components/data-list"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { ArrowLeftIcon, FileTextIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
@@ -90,27 +90,21 @@ function ReviewBody({ specialistId }: { specialistId: string }) {
               {t("credentialsDescription")}
             </p>
           </div>
-          {review.credentials.length === 0 ? (
-            <Card>
-              <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-                <FileTextIcon
-                  aria-hidden
-                  className="size-8 text-muted-foreground"
-                />
-                <p className="text-sm text-muted-foreground">
-                  {t("credentialsEmpty")}
-                </p>
-              </CardContent>
-            </Card>
-          ) : (
-            review.credentials.map((credential) => (
+          <DataList
+            label={t("credentialsTitle")}
+            items={review.credentials}
+            getKey={(credential) => credential.id ?? ""}
+            className="gap-3"
+            empty={
+              <EmptyState icon={FileTextIcon} title={t("credentialsEmpty")} />
+            }
+            renderCard={(credential) => (
               <CredentialReview
-                key={credential.id}
                 credential={credential}
                 onChange={load.setCredential}
               />
-            ))
-          )}
+            )}
+          />
         </section>
       </>
     )
