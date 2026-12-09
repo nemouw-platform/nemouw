@@ -8,9 +8,11 @@ import { Button } from "@workspace/ui/components/button"
 type ThemeToggleProps = {
   // Accessible name; apps pass a translated string
   label?: string
+  /** e.g. a larger size for a roomier bar */
+  className?: string
 }
 
-function ThemeToggle({ label = "Toggle theme" }: ThemeToggleProps) {
+function ThemeToggle({ label = "Toggle theme", className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme()
 
   return (
@@ -18,6 +20,7 @@ function ThemeToggle({ label = "Toggle theme" }: ThemeToggleProps) {
       variant="outline"
       size="icon"
       aria-label={label}
+      className={className}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <SunIcon className="dark:hidden" />

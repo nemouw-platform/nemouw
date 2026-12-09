@@ -27,6 +27,8 @@ interface LanguageMenuProps {
   label: string
   /** Text next to the globe; defaults to the current language's label */
   triggerText?: React.ReactNode
+  /** Styles the globe button, e.g. a larger size for a roomier bar */
+  triggerClassName?: string
 }
 
 /**
@@ -38,6 +40,7 @@ export function LanguageMenu({
   value,
   label,
   triggerText,
+  triggerClassName,
 }: LanguageMenuProps) {
   const current = options.find((option) => option.value === value)
 
@@ -49,6 +52,7 @@ export function LanguageMenu({
             variant="ghost"
             size="sm"
             aria-label={current ? `${label}: ${current.label}` : label}
+            className={triggerClassName}
           />
         }
       >

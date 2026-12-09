@@ -1,10 +1,10 @@
 import { Logo } from "@workspace/ui/components/logo"
-import { ThemeToggle } from "@workspace/ui/components/theme-toggle"
 import { cacheLife } from "next/cache"
 import { useLocale, useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 
 import { LocaleSwitcher } from "@/components/locale-switcher"
+import { ThemeButton } from "@/components/theme-button"
 import { BrandPanel } from "@/features/auth/components/brand-panel"
 import { Link } from "@/i18n/navigation"
 
@@ -25,12 +25,12 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <Link href="/" aria-label={t("Metadata.title")}>
             <Logo
               locale={locale === "ar" ? "ar" : "en"}
-              className="h-12 sm:h-14"
+              className="h-14 sm:h-16"
             />
           </Link>
           <div className="flex items-center gap-1">
             <LocaleSwitcher compact />
-            <ThemeToggle label={t("Common.toggleTheme")} />
+            <ThemeButton />
           </div>
         </header>
 
