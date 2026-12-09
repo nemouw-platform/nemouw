@@ -1,9 +1,9 @@
 package com.nemouw.support;
 
-import com.nemouw.user.session.ClientInfo;
 import com.nemouw.common.config.AppProperties;
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
+import com.nemouw.user.session.ClientInfo;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
@@ -11,11 +11,7 @@ import org.springframework.transaction.TransactionStatus;
 import org.springframework.transaction.support.SimpleTransactionStatus;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import java.time.Clock;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
+import java.time.*;
 import java.util.List;
 import java.util.UUID;
 
@@ -56,9 +52,16 @@ public final class Fixtures {
         return new AppProperties(
                 new AppProperties.Security(JWT_SECRET, OTP_SECRET, cookieSecure, trustProxy, 900, 90),
                 new AppProperties.Cors(List.of("https://app.nemouw.com"), false),
-                new AppProperties.RateLimit(20),
+                rateLimit(20),
                 new AppProperties.Mail("re_live_7Hq2Zk9Xw4", "Nemouw <no-reply@nemouw.com>", "https://app.nemouw.com",
                         AppProperties.Mail.Delivery.LIVE, "target/dev-mails"));
+    }
+
+    /** A valid rate-limit block whose every per-route budget is 10 requests a minute. */
+    public static AppProperties.RateLimit rateLimit(int requestsPerSecond) {
+        var budget = new AppProperties.RateLimit.Budget(10, Duration.ofMinutes(1));
+        return new AppProperties.RateLimit(requestsPerSecond,
+                new AppProperties.RateLimit.Store(1_000, Duration.ofMinutes(15)), budget, budget, budget, budget);
     }
 
     /** The default props() with only the mail delivery mode swapped. */
