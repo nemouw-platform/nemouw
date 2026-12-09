@@ -4,6 +4,7 @@ import { localeNames, localeShortNames, locales } from "@workspace/i18n"
 import { LanguageMenu } from "@workspace/ui/components/language-menu"
 import { useLocale, useTranslations } from "next-intl"
 
+import { BAR_LANGUAGE } from "@/components/navbar/bar-styles"
 import { getPathname, usePathname } from "@/i18n/navigation"
 
 interface LocaleSwitcherProps {
@@ -25,6 +26,7 @@ export function LocaleSwitcher({ compact = false }: LocaleSwitcherProps) {
       label={t("language")}
       value={current}
       triggerText={compact ? localeShortNames[current] : undefined}
+      triggerClassName={BAR_LANGUAGE}
       options={locales.map((locale) => ({
         value: locale,
         label: localeNames[locale],

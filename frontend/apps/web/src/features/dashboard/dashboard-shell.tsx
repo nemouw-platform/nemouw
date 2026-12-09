@@ -1,9 +1,9 @@
 import { SheetFooter } from "@workspace/ui/components/sheet"
 import { Skeleton } from "@workspace/ui/components/skeleton"
-import { ThemeToggle } from "@workspace/ui/components/theme-toggle"
 import { useTranslations } from "next-intl"
 
 import { LocaleSwitcher } from "@/components/locale-switcher"
+import { ThemeButton } from "@/components/theme-button"
 import { MobileMenu } from "@/components/navbar"
 import { SiteHeader } from "@/components/site-header"
 import { SignOutButton } from "@/features/auth/components/sign-out-button"
@@ -34,7 +34,7 @@ export function DashboardShell({
       <SiteHeader>
         <div className="ms-auto hidden items-center gap-1 lg:flex">
           <LocaleSwitcher compact />
-          <ThemeToggle label={t("toggleTheme")} />
+          <ThemeButton />
           <SignOutButton className="ms-2" />
         </div>
 
@@ -46,7 +46,7 @@ export function DashboardShell({
             <SignOutButton size="lg" className="justify-start" />
             <div className="flex items-center justify-between">
               <LocaleSwitcher />
-              <ThemeToggle label={t("toggleTheme")} />
+              <ThemeButton />
             </div>
           </SheetFooter>
         </MobileMenu>

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 
+import { BAR_BUTTON } from "@/components/navbar/bar-styles"
 import { SignOutButton } from "@/features/auth/components/sign-out-button"
 import { homePathFor } from "@/features/auth/lib/constants"
 import { getCookieSession } from "@/features/auth/session/server-session"
@@ -47,10 +48,7 @@ async function SessionLinks({
     <div className={className}>
       <SignOutButton size={size} />
       {home !== "/" && (
-        <Link
-          href={home}
-          className={buttonVariants({ size })}
-        >
+        <Link href={home} className={cn(buttonVariants({ size }), BAR_BUTTON)}>
           <LayoutDashboardIcon data-icon="inline-start" />
           {t("dashboard")}
         </Link>
@@ -74,14 +72,14 @@ function GuestLinks({
     >
       <Link
         href="/login"
-        className={buttonVariants({ variant: "ghost", size })}
+        className={cn(buttonVariants({ variant: "ghost", size }), BAR_BUTTON)}
         tabIndex={placeholder ? -1 : undefined}
       >
         {t("logIn")}
       </Link>
       <Link
         href="/signup"
-        className={buttonVariants({ size })}
+        className={cn(buttonVariants({ size }), BAR_BUTTON)}
         tabIndex={placeholder ? -1 : undefined}
       >
         {t("join")}

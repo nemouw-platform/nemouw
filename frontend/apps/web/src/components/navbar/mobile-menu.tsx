@@ -11,9 +11,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/ui/components/sheet"
+import { cn } from "@workspace/ui/lib/utils"
 import { MenuIcon, XIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
+
+import { BAR_ICON } from "@/components/navbar/bar-styles"
 
 interface MobileMenuProps {
   /** The drawer's content: the links and the account actions */
@@ -40,7 +43,7 @@ export function MobileMenu({ children, className }: MobileMenuProps) {
             variant="ghost"
             size="icon-lg"
             aria-label={t("openMenu")}
-            className={className}
+            className={cn(BAR_ICON, className)}
           />
         }
       >
@@ -54,9 +57,9 @@ export function MobileMenu({ children, className }: MobileMenuProps) {
         }}
       >
         {/* Same height and logo as the navbar, so the top lines up with it */}
-        <SheetHeader className="h-16 flex-row items-center justify-between py-0">
+        <SheetHeader className="h-20 flex-row items-center justify-between py-0">
           <SheetTitle>
-            <Logo locale={locale === "ar" ? "ar" : "en"} className="h-12" />
+            <Logo locale={locale === "ar" ? "ar" : "en"} className="h-14" />
             <span className="sr-only">{t("menu")}</span>
           </SheetTitle>
           <SheetClose
@@ -65,6 +68,7 @@ export function MobileMenu({ children, className }: MobileMenuProps) {
                 variant="ghost"
                 size="icon-lg"
                 aria-label={t("closeMenu")}
+                className={BAR_ICON}
               />
             }
           >

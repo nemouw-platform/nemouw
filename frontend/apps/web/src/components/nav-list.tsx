@@ -20,7 +20,7 @@ const variants = {
     list: "flex items-center",
     link: cn(
       focusRing,
-      "rounded-md px-2.5 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+      "rounded-md px-2.5 py-2 text-[0.9375rem] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
     ),
   },
   /** Stacked, inside the mobile drawer */
