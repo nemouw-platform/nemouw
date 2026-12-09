@@ -25,7 +25,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <Link href="/" aria-label={t("Metadata.title")}>
             <Logo
               locale={locale === "ar" ? "ar" : "en"}
-              className="h-12 sm:h-14"
+              className="h-14 sm:h-16"
             />
           </Link>
           <div className="flex items-center gap-1">

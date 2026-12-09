@@ -26,7 +26,7 @@ export function Navbar() {
       <div className="ms-auto hidden items-center gap-1 xl:flex">
         <LocaleSwitcher compact />
         <ThemeButton />
-        <AccountLinks className="ms-2 flex items-center gap-1.5" />
+        <AccountLinks className="ms-1 flex items-center gap-1.5" />
       </div>
 
       <MobileMenu className="ms-auto xl:hidden">

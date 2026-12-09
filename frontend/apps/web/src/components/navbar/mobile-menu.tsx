@@ -59,7 +59,7 @@ export function MobileMenu({ children, className }: MobileMenuProps) {
         {/* Same height and logo as the navbar, so the top lines up with it */}
         <SheetHeader className="h-20 flex-row items-center justify-between py-0">
           <SheetTitle>
-            <Logo locale={locale === "ar" ? "ar" : "en"} className="h-14" />
+            <Logo locale={locale === "ar" ? "ar" : "en"} className="h-16" />
             <span className="sr-only">{t("menu")}</span>
           </SheetTitle>
           <SheetClose
