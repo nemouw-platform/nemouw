@@ -133,7 +133,7 @@ public class SecurityConfig {
                         .requestMatchers(API + "/syndicates/**").hasAnyRole(ADMIN, STAFF)
                         .requestMatchers(API + "/credentials/**").hasAnyRole(ADMIN, STAFF)
                         .requestMatchers(API + "/specialists/by-id/**").hasAnyRole(ADMIN, STAFF)
-                        .requestMatchers(API + "/admins/**", API + "/admin/users/**").hasRole(ADMIN)
+                        .requestMatchers(API + "/admins/**", API + "/admin/users/**", API + "/admin/specialists").hasRole(ADMIN)
                         .anyRequest().denyAll())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(errors)
