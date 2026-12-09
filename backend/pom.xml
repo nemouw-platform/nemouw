@@ -72,6 +72,17 @@
 			<version>1.85.2</version>
 		</dependency>
 
+		<!-- Rate limiting; Caffeine's version is managed by Spring Boot -->
+		<dependency>
+			<groupId>com.bucket4j</groupId>
+			<artifactId>bucket4j_jdk17-core</artifactId>
+			<version>8.22.0</version>
+		</dependency>
+		<dependency>
+			<groupId>com.github.ben-manes.caffeine</groupId>
+			<artifactId>caffeine</artifactId>
+		</dependency>
+
 		<!-- ===== Persistence ===== -->
 		<!-- Spring Data JPA (Hibernate) for simple CRUD; auth keeps using JdbcClient (included transitively). -->
 		<dependency>
