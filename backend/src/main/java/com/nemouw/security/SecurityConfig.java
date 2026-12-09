@@ -2,7 +2,6 @@ package com.nemouw.security;
 
 import com.nemouw.common.config.AppProperties;
 import com.nemouw.common.enums.UserRole;
-import com.nemouw.common.web.ClientIpResolver;
 import com.nemouw.common.web.TraceIdFilter;
 import com.nemouw.user.session.TokenClaims;
 import jakarta.servlet.http.Cookie;
@@ -16,12 +15,14 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.AndRequestMatcher;
 import org.springframework.security.web.util.matcher.NegatedRequestMatcher;
@@ -70,6 +71,10 @@ public class SecurityConfig {
     private static final String SPECIALIST_PROFILE = API + "/specialists/*";
     private static final String OWN_PROFILE = API + "/specialists/me";
 
+    private static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
+    private static final long HSTS_MAX_AGE_SECONDS = 31_536_000;
+    private static final RequestMatcher ANY_REQUEST = _ -> true;
+
     /** Only exists when app.docs.enabled=true (local development). */
     @Bean
     @Order(0)
@@ -83,9 +88,8 @@ public class SecurityConfig {
 
     @Bean
     @Order(1)
-    SecurityFilterChain publicAuthChain(HttpSecurity http, RateLimiter limiter, ClientIpResolver clientIp,
-                                        SecurityErrorHandler errors) {
-        applyStatelessDefaults(http, new RateLimitFilter(limiter, clientIp, errors));
+    SecurityFilterChain publicAuthChain(HttpSecurity http, RateLimitFilterFactory rateLimits) {
+        applyStatelessDefaults(http, rateLimits.create());
 
         return http
                 .securityMatcher(PUBLIC_AUTH)
@@ -95,9 +99,8 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    SecurityFilterChain publicReadChain(HttpSecurity http, RateLimiter limiter, ClientIpResolver clientIp,
-                                        SecurityErrorHandler errors) {
-        applyStatelessDefaults(http, new RateLimitFilter(limiter, clientIp, errors));
+    SecurityFilterChain publicReadChain(HttpSecurity http, RateLimitFilterFactory rateLimits) {
+        applyStatelessDefaults(http, rateLimits.create());
 
         var path = PathPatternRequestMatcher.withDefaults();
         RequestMatcher[] reads = Arrays.stream(PUBLIC_READS)
@@ -115,9 +118,9 @@ public class SecurityConfig {
 
     @Bean
     @Order(3)
-    SecurityFilterChain apiChain(HttpSecurity http, RateLimiter limiter, ClientIpResolver clientIp,
+    SecurityFilterChain apiChain(HttpSecurity http, RateLimitFilterFactory rateLimits,
                                  SecurityErrorHandler errors, JwtDecoder jwtDecoder) {
-        applyStatelessDefaults(http, new RateLimitFilter(limiter, clientIp, errors));
+        applyStatelessDefaults(http, rateLimits.create());
 
         return http
                 .securityMatcher(API + "/**")
@@ -130,6 +133,7 @@ public class SecurityConfig {
                         .requestMatchers(API + "/syndicates/**").hasAnyRole(ADMIN, STAFF)
                         .requestMatchers(API + "/credentials/**").hasAnyRole(ADMIN, STAFF)
                         .requestMatchers(API + "/specialists/by-id/**").hasAnyRole(ADMIN, STAFF)
+                        .requestMatchers(API + "/admins/**", API + "/admin/users/**", API + "/admin/specialists").hasRole(ADMIN)
                         .anyRequest().denyAll())
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(errors)
@@ -147,9 +151,9 @@ public class SecurityConfig {
 
     @Bean
     @Order(4)
-    SecurityFilterChain fallbackChain(HttpSecurity http, RateLimiter limiter, ClientIpResolver clientIp,
+    SecurityFilterChain fallbackChain(HttpSecurity http, RateLimitFilterFactory rateLimits,
                                       SecurityErrorHandler errors) {
-        applyStatelessDefaults(http, new RateLimitFilter(limiter, clientIp, errors));
+        applyStatelessDefaults(http, rateLimits.create());
 
         return http
                 .authorizeHttpRequests(auth -> auth
@@ -166,11 +170,24 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
+                .headers(SecurityConfig::applyApiHeaders)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
                 .addFilterAfter(rateLimit, CorsFilter.class);   // after CORS, so a 429 still carries CORS headers
+    }
+
+    private static void applyApiHeaders(HeadersConfigurer<HttpSecurity> headers) {
+        headers
+                .contentTypeOptions(Customizer.withDefaults())
+                .frameOptions(HeadersConfigurer.FrameOptionsConfig::deny)
+                .referrerPolicy(referrer -> referrer.policy(ReferrerPolicy.NO_REFERRER))
+                .contentSecurityPolicy(csp -> csp.policyDirectives(API_CSP))
+                .httpStrictTransportSecurity(hsts -> hsts
+                        .requestMatcher(ANY_REQUEST)
+                        .includeSubDomains(true)
+                        .maxAgeInSeconds(HSTS_MAX_AGE_SECONDS));
     }
 
     private static String accessTokenFromCookie(HttpServletRequest request) {

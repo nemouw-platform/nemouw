@@ -1298,6 +1298,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
   /admin/specialists:
     get:
       operationId: listAllSpecialists
@@ -1347,6 +1349,8 @@ paths:
                 $ref: "#/components/schemas/SpecialistManagementPage"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
   # ---------------------------------------------------------------------
   # Verification
   # ---------------------------------------------------------------------
