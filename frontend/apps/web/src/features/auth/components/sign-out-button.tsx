@@ -1,10 +1,12 @@
 "use client"
 
 import { Button } from "@workspace/ui/components/button"
+import { cn } from "@workspace/ui/lib/utils"
 import { LoaderCircleIcon, LogOutIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
+import { BAR_BUTTON } from "@/components/navbar/bar-styles"
 import { signOut } from "@/features/auth/session/end-session"
 import { authApi } from "@/lib/api"
 
@@ -23,7 +25,7 @@ export function SignOutButton({
     <Button
       variant="ghost"
       size={size}
-      className={className}
+      className={cn(BAR_BUTTON, className)}
       disabled={pending}
       onClick={() => {
         setPending(true)
