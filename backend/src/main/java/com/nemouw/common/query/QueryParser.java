@@ -6,10 +6,8 @@ import com.nemouw.common.query.QuerySpec.SortKey;
 import com.nemouw.common.util.Validator;
 import org.springframework.util.MultiValueMap;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -18,6 +16,7 @@ import java.util.regex.Pattern;
  * {@link Validator}, so a resource can add its own checks and fail once with every problem.
  */
 public final class QueryParser {
+    public static final int MAX_PAGE = 10_000;
     public static final int DEFAULT_PAGE_SIZE = 20;
     private static final int MAX_VALUES = 10;
     private static final int MAX_FILTERS = 20;
@@ -36,7 +35,7 @@ public final class QueryParser {
 
     public static QuerySpec parse(FieldSet fields, MultiValueMap<String, String> params, Validator v, int maxPageSize) {
         QueryParser p = new QueryParser(fields, params, v);
-        Integer page = integer(params, "page", 1, 10_000, v);
+        Integer page = integer(params, "page", 1, MAX_PAGE, v);
         Integer size = integer(params, "page_size", 1, maxPageSize, v);
         return new QuerySpec(p.filters(), p.sorts(), page == null ? 1 : page, size == null ? DEFAULT_PAGE_SIZE : size);
     }
@@ -53,6 +52,28 @@ public final class QueryParser {
         }
         fail(v, name, "must be a whole number from " + min + " to " + max);
         return null;
+    }
+
+    /** A coded value found by {@code lookup}, or null when absent or unknown (the error is recorded). */
+    public static <E> E option(MultiValueMap<String, String> params, String name,
+                               Function<String, Optional<E>> lookup, Validator v) {
+        String raw = params.getFirst(name);
+        if (raw == null || raw.isBlank()) return null;
+        Optional<E> value = lookup.apply(raw.trim());
+        if (value.isEmpty()) fail(v, name, "is not a valid value");
+        return value.orElse(null);
+    }
+
+    /** A UUID parameter, or null when absent or malformed (the error is recorded). */
+    public static UUID uuid(MultiValueMap<String, String> params, String name, Validator v) {
+        String raw = params.getFirst(name);
+        if (raw == null || raw.isBlank()) return null;
+        try {
+            return UUID.fromString(raw.trim());
+        } catch (IllegalArgumentException e) {
+            fail(v, name, "must be a UUID");
+            return null;
+        }
     }
 
     private List<SortKey> sorts() {
