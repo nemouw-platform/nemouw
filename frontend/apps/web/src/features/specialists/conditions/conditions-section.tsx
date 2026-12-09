@@ -1,6 +1,6 @@
 "use client"
 
-import { Card, CardContent } from "@workspace/ui/components/card"
+import { EmptyState } from "@workspace/ui/components/data-list"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { StethoscopeIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -33,19 +33,7 @@ export function ConditionsSection() {
   } else if (list.isLoading || treated.isLoading) {
     body = <Skeleton className="h-80 w-full rounded-xl" />
   } else if (list.conditions.length === 0) {
-    body = (
-      <Card>
-        <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-          <StethoscopeIcon
-            aria-hidden
-            className="size-8 text-muted-foreground"
-          />
-          <p className="max-w-sm text-sm text-pretty text-muted-foreground">
-            {t("empty")}
-          </p>
-        </CardContent>
-      </Card>
-    )
+    body = <EmptyState icon={StethoscopeIcon} title={t("empty")} />
   } else {
     body = (
       <ConditionsForm

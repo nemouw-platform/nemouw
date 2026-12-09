@@ -1,6 +1,6 @@
 "use client"
 
-import { Card, CardContent } from "@workspace/ui/components/card"
+import { DataList, EmptyState } from "@workspace/ui/components/data-list"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import {
   Tabs,
@@ -62,52 +62,46 @@ export function QueueSection() {
           )
           return (
             <TabsContent key={filter} value={filter}>
-              {shown.length === 0 ? (
-                <Card>
-                  <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-                    <ClipboardCheckIcon
-                      aria-hidden
-                      className="size-8 text-muted-foreground"
-                    />
-                    <p className="text-sm text-muted-foreground">
-                      {t(`empty.${filter}`)}
-                    </p>
-                  </CardContent>
-                </Card>
-              ) : (
-                <ul className="flex flex-col gap-3">
-                  {shown.map((entry) => {
-                    const specialist = specialists.get(entry.specialistId)
-                    const status = specialist?.verification_status ?? "pending"
-                    return (
-                      <li key={entry.specialistId}>
-                        <Link
-                          href={specialistReviewPath(entry.specialistId)}
-                          className="group flex items-center gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
-                        >
-                          <SpecialistIdentity specialist={specialist} />
-                          <span className="ms-auto flex shrink-0 flex-col items-end gap-1.5">
-                            <StatusBadge status={status}>
-                              {tStatus(status)}
-                            </StatusBadge>
-                            <span className="text-xs text-muted-foreground">
-                              {entry.pending > 0
-                                ? t("pendingCredentials", {
-                                    count: entry.pending,
-                                  })
-                                : t("credentialsReviewed")}
-                            </span>
-                          </span>
-                          <ChevronRightIcon
-                            aria-hidden
-                            className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100"
-                          />
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
-              )}
+              <DataList
+                label={t(`filter.${filter}`)}
+                items={shown}
+                getKey={(entry) => entry.specialistId}
+                className="gap-3"
+                empty={
+                  <EmptyState
+                    icon={ClipboardCheckIcon}
+                    title={t(`empty.${filter}`)}
+                  />
+                }
+                renderCard={(entry) => {
+                  const specialist = specialists.get(entry.specialistId)
+                  const status = specialist?.verification_status ?? "pending"
+                  return (
+                    <Link
+                      href={specialistReviewPath(entry.specialistId)}
+                      className="group flex items-center gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+                    >
+                      <SpecialistIdentity specialist={specialist} />
+                      <span className="ms-auto flex shrink-0 flex-col items-end gap-1.5">
+                        <StatusBadge status={status}>
+                          {tStatus(status)}
+                        </StatusBadge>
+                        <span className="text-xs text-muted-foreground">
+                          {entry.pending > 0
+                            ? t("pendingCredentials", {
+                                count: entry.pending,
+                              })
+                            : t("credentialsReviewed")}
+                        </span>
+                      </span>
+                      <ChevronRightIcon
+                        aria-hidden
+                        className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100"
+                      />
+                    </Link>
+                  )
+                }}
+              />
             </TabsContent>
           )
         })}

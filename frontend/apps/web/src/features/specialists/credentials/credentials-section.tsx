@@ -1,8 +1,7 @@
 "use client"
 
 import { Button } from "@workspace/ui/components/button"
-import { Card, CardContent } from "@workspace/ui/components/card"
-import { Skeleton } from "@workspace/ui/components/skeleton"
+import { DataList, EmptyState } from "@workspace/ui/components/data-list"
 import { FileBadgeIcon, PlusIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
@@ -35,41 +34,35 @@ export function CredentialsSection() {
     </Button>
   )
 
-  let list: React.ReactNode
-  if (failed) {
-    list = (
-      <LoadError
-        message={generalErrorMessage(error, tFormErrors)}
-        onRetry={retry}
-      />
-    )
-  } else if (isLoading) {
-    list = <Skeleton className="h-36 w-full rounded-xl" />
-  } else if (credentials.length === 0) {
-    list = (
-      <Card>
-        <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-          <FileBadgeIcon aria-hidden className="size-8 text-muted-foreground" />
-          <div className="flex flex-col gap-1">
-            <p className="font-medium">{t("empty.title")}</p>
-            <p className="max-w-sm text-sm text-pretty text-muted-foreground">
-              {t("empty.description")}
-            </p>
-          </div>
-          {addButton}
-        </CardContent>
-      </Card>
-    )
-  } else {
-    list = credentials.map((credential) => (
-      <CredentialCard
-        key={credential.id}
-        credential={credential}
-        onEdit={() => setEditing(credential.id ?? null)}
-        onWithdrawn={removed}
-      />
-    ))
-  }
+  const list = failed ? (
+    <LoadError
+      message={generalErrorMessage(error, tFormErrors)}
+      onRetry={retry}
+    />
+  ) : (
+    <DataList
+      label={t("title")}
+      loading={isLoading}
+      items={credentials}
+      getKey={(credential) => credential.id ?? ""}
+      className="gap-6"
+      empty={
+        <EmptyState
+          icon={FileBadgeIcon}
+          title={t("empty.title")}
+          description={t("empty.description")}
+          action={addButton}
+        />
+      }
+      renderCard={(credential) => (
+        <CredentialCard
+          credential={credential}
+          onEdit={() => setEditing(credential.id ?? null)}
+          onWithdrawn={removed}
+        />
+      )}
+    />
+  )
   // The credential being edited; none while adding one
   const current = credentials.find((credential) => credential.id === editing)
 

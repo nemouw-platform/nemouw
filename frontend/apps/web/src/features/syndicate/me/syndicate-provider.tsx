@@ -1,7 +1,7 @@
 "use client"
 
 import type { SyndicateResponse, SyndicateStaffResponse } from "@workspace/api"
-import { Card, CardContent } from "@workspace/ui/components/card"
+import { EmptyState } from "@workspace/ui/components/data-list"
 import { useLoad } from "@workspace/ui/hooks/use-load"
 import { Building2Icon } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -82,15 +82,11 @@ export function SyndicateProvider({
   if (load.isLoading) return fallback
   if (!value) {
     return (
-      <Card>
-        <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
-          <Building2Icon aria-hidden className="size-8 text-muted-foreground" />
-          <p className="font-medium">{t("noSyndicate.title")}</p>
-          <p className="max-w-sm text-sm text-pretty text-muted-foreground">
-            {t("noSyndicate.description")}
-          </p>
-        </CardContent>
-      </Card>
+      <EmptyState
+        icon={Building2Icon}
+        title={t("noSyndicate.title")}
+        description={t("noSyndicate.description")}
+      />
     )
   }
   return <SyndicateContext value={value}>{children}</SyndicateContext>
