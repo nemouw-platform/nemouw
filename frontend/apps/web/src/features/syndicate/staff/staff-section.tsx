@@ -2,7 +2,7 @@
 
 import type { SyndicateStaffResponse } from "@workspace/api"
 import { Button } from "@workspace/ui/components/button"
-import { Skeleton } from "@workspace/ui/components/skeleton"
+import { DataList } from "@workspace/ui/components/data-list"
 import { UserPlusIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
@@ -33,32 +33,29 @@ export function StaffSection() {
   const [editing, setEditing] = React.useState<Editing | null>(null)
   const close = () => setEditing(null)
 
-  let body: React.ReactNode
-  if (load.failed) {
-    body = (
-      <LoadError
-        message={generalErrorMessage(load.error, tFormErrors)}
-        onRetry={load.retry}
-      />
-    )
-  } else if (!load.staff) {
-    body = <Skeleton className="h-48 w-full rounded-xl" />
-  } else {
-    body = (
-      <ul className="flex flex-col gap-3">
-        {load.staff.map((member) => (
-          <StaffCard
-            key={member.id}
-            member={member}
-            isYou={member.id === me.id}
-            canManage={isOwner}
-            onEdit={() => setEditing({ kind: "title", member })}
-            onRemoved={load.removed}
-          />
-        ))}
-      </ul>
-    )
-  }
+  const body = load.failed ? (
+    <LoadError
+      message={generalErrorMessage(load.error, tFormErrors)}
+      onRetry={load.retry}
+    />
+  ) : (
+    <DataList
+      label={t("title")}
+      loading={!load.staff}
+      items={load.staff ?? []}
+      getKey={(member) => member.id ?? ""}
+      className="gap-3"
+      renderCard={(member) => (
+        <StaffCard
+          member={member}
+          isYou={member.id === me.id}
+          canManage={isOwner}
+          onEdit={() => setEditing({ kind: "title", member })}
+          onRemoved={load.removed}
+        />
+      )}
+    />
+  )
 
   return (
     <div className="flex flex-col gap-6">
