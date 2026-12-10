@@ -95,7 +95,13 @@
     "issued": "Délivré le {date}",
     "expires": "Expire le {date}",
     "view": "Voir le document",
-    "viewFailed": "Impossible d'ouvrir le document. Réessayez."
+    "preview": {
+      "image": "Image",
+      "pdf": "Document PDF",
+      "openInTab": "Ouvrir dans un nouvel onglet",
+      "failed": "Nous n'avons pas pu ouvrir le document.",
+      "missing": "Ce fichier est introuvable. Il a peut-être été supprimé : demandez au spécialiste de le téléverser à nouveau."
+    }
   },
   "Shell": {
     "home": "Accueil Nemouw",

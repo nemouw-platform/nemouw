@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { signUp, uniqueEmail } from "./support/auth"
-import { pdfFile, textFile } from "./support/files"
+import { expectDocumentPreview, pdfFile, textFile } from "./support/files"
 import { onboard, requireSyndicates } from "./support/onboarding"
 
 // Documents go to the media bucket in backend/.env; the test withdraws its
@@ -60,12 +60,8 @@ test.describe("credentials", () => {
     await expect(card).toBeVisible()
     await expect(page.getByText("In review")).toBeVisible()
 
-    // The private document opens in a new tab, through a short-lived link
-    const popup = page.waitForEvent("popup")
-    await page.getByRole("button", { name: "View document" }).click()
-    const tab = await popup
-    await expect.poll(() => tab.url()).toContain("X-Amz-Signature")
-    await tab.close()
+    // The private document shows in a popup, through a short-lived link
+    await expectDocumentPreview(page.locator("main"), page)
 
     // Edit: the saved document shows, kept unless replaced
     await page.getByRole("button", { name: "Edit" }).click()

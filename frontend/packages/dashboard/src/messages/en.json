@@ -95,7 +95,13 @@
     "issued": "Issued {date}",
     "expires": "Expires {date}",
     "view": "View document",
-    "viewFailed": "We couldn't open the document. Try again."
+    "preview": {
+      "image": "Image",
+      "pdf": "PDF document",
+      "openInTab": "Open in a new tab",
+      "failed": "We couldn't open the document.",
+      "missing": "This file can't be found. It may have been removed: ask the specialist to upload it again."
+    }
   },
   "Shell": {
     "home": "Nemouw home",
