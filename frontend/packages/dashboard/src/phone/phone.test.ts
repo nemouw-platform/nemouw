@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import {
   countryOptions,
   matchesCountry,
-} from "@/components/form/phone-input/countries"
+} from "./countries"
 import {
   examplePhone,
   formatPhone,
@@ -11,7 +11,7 @@ import {
   joinPhone,
   readTyped,
   splitPhone,
-} from "@/components/form/phone-input/phone"
+} from "./phone"
 
 describe("splitPhone", () => {
   it("places a saved number in its country, formatted nationally", () => {

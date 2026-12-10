@@ -10,7 +10,7 @@ import type { CountryCode } from "libphonenumber-js"
 import * as React from "react"
 
 import type { ControlProps } from "@workspace/ui/components/form/form-field"
-import { CountrySelect } from "@/components/form/phone-input/country-select"
+import { CountrySelect } from "./country-select"
 import {
   examplePhone,
   formatNational,
@@ -18,8 +18,8 @@ import {
   readTyped,
   splitPhone,
   type PhoneParts,
-} from "@/components/form/phone-input/phone"
-import { useVisitorCountry } from "@/lib/visitor-country/visitor-country-context"
+} from "./phone"
+import { useVisitorCountry } from "../visitor-country/visitor-country-context"
 
 export interface PhoneInputProps extends ControlProps {
   /** The international number ("+96170123456"), or "" when empty */

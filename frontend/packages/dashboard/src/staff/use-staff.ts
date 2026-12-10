@@ -4,7 +4,7 @@ import type { SyndicateStaffResponse } from "@workspace/api"
 import { useLoad } from "@workspace/ui/hooks/use-load"
 import * as React from "react"
 
-import { syndicatesApi } from "@/lib/api"
+import { useDashboardConfig } from "../config"
 
 /** The owner first, then everyone else as they joined */
 function byOwnerThenJoined(
@@ -16,15 +16,17 @@ function byOwnerThenJoined(
 }
 
 /**
- * The syndicate's staff, kept in step with what the owner changes here
- * (invites, titles, removals) without loading the list again
+ * The syndicate's staff, kept in step with what changes here (invites,
+ * titles, emails, removals) without loading the list again; a new owner
+ * changes two rows, so that reloads (`retry`)
  */
 export function useStaff(syndicateId: string) {
+  const { syndicates } = useDashboardConfig()
   const [staff, setStaff] = React.useState<SyndicateStaffResponse[] | null>(
     null
   )
   const load = useLoad(
-    (signal) => syndicatesApi.listStaff(syndicateId, { signal }),
+    (signal) => syndicates.listStaff(syndicateId, { signal }),
     { onSuccess: (list) => setStaff([...list].sort(byOwnerThenJoined)) }
   )
 

@@ -1,11 +1,11 @@
 import type { SyndicateResponse, SyndicateUpdateRequest } from "@workspace/api"
-import { z } from "zod"
-
-import { isPhoneNumber } from "@/components/form/phone-input/phone"
 import {
   createFieldRules,
   type FormErrorsTranslator,
 } from "@workspace/auth/forms"
+import { z } from "zod"
+
+import { optionalPhone } from "../phone/phone"
 
 /** Named like the API body, so server field errors map 1:1 */
 export const SYNDICATE_FIELDS = [
@@ -31,11 +31,7 @@ export function createSyndicateSchema(
     name: rules.text(labels.name, NAME_MAX_LENGTH),
     contact_email: rules.optionalEmail(),
     // International, as PhoneInput gives it
-    contact_phone: z
-      .string()
-      .refine((value) => value === "" || isPhoneNumber(value), {
-        message: messages.phoneFormat,
-      }),
+    contact_phone: optionalPhone(messages.phoneFormat),
   })
 }
 

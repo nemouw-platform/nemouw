@@ -4,7 +4,7 @@ import type {
 } from "@workspace/api"
 import { z } from "zod"
 
-import { isPhoneNumber } from "@/components/form/phone-input/phone"
+import { optionalPhone } from "@workspace/dashboard/phone"
 import {
   createFieldRules,
   type FormErrorsTranslator,
@@ -40,11 +40,7 @@ export function createLocationSchema(
       address_line1: rules.optionalText(TEXT_MAX_LENGTH),
       address_line2: rules.optionalText(TEXT_MAX_LENGTH),
       // International, as PhoneInput gives it
-      phone: z
-        .string()
-        .refine((value) => value === "" || isPhoneNumber(value), {
-          message: messages.phoneFormat,
-        }),
+      phone: optionalPhone(messages.phoneFormat),
       is_primary: z.boolean(),
       // Where the pin goes, for "near me" and directions: both or neither
       latitude: rules.optionalDecimal(-90, 90),

@@ -5,8 +5,8 @@ import {
   type CountryCode,
 } from "libphonenumber-js"
 
-import { regionName } from "@/lib/region-names"
-import { fold } from "@/lib/search"
+import { regionName } from "@workspace/i18n"
+import { fold } from "@workspace/ui/lib/search"
 
 export interface CountryOption {
   code: CountryCode

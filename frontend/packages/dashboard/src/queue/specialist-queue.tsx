@@ -4,13 +4,12 @@ import type { SpecialistManagementRow } from "@workspace/api"
 import { generalErrorMessage } from "@workspace/auth/forms"
 import { Button } from "@workspace/ui/components/button"
 import { DataList, EmptyState } from "@workspace/ui/components/data-list"
-import { Input } from "@workspace/ui/components/input"
+import { SearchField } from "@workspace/ui/components/search-field"
 import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ClipboardCheckIcon,
-  SearchIcon,
 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
@@ -82,33 +81,18 @@ export function SpecialistQueue({
         </Tabs>
         <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
           {filters}
-          <form
-            role="search"
-            className="relative w-full sm:w-72"
-            onSubmit={(event) => {
-              event.preventDefault()
-              setQuery((q) => ({ ...q, search: typed, page: 1 }))
+          <SearchField
+            value={typed}
+            onChange={(value) => {
+              setTyped(value)
+              // Cleared: everyone again, without pressing Enter
+              if (value === "") setQuery((q) => ({ ...q, search: "", page: 1 }))
             }}
-          >
-            <SearchIcon
-              aria-hidden
-              className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-            />
-            <Input
-              type="search"
-              value={typed}
-              onChange={(event) => {
-                setTyped(event.target.value)
-                // Cleared: everyone again, without pressing Enter
-                if (event.target.value === "") {
-                  setQuery((q) => ({ ...q, search: "", page: 1 }))
-                }
-              }}
-              placeholder={t("searchPlaceholder")}
-              aria-label={t("searchLabel")}
-              className="h-9 bg-card ps-9"
-            />
-          </form>
+            onSubmit={() => setQuery((q) => ({ ...q, search: typed, page: 1 }))}
+            placeholder={t("searchPlaceholder")}
+            label={t("searchLabel")}
+            className="sm:w-72"
+          />
         </div>
       </div>
       {/* A fresh load for each tab, search, page and filter */}

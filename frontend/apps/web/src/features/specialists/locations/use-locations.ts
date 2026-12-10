@@ -10,7 +10,7 @@ import { useLocale } from "next-intl"
 import * as React from "react"
 
 import { countriesApi, locationsApi } from "@/lib/api"
-import { regionName } from "@/lib/region-names"
+import { regionName } from "@workspace/i18n"
 
 /**
  * Where and when the specialist works: their locations, every opening

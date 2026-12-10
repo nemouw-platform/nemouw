@@ -7,6 +7,7 @@ import {
   type CountryCode,
 } from "libphonenumber-js"
 import examples from "libphonenumber-js/examples.mobile.json"
+import { z } from "zod"
 
 // The form's value is the international number ("+96170123456"), or "" when
 // empty. The input shows it as a country plus the national part ("70 123 456").
@@ -20,6 +21,16 @@ export interface PhoneParts {
 /** True for a complete, valid international number such as "+96170123456" */
 export function isPhoneNumber(value: string): boolean {
   return isValidPhoneNumber(value)
+}
+
+/**
+ * A form rule for an optional phone field: blank, or the complete
+ * international number PhoneInput gives ("+96170123456")
+ */
+export function optionalPhone(message: string) {
+  return z
+    .string()
+    .refine((value) => value === "" || isPhoneNumber(value), { message })
 }
 
 /** The national part written the way the country writes it ("70 123 456") */

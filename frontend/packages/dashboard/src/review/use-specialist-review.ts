@@ -4,7 +4,7 @@ import type { CredentialResponse, SpecialistResponse } from "@workspace/api"
 import { useLoad } from "@workspace/ui/hooks/use-load"
 import * as React from "react"
 
-import { useReviewConfig } from "./review-config"
+import { useDashboardConfig } from "../config"
 
 /**
  * Whether reviewers can verify or reject the specialist and their
@@ -33,7 +33,7 @@ export function useSpecialistReview(
   specialistId: string,
   syndicateId?: string
 ) {
-  const { reviews, syndicates } = useReviewConfig()
+  const { reviews, syndicates } = useDashboardConfig()
   const [review, setReview] = React.useState<SpecialistReview | null>(null)
   const load = useLoad(
     async (signal): Promise<SpecialistReview> => {

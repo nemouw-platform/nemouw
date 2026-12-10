@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import {
   countryFromHeaders,
   DEFAULT_COUNTRY,
-} from "@/lib/visitor-country/country-from-headers"
+} from "./country-from-headers"
 
 describe("countryFromHeaders", () => {
   it("reads the host's geo-IP header", () => {

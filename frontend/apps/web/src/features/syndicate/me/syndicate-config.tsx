@@ -1,6 +1,6 @@
 "use client"
 
-import { ReviewConfigProvider } from "@workspace/dashboard/review"
+import { DashboardConfigProvider } from "@workspace/dashboard/config"
 
 import { specialistReviewPath } from "@/features/syndicate/sections"
 import { reviewsApi, syndicatesApi } from "@/lib/api"
@@ -11,11 +11,11 @@ const config = {
   reviewPath: specialistReviewPath,
 }
 
-/** The shared review screens, wired to this app's API and pages */
-export function SyndicateReviewConfig({
+/** The shared screens (review, staff, details), wired to this app's API and pages */
+export function SyndicateConfig({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <ReviewConfigProvider value={config}>{children}</ReviewConfigProvider>
+  return <DashboardConfigProvider value={config}>{children}</DashboardConfigProvider>
 }

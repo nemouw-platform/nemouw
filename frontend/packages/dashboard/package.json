@@ -15,6 +15,8 @@
     "@workspace/auth": "workspace:*",
     "@workspace/i18n": "workspace:*",
     "@workspace/ui": "workspace:*",
+    "country-flag-icons": "^1.6.20",
+    "libphonenumber-js": "^1.13.16",
     "lucide-react": "^1.68.0",
     "next": "16.4.5",
     "next-intl": "^4.14.9",
@@ -34,12 +36,19 @@
     "vitest": "^4.1.12"
   },
   "exports": {
+    "./config": "./src/config.tsx",
     "./components": "./src/components/index.ts",
     "./credentials": "./src/credentials/index.ts",
     "./review": "./src/review/index.ts",
     "./shell": "./src/shell/index.ts",
     "./queue": "./src/queue/index.ts",
     "./i18n/messages": "./src/i18n/messages.ts",
-    "./messages/*": "./src/messages/*"
+    "./messages/*": "./src/messages/*",
+    "./phone": "./src/phone/index.ts",
+    "./phone/flags-route": "./src/phone/flags-route.ts",
+    "./visitor-country": "./src/visitor-country/index.ts",
+    "./visitor-country/server": "./src/visitor-country/server.ts",
+    "./staff": "./src/staff/index.ts",
+    "./syndicate-details": "./src/syndicate-details/index.ts"
   }
 }

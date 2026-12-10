@@ -12,7 +12,7 @@ import {
   NO_FILTERS,
   type SearchFilters,
 } from "@/features/discovery/search/search-params"
-import { includesFolded } from "@/lib/search"
+import { includesFolded } from "@workspace/ui/lib/search"
 
 /** Names for the ids filters pick from, in the page's language */
 export interface FilterOptions {

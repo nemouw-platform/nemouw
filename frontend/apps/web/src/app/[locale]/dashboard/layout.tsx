@@ -4,7 +4,7 @@ import { Suspense } from "react"
 import { DashboardNav } from "@/features/dashboard/dashboard-nav"
 import { DashboardShell, PageSkeleton } from "@workspace/dashboard/shell"
 import { SpecialistProvider } from "@/features/specialists/me/specialist-provider"
-import { VisitorCountryProvider } from "@/lib/visitor-country/visitor-country-provider"
+import { VisitorCountryProvider } from "@workspace/dashboard/visitor-country/server"
 
 /** Every dashboard page; the proxy lets only signed-in specialists in */
 export default function DashboardLayout({

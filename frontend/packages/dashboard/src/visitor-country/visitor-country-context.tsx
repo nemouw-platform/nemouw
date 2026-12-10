@@ -3,7 +3,7 @@
 import type { CountryCode } from "libphonenumber-js"
 import * as React from "react"
 
-import { DEFAULT_COUNTRY } from "@/lib/visitor-country/country-from-headers"
+import { DEFAULT_COUNTRY } from "./country-from-headers"
 
 const VisitorCountry = React.createContext<CountryCode>(DEFAULT_COUNTRY)
 

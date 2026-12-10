@@ -1,13 +1,13 @@
 "use client"
 
 import type { SpecialistManagementRow } from "@workspace/api"
-import { Link } from "@workspace/auth/i18n/navigation"
 import { Badge } from "@workspace/ui/components/badge"
 import { StatusBadge } from "@workspace/ui/components/status-badge"
-import { BanIcon, ChevronRightIcon } from "lucide-react"
+import { BanIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { useReviewConfig } from "../review/review-config"
+import { LinkRow } from "../components/link-row"
+import { useDashboardConfig } from "../config"
 import { SpecialistIdentity } from "../review/specialist-identity"
 
 /**
@@ -23,7 +23,7 @@ export function QueueRow({
 }) {
   const t = useTranslations("Review.queue")
   const tStatus = useTranslations("Review.status")
-  const { reviewPath } = useReviewConfig()
+  const { reviewPath } = useDashboardConfig()
   const status = row.verification_status ?? "pending"
   const pending = row.pending_credentials_count ?? 0
   const facts = [
@@ -34,10 +34,7 @@ export function QueueRow({
   ].filter(Boolean)
 
   return (
-    <Link
-      href={reviewPath(row.id ?? "")}
-      className="group flex items-center gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors outline-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50"
-    >
+    <LinkRow href={reviewPath(row.id ?? "")}>
       {/* Phones: status and facts under the name; wider: at the end */}
       <span className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <SpecialistIdentity specialist={row} />
@@ -56,10 +53,6 @@ export function QueueRow({
           </span>
         </span>
       </span>
-      <ChevronRightIcon
-        aria-hidden
-        className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100"
-      />
-    </Link>
+    </LinkRow>
   )
 }

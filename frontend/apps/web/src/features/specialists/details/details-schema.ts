@@ -6,7 +6,7 @@ import type {
 } from "@workspace/api"
 import { z } from "zod"
 
-import { isPhoneNumber } from "@/components/form/phone-input/phone"
+import { optionalPhone } from "@workspace/dashboard/phone"
 import {
   createFieldRules,
   type FormErrorsTranslator,
@@ -60,11 +60,7 @@ export function createDetailsSchema(
       gender: z.enum(["", ...GENDERS]),
       primary_language: z.enum(["", ...PRIMARY_LANGUAGES]),
       // International ("+96170123456"), as PhoneInput gives it
-      whatsapp_number: z
-        .string()
-        .refine((value) => value === "" || isPhoneNumber(value), {
-          message: messages.phoneFormat,
-        }),
+      whatsapp_number: optionalPhone(messages.phoneFormat),
       min_age_treated: rules.optionalCount(MAX_AGE),
       max_age_treated: rules.optionalCount(MAX_AGE),
       // A "from" price alone is fine; "up to" needs it

@@ -1,13 +1,11 @@
 "use client"
 
-import { Link } from "@workspace/auth/i18n/navigation"
-import { buttonVariants } from "@workspace/ui/components/button"
 import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { PageHeader } from "@workspace/ui/components/page-header"
-import { ArrowLeftIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 
+import { BackLink } from "../components/back-link"
 import { SpecialistReview } from "./specialist-review"
 
 interface SpecialistReviewPageProps {
@@ -34,17 +32,7 @@ export function SpecialistReviewPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        href={back.href}
-        className={buttonVariants({
-          variant: "ghost",
-          size: "sm",
-          className: "-ms-2 self-start",
-        })}
-      >
-        <ArrowLeftIcon data-icon="inline-start" className="rtl:-scale-x-100" />
-        {back.label}
-      </Link>
+      <BackLink {...back} />
       <PageHeader title={title} description={description} />
       {id ? (
         <SpecialistReview

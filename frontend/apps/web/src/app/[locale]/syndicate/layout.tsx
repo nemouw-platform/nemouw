@@ -4,7 +4,7 @@ import { Suspense } from "react"
 import { DashboardShell, PageSkeleton } from "@workspace/dashboard/shell"
 import { SyndicateArea } from "@/features/syndicate/me/syndicate-area"
 import { SyndicateNav } from "@/features/syndicate/syndicate-nav"
-import { VisitorCountryProvider } from "@/lib/visitor-country/visitor-country-provider"
+import { VisitorCountryProvider } from "@workspace/dashboard/visitor-country/server"
 
 /** Every syndicate page; the proxy lets only signed-in syndicate staff in */
 export default function SyndicateLayout({

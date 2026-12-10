@@ -32,11 +32,13 @@ interface ConfirmButtonProps {
   /** Explains a failure the general messages do not cover, or returns null */
   errorMessage?: (error: unknown) => string | null
   disabled?: boolean
+  /** A red confirm button, for what cannot be undone. Default: true */
+  destructive?: boolean
 }
 
 /**
  * A ghost button that asks before doing something that cannot be undone
- * (withdrawing, removing). The dialog closes once the action succeeds.
+ * (withdrawing, removing) or that matters (handing over ownership). The dialog closes once the action succeeds.
  */
 export function ConfirmButton({
   children,
@@ -47,6 +49,7 @@ export function ConfirmButton({
   onConfirm,
   errorMessage,
   disabled,
+  destructive = true,
 }: ConfirmButtonProps) {
   const tFormErrors = useTranslations("Form.errors")
   const [open, setOpen] = React.useState(false)
@@ -93,7 +96,7 @@ export function ConfirmButton({
             {cancelLabel}
           </AlertDialogCancel>
           <AlertDialogAction
-            variant="destructive"
+            variant={destructive ? "destructive" : "default"}
             disabled={pending}
             onClick={() => void confirm()}
           >
