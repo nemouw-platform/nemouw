@@ -33,7 +33,8 @@
     "label": "الإدارة",
     "home": "نظرة عامة",
     "syndicates": "النقابات",
-    "specialists": "الأخصائيون"
+    "specialists": "الأخصائيون",
+    "users": "المستخدمون"
   },
   "Home": {
     "metaTitle": "نظرة عامة",
@@ -123,6 +124,78 @@
       "rejectedBecause": "مرفوض: {reason}",
       "credentialsDescription": "افتح كل وثيقة وقارنها بسجل النقابة.",
       "notFound": "لم نجد هذا الأخصائي. ارجع إلى القائمة وافتحه من هناك."
+    }
+  },
+  "Accounts": {
+    "role": {
+      "admin": "مسؤول",
+      "syndicate_staff": "فريق نقابة",
+      "specialist": "أخصائي",
+      "patient": "مريض"
+    },
+    "status": {
+      "pending": "مدعو",
+      "active": "نشط",
+      "suspended": "معلّق",
+      "deleted": "محذوف"
+    },
+    "suspend": {
+      "action": "تعليق",
+      "title": "تعليق حساب {name}؟",
+      "description": "يُسجَّل خروجه ولا يمكنه تسجيل الدخول حتى ترفع التعليق. لا يتغير شيء آخر في الحساب.",
+      "confirm": "تعليق",
+      "cancel": "إلغاء"
+    },
+    "unsuspend": {
+      "action": "رفع التعليق",
+      "title": "رفع التعليق عن {name}؟",
+      "description": "يمكنه تسجيل الدخول مجددًا فورًا.",
+      "confirm": "رفع التعليق",
+      "cancel": "إلغاء"
+    },
+    "invalidTarget": "لا يمكن تعديل هذا الحساب هنا."
+  },
+  "Users": {
+    "metaTitle": "المستخدمون",
+    "title": "المستخدمون",
+    "description": "كل الحسابات على نمو، بأي دور، الأحدث أولًا. افتح حسابًا لتصحيح بياناته أو تعليقه.",
+    "tabsLabel": "عرض",
+    "tabs": {
+      "all": "الكل",
+      "active": "النشطة",
+      "pending": "المدعوون",
+      "suspended": "المعلّقة"
+    },
+    "roleFilter": "الدور",
+    "allRoles": "كل الأدوار",
+    "searchLabel": "ابحث بالاسم أو البريد الإلكتروني",
+    "searchPlaceholder": "الاسم أو البريد الإلكتروني",
+    "empty": "لا توجد حسابات هنا.",
+    "noMatch": "لا يوجد حساب يطابق «{search}».",
+    "view": {
+      "metaTitle": "الحساب",
+      "back": "كل المستخدمين",
+      "notFound": "لم نعثر على هذا الحساب. عد إلى القائمة وافتحه من هناك.",
+      "role": "الدور",
+      "status": "الحالة",
+      "joined": "تاريخ الانضمام",
+      "lastLogin": "آخر تسجيل دخول",
+      "never": "أبدًا"
+    },
+    "form": {
+      "title": "بيانات الحساب",
+      "description": "الاسم الذي يراه الآخرون، والبلد. يبقى تغيير البريد الإلكتروني وكلمة المرور من شأن صاحب الحساب.",
+      "firstName": "الاسم الأول",
+      "firstNamePlaceholder": "رنا",
+      "lastName": "اسم العائلة",
+      "lastNamePlaceholder": "حداد",
+      "country": "البلد",
+      "language": "لغة الرسائل",
+      "languageHint": "لغة الرسائل التي يرسلها له نمو",
+      "notSet": "غير محدد",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم الحفظ"
     }
   },
   "NotFound": {

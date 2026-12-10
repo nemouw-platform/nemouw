@@ -33,7 +33,8 @@
     "label": "Admin",
     "home": "Overview",
     "syndicates": "Syndicates",
-    "specialists": "Specialists"
+    "specialists": "Specialists",
+    "users": "Users"
   },
   "Home": {
     "metaTitle": "Overview",
@@ -123,6 +124,78 @@
       "rejectedBecause": "Rejected: {reason}",
       "credentialsDescription": "Open each document and compare it with the syndicate's register.",
       "notFound": "We couldn't find this specialist. Go back to the list and open them from there."
+    }
+  },
+  "Accounts": {
+    "role": {
+      "admin": "Admin",
+      "syndicate_staff": "Syndicate staff",
+      "specialist": "Specialist",
+      "patient": "Patient"
+    },
+    "status": {
+      "pending": "Invited",
+      "active": "Active",
+      "suspended": "Suspended",
+      "deleted": "Deleted"
+    },
+    "suspend": {
+      "action": "Suspend",
+      "title": "Suspend {name}?",
+      "description": "They're signed out and can't log in until you lift the suspension. Nothing else about the account changes.",
+      "confirm": "Suspend",
+      "cancel": "Cancel"
+    },
+    "unsuspend": {
+      "action": "Lift suspension",
+      "title": "Lift {name}'s suspension?",
+      "description": "They can log in again right away.",
+      "confirm": "Lift suspension",
+      "cancel": "Cancel"
+    },
+    "invalidTarget": "This account can't be changed here."
+  },
+  "Users": {
+    "metaTitle": "Users",
+    "title": "Users",
+    "description": "Every account on Nemouw, of any role, newest first. Open one to fix its details or suspend it.",
+    "tabsLabel": "Show",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "pending": "Invited",
+      "suspended": "Suspended"
+    },
+    "roleFilter": "Role",
+    "allRoles": "All roles",
+    "searchLabel": "Search by name or email",
+    "searchPlaceholder": "Name or email",
+    "empty": "No accounts here.",
+    "noMatch": "No account matches “{search}”.",
+    "view": {
+      "metaTitle": "Account",
+      "back": "All users",
+      "notFound": "We couldn't find this account. Go back to the list and open it from there.",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined",
+      "lastLogin": "Last login",
+      "never": "Never"
+    },
+    "form": {
+      "title": "Account details",
+      "description": "The name others see, and where they're based. Their email and password stay theirs to change.",
+      "firstName": "First name",
+      "firstNamePlaceholder": "Rana",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "Haddad",
+      "country": "Country",
+      "language": "Email language",
+      "languageHint": "The language of the emails Nemouw sends them",
+      "notSet": "Not set",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved"
     }
   },
   "NotFound": {
