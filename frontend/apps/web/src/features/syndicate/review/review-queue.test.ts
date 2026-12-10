@@ -1,73 +1,53 @@
-import type { CredentialResponse } from "@workspace/api"
 import { describe, expect, it } from "vitest"
 
-import {
-  groupBySpecialist,
-  matchesFilter,
-} from "@/features/syndicate/review/review-queue"
 import { findMember } from "@/features/syndicate/me/membership"
+import {
+  pageCount,
+  QUEUE_PAGE_SIZE,
+  queueParams,
+} from "@/features/syndicate/review/review-queue"
 
-const credential = (
-  specialist: string,
-  status: CredentialResponse["verification_status"],
-  updated: string
-): CredentialResponse => ({
-  id: `${specialist}-${updated}`,
-  specialist_id: specialist,
-  verification_status: status,
-  updated_at: updated,
-})
+describe("queueParams", () => {
+  it("asks each tab for its own status", () => {
+    expect(queueParams({ tab: "toReview", search: "", page: 1 })).toEqual({
+      verification_status: "pending",
+      page: 1,
+      page_size: QUEUE_PAGE_SIZE,
+    })
+    expect(
+      queueParams({ tab: "verified", search: "", page: 2 }).verification_status
+    ).toBe("active")
+    expect(
+      queueParams({ tab: "rejected", search: "", page: 1 }).verification_status
+    ).toBe("rejected")
+    expect(
+      queueParams({ tab: "all", search: "", page: 1 }).verification_status
+    ).toBeUndefined()
+  })
 
-describe("groupBySpecialist", () => {
-  it("gathers credentials per specialist, most waiting first, then latest", () => {
-    const entries = groupBySpecialist([
-      credential("a", "verified", "2026-11-01"),
-      credential("b", "pending", "2026-11-02"),
-      credential("c", "pending", "2026-11-05"),
-      credential("b", "pending", "2026-11-03"),
-      credential("a", "rejected", "2026-11-09"),
-    ])
-    expect(entries.map((e) => [e.specialistId, e.pending])).toEqual([
-      ["b", 2],
-      ["c", 1],
-      ["a", 0],
-    ])
-    expect(entries[2]!.credentials).toHaveLength(2)
+  it("searches the username as stored: lowercase, without the @", () => {
+    expect(
+      queueParams({ tab: "all", search: "  @Rana.H ", page: 1 }).search
+    ).toBe("rana.h")
+    expect(
+      queueParams({ tab: "all", search: "   ", page: 1 })
+    ).not.toHaveProperty("search")
   })
 })
 
-describe("matchesFilter", () => {
-  const waiting = { specialistId: "a", credentials: [], pending: 1 }
-  const done = { specialistId: "a", credentials: [], pending: 0 }
-
-  it("puts undecided specialists and waiting credentials under To review", () => {
-    expect(
-      matchesFilter("toReview", done, { verification_status: "pending" })
-    ).toBe(true)
-    expect(
-      matchesFilter("toReview", waiting, { verification_status: "active" })
-    ).toBe(true)
-    expect(
-      matchesFilter("toReview", done, { verification_status: "active" })
-    ).toBe(false)
-  })
-
-  it("files decided specialists by their status", () => {
-    expect(
-      matchesFilter("verified", done, { verification_status: "active" })
-    ).toBe(true)
-    expect(
-      matchesFilter("rejected", done, { verification_status: "rejected" })
-    ).toBe(true)
-    expect(matchesFilter("all", done, undefined)).toBe(true)
+describe("pageCount", () => {
+  it("rounds up, with at least one page", () => {
+    expect(pageCount(0)).toBe(1)
+    expect(pageCount(QUEUE_PAGE_SIZE)).toBe(1)
+    expect(pageCount(QUEUE_PAGE_SIZE + 1)).toBe(2)
   })
 })
 
 describe("findMember", () => {
-  it("finds the user's own row in a staff list", () => {
+  it("finds the signed-in user on the staff, or nothing", () => {
     const staff = [
       { id: "s1", user: { id: "u1" } },
-      { id: "s2", user: { id: "u2" }, is_owner: true },
+      { id: "s2", user: { id: "u2" } },
     ]
     expect(findMember(staff, "u2")?.id).toBe("s2")
     expect(findMember(staff, "u9")).toBeUndefined()

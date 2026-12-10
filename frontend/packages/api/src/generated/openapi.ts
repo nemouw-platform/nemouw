@@ -618,7 +618,7 @@ export interface paths {
         };
         /**
          * List a syndicate's specialists
-         * @description Every specialist of the syndicate in any verification or account status, unlike public discovery.
+         * @description Every specialist of the syndicate in any verification or account status, unlike public discovery. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
          */
         get: operations["listSyndicateSpecialists"];
         put?: never;
@@ -638,7 +638,7 @@ export interface paths {
         };
         /**
          * List all specialists
-         * @description Global counterpart of `listSyndicateSpecialists`.
+         * @description Global counterpart of `listSyndicateSpecialists`. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
          */
         get: operations["listAllSpecialists"];
         put?: never;
@@ -656,7 +656,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List a syndicate's credential review queue */
+        /**
+         * List a syndicate's credential review queue
+         * @description Pending credentials of suspended or deleted specialists are not listed; their verified and rejected credentials are.
+         */
         get: operations["listSyndicateCredentialQueue"];
         put?: never;
         post?: never;
@@ -848,7 +851,8 @@ export interface paths {
         head?: never;
         /**
          * Update the authenticated specialist's profile
-         * @description Partial update. syndicate_id is locked after verification and needs syndicate_member_number in the same request. min_age_treated must not exceed max_age_treated.
+         * @description Partial update. syndicate_id and syndicate_member_number are locked after verification; changing syndicate_id needs syndicate_member_number in the same request.
+         *     A rejected specialist who changes syndicate_id or syndicate_member_number returns to pending and is reviewed again by that syndicate.
          */
         patch: operations["updateMySpecialistProfile"];
         trace?: never;
@@ -1185,7 +1189,9 @@ export interface paths {
         };
         /**
          * Search specialists
-         * @description Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary. A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`. Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
+         * @description Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary.
+         *     A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`.
+         *     Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
          */
         get: operations["searchSpecialists"];
         put?: never;
@@ -1279,6 +1285,7 @@ export interface components {
         /**
          * @description Verification status of a specialist profile, independent of `UserStatus`. Suspend and unsuspend change only `UserStatus`; verify and reject change only this field.
          *     Login requires `UserStatus = active`. Discovery requires `UserStatus = active` and verification `active`.
+         *     Verify and reject decisions are only possible while the account is active; a suspended or deleted account keeps its earlier decision.
          * @default pending
          * @enum {string}
          */
@@ -1472,6 +1479,8 @@ export interface components {
             /** Format: uuid */
             id?: string;
             username?: string;
+            first_name?: string;
+            last_name?: string;
             /** Format: uuid */
             syndicate_id?: string;
             syndicate_member_number?: string;
@@ -1479,6 +1488,9 @@ export interface components {
             specialty_id?: string;
             verification_status?: components["schemas"]["SpecialistVerificationStatus"];
             user_status?: components["schemas"]["UserStatus"];
+            /** @description True when the profile is visible in public discovery (verification active, account active, not deleted). */
+            is_discoverable?: boolean;
+            /** @description Credentials waiting for review. 0 for suspended or deleted accounts. */
             pending_credentials_count?: number;
             /** Format: date-time */
             created_at?: string;
@@ -1709,7 +1721,7 @@ export interface components {
              */
             document: string;
         };
-        /** @description Removes the profile from discovery and stores the reason, which the specialist sees in `rejection_reason`. Does not affect login. A later `verifySpecialist` reinstates it. */
+        /** @description The reason for a rejection, shown to the specialist in `rejection_reason`. Rejecting a specialist also removes the profile from discovery and does not affect login; a later `verifySpecialist` reinstates it. */
         RejectionRequest: {
             rejection_reason: string;
         };
@@ -2247,6 +2259,22 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The account is suspended or deleted, so it cannot be reviewed */
+        AccountNotReviewable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "status": 409,
+                 *       "code": "ACCOUNT_NOT_REVIEWABLE",
+                 *       "message": "The account is suspended or deleted, so it cannot be reviewed"
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
     };
     parameters: {
         RefreshTokenCookie: string;
@@ -2275,7 +2303,6 @@ export interface components {
         };
         /** @description Comma separated keys, `-` prefix for descending, max 3. Computed keys (for example `distance`) cannot be descending. */
         SortQuery: string;
-        ListPageSize: number;
     };
     requestBodies: never;
     headers: {
@@ -2722,6 +2749,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
         };
     };
     getUser: {
@@ -3509,7 +3537,7 @@ export interface operations {
             query?: {
                 verification_status?: components["schemas"]["SpecialistVerificationStatus"];
                 user_status?: components["schemas"]["UserStatus"];
-                /** @description Matches username. */
+                /** @description Matches username, full name or syndicate member number (case-insensitive). */
                 search?: string;
                 page?: components["parameters"]["Page"];
                 page_size?: components["parameters"]["PageSize"];
@@ -3533,6 +3561,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
         };
     };
     listAllSpecialists: {
@@ -3543,7 +3572,7 @@ export interface operations {
                 syndicate_id?: string;
                 specialty_id?: string;
                 country_id?: string;
-                /** @description Matches username. */
+                /** @description Matches username, full name or syndicate member number (case-insensitive). */
                 search?: string;
                 page?: components["parameters"]["Page"];
                 page_size?: components["parameters"]["PageSize"];
@@ -3564,6 +3593,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
         };
     };
     listSyndicateCredentialQueue: {
@@ -3613,6 +3643,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
         };
     };
     rejectCredential: {
@@ -3641,6 +3672,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
             422: components["responses"]["ValidationError"];
         };
     };
@@ -3714,6 +3746,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
         };
     };
     rejectSpecialist: {
@@ -3742,6 +3775,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
             422: components["responses"]["ValidationError"];
         };
     };
@@ -3881,19 +3915,12 @@ export interface operations {
                 };
             };
             403: components["responses"]["OnboardingRequired"];
-            /** @description Username or member number taken, or syndicate locked after verification */
+            /** @description Username or member number taken, or syndicate or member number locked after verification */
             409: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "status": 409,
-                     *       "code": "SYNDICATE_LOCKED",
-                     *       "message": "The syndicate cannot be changed after verification"
-                     *     }
-                     */
                     "application/json": components["schemas"]["Error"];
                 };
             };
@@ -4711,6 +4738,7 @@ export interface operations {
                 };
             };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getSpecialistSearchFields: {
