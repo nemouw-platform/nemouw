@@ -29,8 +29,13 @@ test.describe("syndicate", () => {
     const username = await specialistWithCredential(page)
     await logInAsOwner(page)
 
-    // The queue ("To review"): the new specialist waits, newest first, with
-    // one credential to review
+    // The queue ("To review"): the new specialist waits with one credential
+    // to review. Those waiting come oldest first, so find them by username
+    const search = page.getByRole("searchbox", {
+      name: "Search by name, username or member number",
+    })
+    await search.fill(`@${username}`)
+    await search.press("Enter")
     const row = page.getByRole("link", { name: new RegExp(`@${username}`) })
     await expect(row).toContainText("1 credential to review")
     await row.click()

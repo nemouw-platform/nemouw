@@ -7,7 +7,8 @@
       "@workspace/api": ["../../packages/api/src/index.ts"],
       "@workspace/api/*": ["../../packages/api/src/*"],
       "@workspace/i18n": ["../../packages/i18n/src/index.ts"],
-      "@workspace/auth/*": ["../../packages/auth/src/*"]
+      "@workspace/auth/*": ["../../packages/auth/src/*"],
+      "@workspace/dashboard/*": ["../../packages/dashboard/src/*"]
     },
     "plugins": [
       {

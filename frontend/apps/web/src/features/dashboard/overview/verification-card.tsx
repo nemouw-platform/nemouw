@@ -8,8 +8,8 @@ import {
 } from "@workspace/ui/components/card"
 import { useFormatter, useTranslations } from "next-intl"
 
-import { CardHeading } from "@/features/dashboard/card-heading"
-import { StatusBadge } from "@/features/dashboard/status-badge"
+import { CardHeading } from "@workspace/ui/components/card-heading"
+import { StatusBadge } from "@workspace/ui/components/status-badge"
 import { useSpecialist } from "@/features/specialists/me/specialist-provider"
 
 /** Whether the syndicate has verified the profile, and what that means */

@@ -8,18 +8,18 @@ import {
   CardFooter,
   CardHeader,
 } from "@workspace/ui/components/card"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
+import { StatusBadge } from "@workspace/ui/components/status-badge"
 import { BadgeCheckIcon, BanIcon, CircleSlashIcon } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import * as React from "react"
 
-import { ActionButton } from "@/components/action-button"
-import { ConfirmButton } from "@/components/confirm-button"
-import { FormAlert } from "@workspace/ui/components/form/form-alert"
-import { StatusBadge } from "@/features/dashboard/status-badge"
-import { RejectButton } from "@/features/syndicate/review/reason-form"
-import { SpecialistIdentity } from "@/features/syndicate/specialist/specialist-identity"
-import { isReviewable } from "@/features/syndicate/specialist/use-specialist-review"
-import { reviewsApi } from "@/lib/api"
+import { ActionButton } from "../components/action-button"
+import { ConfirmButton } from "../components/confirm-button"
+import { RejectButton } from "./reason-form"
+import { useReviewConfig } from "./review-config"
+import { SpecialistIdentity } from "./specialist-identity"
+import { isReviewable } from "./use-specialist-review"
 
 /**
  * The specialist and the decision on them: verifying puts them in search,
@@ -35,8 +35,9 @@ export function SpecialistDecision({
   /** Gets the profile as the backend saved the decision */
   onChange: (specialist: SpecialistResponse) => void
 }) {
-  const t = useTranslations("Syndicate.specialist")
-  const tStatus = useTranslations("Syndicate.status")
+  const t = useTranslations("Review.specialist")
+  const tStatus = useTranslations("Review.status")
+  const { reviews } = useReviewConfig()
   const format = useFormatter()
   const [error, setError] = React.useState<string | null>(null)
   const id = specialist.id ?? ""
@@ -89,7 +90,7 @@ export function SpecialistDecision({
             icon={<CircleSlashIcon data-icon="inline-start" />}
             onFailure={setError}
             onAction={async () =>
-              onChange(await reviewsApi.unsuspendSpecialist(id))
+              onChange(await reviews.unsuspendSpecialist(id))
             }
           >
             {t("unsuspend")}
@@ -103,7 +104,7 @@ export function SpecialistDecision({
             confirmLabel={t("suspend.confirm")}
             cancelLabel={t("suspend.cancel")}
             onConfirm={async () =>
-              onChange(await reviewsApi.suspendSpecialist(id))
+              onChange(await reviews.suspendSpecialist(id))
             }
           >
             <BanIcon data-icon="inline-start" />
@@ -119,9 +120,7 @@ export function SpecialistDecision({
             })}
             submitLabel={t("rejectSubmit")}
             onSubmit={async (reason, signal) =>
-              onChange(
-                await reviewsApi.rejectSpecialist(id, reason, { signal })
-              )
+              onChange(await reviews.rejectSpecialist(id, reason, { signal }))
             }
           />
         )}
@@ -130,9 +129,7 @@ export function SpecialistDecision({
             size="sm"
             icon={<BadgeCheckIcon data-icon="inline-start" />}
             onFailure={setError}
-            onAction={async () =>
-              onChange(await reviewsApi.verifySpecialist(id))
-            }
+            onAction={async () => onChange(await reviews.verifySpecialist(id))}
           >
             {t("verify")}
           </ActionButton>

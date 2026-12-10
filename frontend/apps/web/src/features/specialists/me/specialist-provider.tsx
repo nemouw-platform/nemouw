@@ -5,7 +5,7 @@ import { useLoad } from "@workspace/ui/hooks/use-load"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { LoadError } from "@/components/load-error"
+import { LoadError } from "@workspace/dashboard/components"
 import { AFTER_SIGNUP_PATH } from "@/features/auth/lib/constants"
 import { useRouter } from "@/i18n/navigation"
 import { specialistsApi } from "@/lib/api"

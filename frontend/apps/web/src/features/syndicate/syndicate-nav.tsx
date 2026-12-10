@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 
-import { NavList } from "@/components/nav-list"
+import { NavList } from "@workspace/dashboard/components"
 import {
   SYNDICATE_SECTIONS,
   type SyndicateSection,

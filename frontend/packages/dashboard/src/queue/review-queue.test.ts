@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { findMember } from "@/features/syndicate/me/membership"
-import {
-  pageCount,
-  QUEUE_PAGE_SIZE,
-  queueParams,
-} from "@/features/syndicate/review/review-queue"
+import { pageCount, QUEUE_PAGE_SIZE, queueParams } from "./review-queue"
 
 describe("queueParams", () => {
   it("asks each tab for its own status", () => {
@@ -43,16 +38,5 @@ describe("pageCount", () => {
     expect(pageCount(0)).toBe(1)
     expect(pageCount(QUEUE_PAGE_SIZE)).toBe(1)
     expect(pageCount(QUEUE_PAGE_SIZE + 1)).toBe(2)
-  })
-})
-
-describe("findMember", () => {
-  it("finds the signed-in user on the staff, or nothing", () => {
-    const staff = [
-      { id: "s1", user: { id: "u1" } },
-      { id: "s2", user: { id: "u2" } },
-    ]
-    expect(findMember(staff, "u2")?.id).toBe("s2")
-    expect(findMember(staff, "u9")).toBeUndefined()
   })
 })

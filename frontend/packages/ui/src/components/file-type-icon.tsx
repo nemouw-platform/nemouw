@@ -8,7 +8,19 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { fileKind, type FileKind } from "@/components/upload/files"
+export type FileKind =
+  "image" | "pdf" | "document" | "spreadsheet" | "archive" | "other"
+
+/** The kind of file a MIME type stands for, to pick its icon */
+export function fileKind(mimeType: string): FileKind {
+  const type = mimeType.toLowerCase()
+  if (type.startsWith("image/")) return "image"
+  if (type === "application/pdf") return "pdf"
+  if (/spreadsheet|excel|csv/.test(type)) return "spreadsheet"
+  if (/word|opendocument\.text|rtf|^text\//.test(type)) return "document"
+  if (/zip|rar|7z|tar|gzip/.test(type)) return "archive"
+  return "other"
+}
 
 const ICONS: Record<FileKind, { icon: LucideIcon; tone: string }> = {
   image: { icon: FileImageIcon, tone: "text-primary" },

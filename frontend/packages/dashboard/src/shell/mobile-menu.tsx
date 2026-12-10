@@ -1,5 +1,6 @@
 "use client"
 
+import { BAR_ICON } from "@workspace/auth/shell"
 import { localeDirection } from "@workspace/i18n"
 import { Button } from "@workspace/ui/components/button"
 import { Logo } from "@workspace/ui/components/logo"
@@ -16,8 +17,6 @@ import { MenuIcon, XIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import { BAR_ICON } from "@workspace/auth/shell"
-
 interface MobileMenuProps {
   /** The drawer's content: the links and the account actions */
   children: React.ReactNode
@@ -31,7 +30,7 @@ interface MobileMenuProps {
  */
 export function MobileMenu({ children, className }: MobileMenuProps) {
   const [open, setOpen] = React.useState(false)
-  const t = useTranslations("Navbar")
+  const t = useTranslations("Shell")
   const locale = useLocale()
   const side = localeDirection(locale) === "rtl" ? "left" : "right"
 

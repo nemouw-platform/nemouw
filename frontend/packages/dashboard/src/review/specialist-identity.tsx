@@ -22,15 +22,13 @@ export function SpecialistIdentity({
   specialist: Identifiable | undefined
   size?: "default" | "lg"
 }) {
-  const t = useTranslations("Syndicate.specialist")
+  const t = useTranslations("Review.specialist")
   const photo = specialist?.profile_picture_url
   const frame = size === "lg" ? "size-16" : "size-11"
   const name = [specialist?.first_name, specialist?.last_name]
     .filter(Boolean)
     .join(" ")
-  const username = (
-    <span dir="ltr">@{specialist?.username ?? "…"}</span>
-  )
+  const username = <span dir="ltr">@{specialist?.username ?? "…"}</span>
   const memberNumber = t("memberNumber", {
     number: specialist?.syndicate_member_number ?? "—",
   })

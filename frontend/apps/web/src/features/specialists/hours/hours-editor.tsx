@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   byDay,
   checkHours,

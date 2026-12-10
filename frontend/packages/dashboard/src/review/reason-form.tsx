@@ -8,11 +8,12 @@ import * as React from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
+import { createFieldRules, useFormRequest } from "@workspace/auth/forms"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import { FormTextareaField } from "@workspace/ui/components/form/form-field"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
-import { FormDialog } from "@/features/dashboard/form-dialog"
-import { createFieldRules, useFormRequest } from "@workspace/auth/forms"
+
+import { FormDialog } from "../components/form-dialog"
 
 /** The backend's ValidationLimits.DESCRIPTION_MAX */
 const REASON_MAX_LENGTH = 1000
@@ -39,7 +40,7 @@ export function ReasonForm({
   onDone,
   onCancel,
 }: ReasonFormProps) {
-  const t = useTranslations("Syndicate.reason")
+  const t = useTranslations("Review.reason")
   const tFormErrors = useTranslations("Form.errors")
   const schema = React.useMemo(
     () =>

@@ -13,7 +13,7 @@ import { FormTextField } from "@workspace/ui/components/form/form-field"
 import { CountryFlag, PhoneInput } from "@/components/form/phone-input"
 import { SelectControl } from "@workspace/ui/components/form/select-control"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   createLocationSchema,
   LOCATION_FIELDS,

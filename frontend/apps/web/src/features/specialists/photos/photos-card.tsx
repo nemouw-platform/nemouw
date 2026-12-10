@@ -9,7 +9,7 @@ import {
 import { useTranslations } from "next-intl"
 
 import { ImageUpload, MB } from "@/components/upload"
-import { CardHeading } from "@/features/dashboard/card-heading"
+import { CardHeading } from "@workspace/ui/components/card-heading"
 import { useSpecialist } from "@/features/specialists/me/specialist-provider"
 import { specialistsApi } from "@/lib/api"
 
