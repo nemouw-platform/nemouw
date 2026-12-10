@@ -13,9 +13,7 @@ export interface DashboardConfig {
   reviewPath: (specialistId: string) => string
 }
 
-const DashboardConfigContext = React.createContext<DashboardConfig | null>(
-  null
-)
+const DashboardConfigContext = React.createContext<DashboardConfig | null>(null)
 
 /** Wraps a signed-in area (a syndicate's, the admin's) around its pages */
 export function DashboardConfigProvider({
@@ -35,7 +33,9 @@ export function DashboardConfigProvider({
 export function useDashboardConfig(): DashboardConfig {
   const config = React.useContext(DashboardConfigContext)
   if (!config) {
-    throw new Error("useDashboardConfig needs a DashboardConfigProvider above it")
+    throw new Error(
+      "useDashboardConfig needs a DashboardConfigProvider above it"
+    )
   }
   return config
 }

@@ -24,7 +24,9 @@ test.describe("specialists", () => {
       .click()
     await main(page).getByRole("tab", { name: "All" }).click()
     const rows = main(page).getByRole("listitem")
-    await expect(rows.first().or(main(page).getByText("No specialists here yet."))).toBeVisible()
+    await expect(
+      rows.first().or(main(page).getByText("No specialists here yet."))
+    ).toBeVisible()
     test.skip(
       (await rows.count()) === 0,
       "No specialists yet: run the web onboarding tests first"

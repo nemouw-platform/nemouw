@@ -12,10 +12,8 @@ const config = {
 }
 
 /** The shared screens (review, staff, details), wired to this app's API and pages */
-export function SyndicateConfig({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return <DashboardConfigProvider value={config}>{children}</DashboardConfigProvider>
+export function SyndicateConfig({ children }: { children: React.ReactNode }) {
+  return (
+    <DashboardConfigProvider value={config}>{children}</DashboardConfigProvider>
+  )
 }

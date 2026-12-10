@@ -13,5 +13,7 @@ const config = {
 
 /** The shared screens (review, staff, details), wired to the admin's API and pages */
 export function AdminConfig({ children }: { children: React.ReactNode }) {
-  return <DashboardConfigProvider value={config}>{children}</DashboardConfigProvider>
+  return (
+    <DashboardConfigProvider value={config}>{children}</DashboardConfigProvider>
+  )
 }

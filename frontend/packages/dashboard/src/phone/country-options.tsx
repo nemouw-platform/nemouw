@@ -31,6 +31,8 @@ export function phoneCountryOf(
   countries: readonly Country[],
   countryId: string
 ): CountryCode | undefined {
-  const isoCode = countries.find((country) => country.id === countryId)?.iso_code
+  const isoCode = countries.find(
+    (country) => country.id === countryId
+  )?.iso_code
   return isoCode && isSupportedCountry(isoCode) ? isoCode : undefined
 }

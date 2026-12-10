@@ -232,11 +232,19 @@ export function EmailForm({
       onSuccess: onSaved,
       onError: (error) => {
         if (isApiError(error) && error.code === "EMAIL_TAKEN") {
-          form.setError("email", { message: t("emailTaken") }, { shouldFocus: true })
+          form.setError(
+            "email",
+            { message: t("emailTaken") },
+            { shouldFocus: true }
+          )
           return true
         }
         if (isApiError(error) && error.code === "ACCOUNT_ALREADY_ACTIVE") {
-          form.setError("email", { message: t("alreadyActive") }, { shouldFocus: true })
+          form.setError(
+            "email",
+            { message: t("alreadyActive") },
+            { shouldFocus: true }
+          )
           return true
         }
         return applyFieldErrors(form, error, ["email"], tFormErrors)
