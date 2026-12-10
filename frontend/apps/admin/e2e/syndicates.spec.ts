@@ -75,7 +75,9 @@ test.describe("syndicates", () => {
       .fill(ownerEmail)
     await dialog.getByRole("button", { name: "Create syndicate" }).click()
     await expect(
-      dialog.getByText("This specialty already has a syndicate in this country.")
+      dialog.getByText(
+        "This specialty already has a syndicate in this country."
+      )
     ).toBeVisible()
 
     // A specialty with none yet: created, and its page opens

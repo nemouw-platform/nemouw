@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import {
-  countryOptions,
-  matchesCountry,
-} from "./countries"
+import { countryOptions, matchesCountry } from "./countries"
 import {
   examplePhone,
   formatPhone,

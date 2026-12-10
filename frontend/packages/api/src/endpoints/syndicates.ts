@@ -109,7 +109,11 @@ export function createSyndicatesApi(client: ApiClient) {
      * Hands ownership to another staff member; the previous owner stays as
      * staff. Admins. 409 ALREADY_OWNER. Returns the new owner.
      */
-    changeOwner: (syndicateId: string, staffId: string, options?: CallOptions) =>
+    changeOwner: (
+      syndicateId: string,
+      staffId: string,
+      options?: CallOptions
+    ) =>
       client.put<SyndicateStaffResponse>(
         `/syndicates/${syndicateId}/owner`,
         { staff_id: staffId },

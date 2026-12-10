@@ -14,11 +14,7 @@ import type { CountryCode } from "libphonenumber-js"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import {
-  countryOptions,
-  matchesCountry,
-  type CountryOption,
-} from "./countries"
+import { countryOptions, matchesCountry, type CountryOption } from "./countries"
 import { CountryFlag } from "./country-flag"
 
 interface CountrySelectProps {
