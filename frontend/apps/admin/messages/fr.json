@@ -1,14 +1,38 @@
 {
   "Metadata": {
     "title": "Administration Nemouw",
-    "description": "Tableau de bord du personnel pour la vérification des qualifications et la modération."
+    "description": "Le tableau de bord du personnel de Nemouw : syndicats, spécialistes, comptes et listes de recherche des patients."
   },
-  "Common": {
-    "toggleTheme": "Changer de thème",
-    "language": "Langue"
+  "Auth": {
+    "brand": {
+      "headline": "Gardez Nemouw <em>digne de confiance</em>.",
+      "description": "Le tableau de bord d'administration est l'endroit où l'équipe Nemouw veille sur la plateforme dont les patients dépendent.",
+      "duties": {
+        "verify": "Créez les syndicats et leurs responsables, pour que seuls des spécialistes vérifiés atteignent les patients.",
+        "accounts": "Invitez des administrateurs, gérez les comptes et suspendez ceux qui enfreignent les règles.",
+        "lists": "Tenez à jour les spécialités, les troubles et les pays."
+      }
+    }
   },
-  "Dashboard": {
-    "tagline": "Tableau de bord du personnel : vérification des qualifications et modération."
+  "Login": {
+    "metaTitle": "Connexion",
+    "title": "Connexion à l'administration Nemouw",
+    "description": "Réservé à l'équipe Nemouw. Utilisez l'e-mail avec lequel vous avez été invité.",
+    "errors": {
+      "notAllowed": "Seuls les administrateurs Nemouw peuvent se connecter ici. Les spécialistes et le personnel des syndicats se connectent sur le site principal."
+    }
+  },
+  "ForgotPassword": {
+    "metaTitle": "Réinitialiser votre mot de passe",
+    "description": "Saisissez l'e-mail avec lequel vous avez été invité. Nous vous enverrons un lien pour choisir un nouveau mot de passe."
+  },
+  "ResetPassword": {
+    "metaTitle": "Choisir un nouveau mot de passe"
+  },
+  "Home": {
+    "metaTitle": "Accueil",
+    "title": "Bienvenue dans l'administration Nemouw",
+    "description": "Vous êtes connecté. Les outils d'administration (administrateurs, utilisateurs, spécialistes, syndicats et listes de recherche des patients) apparaîtront ici."
   },
   "NotFound": {
     "title": "Page introuvable",
