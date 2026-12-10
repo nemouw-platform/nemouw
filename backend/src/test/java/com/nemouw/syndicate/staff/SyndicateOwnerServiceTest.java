@@ -3,6 +3,7 @@ package com.nemouw.syndicate.staff;
 import com.nemouw.common.exception.ErrorCode;
 import com.nemouw.common.exception.FieldErrors;
 import com.nemouw.common.exception.ValidationException;
+import com.nemouw.syndicate.SyndicateLookup;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateOwnerChangeRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffResponse;
 import org.junit.jupiter.api.Test;
@@ -20,7 +21,8 @@ class SyndicateOwnerServiceTest {
 
     private final SyndicateStaffRepository staff = mock(SyndicateStaffRepository.class);
     private final SyndicateStaffAssembler assembler = mock(SyndicateStaffAssembler.class);
-    private final SyndicateOwnerService service = new SyndicateOwnerService(staff, assembler);
+    private final SyndicateLookup syndicates = mock(SyndicateLookup.class);
+    private final SyndicateOwnerService service = new SyndicateOwnerService(staff, assembler, syndicates);
 
     private static SyndicateOwnerChangeRequest request() {
         return new SyndicateOwnerChangeRequest(STAFF_ID);
@@ -32,7 +34,7 @@ class SyndicateOwnerServiceTest {
 
     @Test
     void requiresAStaffId() {
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
 
         Throwable thrown = catchThrowable(() -> service.changeOwner(SYNDICATE_ID, new SyndicateOwnerChangeRequest(null)));
 
@@ -57,7 +59,7 @@ class SyndicateOwnerServiceTest {
 
     @Test
     void answersNotFoundForAStaffMemberOfAnotherSyndicate() {
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
 
         assertApiError(() -> service.changeOwner(SYNDICATE_ID, request()), ErrorCode.NOT_FOUND);
         assertNothingTransferred();
@@ -65,7 +67,7 @@ class SyndicateOwnerServiceTest {
 
     @Test
     void refusesToHandOwnershipToTheCurrentOwner() {
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
         when(staff.findInSyndicate(STAFF_ID, SYNDICATE_ID)).thenReturn(Optional.of(StaffRows.owner()));
 
         assertApiError(() -> service.changeOwner(SYNDICATE_ID, request()), ErrorCode.ALREADY_OWNER);
@@ -74,7 +76,7 @@ class SyndicateOwnerServiceTest {
 
     @Test
     void answersNotFoundWhenTheSyndicateHasNoCurrentOwner() {
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
         when(staff.findInSyndicate(STAFF_ID, SYNDICATE_ID)).thenReturn(Optional.of(StaffRows.member()));
 
         assertApiError(() -> service.changeOwner(SYNDICATE_ID, request()), ErrorCode.NOT_FOUND);
@@ -86,7 +88,7 @@ class SyndicateOwnerServiceTest {
         SyndicateStaffRow next = StaffRows.member();
         SyndicateStaffRow promoted = new SyndicateStaffRow(STAFF_ID, SYNDICATE_ID, STAFF_USER_ID, "Registrar", true,
                 next.createdAt());
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
         when(staff.findInSyndicate(STAFF_ID, SYNDICATE_ID)).thenReturn(Optional.of(next))
                 .thenReturn(Optional.of(promoted));
         when(staff.findOwner(SYNDICATE_ID)).thenReturn(Optional.of(StaffRows.owner()));
@@ -102,7 +104,7 @@ class SyndicateOwnerServiceTest {
     @Test
     void keepsThePreviousOwnerAsStaffAndLeavesEveryTitleAlone() {
         SyndicateStaffRow next = StaffRows.member();
-        when(staff.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
         when(staff.findInSyndicate(STAFF_ID, SYNDICATE_ID)).thenReturn(Optional.of(next));
         when(staff.findOwner(SYNDICATE_ID)).thenReturn(Optional.of(StaffRows.owner()));
         when(assembler.toResponse(next)).thenReturn(StaffRows.response(next));

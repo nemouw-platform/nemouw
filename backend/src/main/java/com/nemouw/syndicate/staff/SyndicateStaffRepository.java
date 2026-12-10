@@ -78,16 +78,6 @@ class SyndicateStaffRepository {
         setOwner(nextOwnerId, true);
     }
 
-    /**
-     * Staff may only be added to a syndicate that exists. Asked here, not of management, so staff does not depend on it.
-     */
-    boolean syndicateExists(UUID syndicateId) {
-        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM syndicates WHERE id = :id)")
-                .param("id", syndicateId)
-                .query(Boolean.class)
-                .single();
-    }
-
     private UUID insert(UUID syndicateId, UUID userId, String title, boolean owner) {
         return jdbc.sql("""
                         INSERT INTO syndicate_staff (syndicate_id, user_id, title, is_owner)

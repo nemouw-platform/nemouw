@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/** A validated search request. Empty or null means "not asked for". Filters, sort and paging live in {@code query}. */
+/** A validated search request. Empty or null means "not asked for". Filters, sort and pagination live in {@code query}. */
 record SearchParams(List<String> words, List<String> place, UUID countryId, Near near, Set<UUID> conditionIds,
                     Integer patientAge, Availability availability, QuerySpec query, LocaleCode locale) {
     static final String RECOMMENDED = "recommended";

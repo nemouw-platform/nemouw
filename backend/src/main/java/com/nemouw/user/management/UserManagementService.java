@@ -5,10 +5,10 @@ import com.nemouw.common.enums.UserStatus;
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
 import com.nemouw.common.exception.Errors;
+import com.nemouw.common.query.Pagination;
 import com.nemouw.user.api.AccountService;
 import com.nemouw.user.management.ManagementDtos.UserDetail;
 import com.nemouw.user.management.ManagementDtos.UserPage;
-import com.nemouw.user.management.UserListParser.Query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -36,10 +36,11 @@ class UserManagementService {
 
     @Transactional(readOnly = true)
     UserPage list(MultiValueMap<String, String> params) {
-        Query query = UserListParser.parse(params);
-        List<UserDetail> data = users.search(query.filter(), query.pageSize(), query.offset()).stream()
+        var query = UserListParser.parse(params);
+        Pagination pagination = query.pagination();
+        List<UserDetail> data = users.search(query.filter(), pagination.pageSize(), pagination.offset()).stream()
                 .map(UserDetail::from).toList();
-        return new UserPage(data, query.page(), query.pageSize(), users.count(query.filter()));
+        return new UserPage(data, pagination.page(), pagination.pageSize(), users.count(query.filter()));
     }
 
     @Transactional(readOnly = true)

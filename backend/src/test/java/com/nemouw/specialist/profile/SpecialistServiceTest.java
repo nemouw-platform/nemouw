@@ -8,6 +8,7 @@ import com.nemouw.common.exception.*;
 import com.nemouw.media.api.PublicMediaUrls;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistOnboardingRequest;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistResponse;
+import com.nemouw.syndicate.SyndicateLookup;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -40,8 +41,9 @@ class SpecialistServiceTest {
     private static final FieldError RESERVED = FieldErrors.invalidFormat("username", "is not available");
 
     private final SpecialistRepository specialists = mock(SpecialistRepository.class);
+    private final SyndicateLookup syndicates = mock(SyndicateLookup.class);
     private final PublicMediaUrls mediaUrls = mock(PublicMediaUrls.class);
-    private final SpecialistService service = new SpecialistService(specialists, mediaUrls);
+    private final SpecialistService service = new SpecialistService(specialists, syndicates, mediaUrls);
 
     SpecialistServiceTest() {
         when(mediaUrls.urlFor(any())).thenAnswer(call -> {
@@ -87,7 +89,7 @@ class SpecialistServiceTest {
     private void assertNoUniquenessChecks() {
         verify(specialists, never()).usernameTaken(any(), any());
         verify(specialists, never()).memberNumberTaken(any(), any(), any());
-        verify(specialists, never()).syndicateExists(any());
+        verify(syndicates, never()).exists(any());
     }
 
     private void assertNothingWritten() {
@@ -100,7 +102,7 @@ class SpecialistServiceTest {
     }
 
     private void givenOnboardingCanSucceed() {
-        when(specialists.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+        when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
         when(specialists.insert(any(), any(), any(), any(), any())).thenReturn(SPECIALIST_ID);
         when(specialists.findById(SPECIALIST_ID)).thenReturn(Optional.of(pending()));
     }
@@ -309,7 +311,7 @@ class SpecialistServiceTest {
 
         @Test
         void refusesATakenUsernameUsingTheNormalisedName() {
-            when(specialists.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+            when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
             when(specialists.usernameTaken(eq("dr.amira"), isNull())).thenReturn(true);
 
             assertApiError(() -> service.onboard(USER_ID, request(" Dr.Amira ", SYNDICATE_ID, "M-1")),
@@ -319,7 +321,7 @@ class SpecialistServiceTest {
 
         @Test
         void refusesAMemberNumberAlreadyUsedInThatSyndicate() {
-            when(specialists.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+            when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
             when(specialists.memberNumberTaken(eq(SYNDICATE_ID), eq("M-1001"), isNull())).thenReturn(true);
 
             assertApiError(() -> service.onboard(USER_ID, request("dr.amira", SYNDICATE_ID, " M-1001 ")),
@@ -329,7 +331,7 @@ class SpecialistServiceTest {
 
         @Test
         void checksTheUsernameBeforeTheMemberNumber() {
-            when(specialists.syndicateExists(SYNDICATE_ID)).thenReturn(true);
+            when(syndicates.exists(SYNDICATE_ID)).thenReturn(true);
             when(specialists.usernameTaken(any(), any())).thenReturn(true);
             when(specialists.memberNumberTaken(any(), any(), any())).thenReturn(true);
 
@@ -340,7 +342,6 @@ class SpecialistServiceTest {
 
         @ParameterizedTest
         @CsvSource({
-                "uq_specialists_syndicate_member,       MEMBER_NUMBER_TAKEN",
                 "specialists_user_id_key,               PROFILE_ALREADY_EXISTS",
                 "specialists_username_key,              USERNAME_TAKEN",
                 "uq_user_identifiers_type_identifier,   USERNAME_TAKEN"
@@ -513,7 +514,7 @@ class SpecialistServiceTest {
         @EnumSource(value = SpecialistVerificationStatus.class, names = {"PENDING", "REJECTED"})
         void movesAnUnverifiedSpecialistToAnotherSyndicateWithANewMemberNumber(SpecialistVerificationStatus status) {
             givenCurrent(row(status));
-            when(specialists.syndicateExists(OTHER_SYNDICATE_ID)).thenReturn(true);
+            when(syndicates.exists(OTHER_SYNDICATE_ID)).thenReturn(true);
 
             service.update(USER_ID, body("syndicate_id", OTHER_SYNDICATE_ID.toString(), "syndicate_member_number", "M-77"));
 
@@ -521,6 +522,43 @@ class SpecialistServiceTest {
             assertThat(sentChanges()).containsOnlyKeys("syndicate_id", "syndicate_member_number")
                     .containsEntry("syndicate_id", OTHER_SYNDICATE_ID)
                     .containsEntry("syndicate_member_number", "M-77");
+        }
+
+        @Test
+        void sendsARejectedSpecialistBackToReviewWhenTheSyndicateChanges() {
+            givenCurrent(row(SpecialistVerificationStatus.REJECTED));
+            when(syndicates.exists(OTHER_SYNDICATE_ID)).thenReturn(true);
+
+            service.update(USER_ID, body("syndicate_id", OTHER_SYNDICATE_ID.toString(), "syndicate_member_number", "M-77"));
+
+            verify(specialists).markPending(SPECIALIST_ID);
+        }
+
+        @Test
+        void sendsARejectedSpecialistBackToReviewWhenTheMemberNumberChanges() {
+            givenCurrent(row(SpecialistVerificationStatus.REJECTED));
+
+            service.update(USER_ID, body("syndicate_member_number", "M-2002"));
+
+            verify(specialists).markPending(SPECIALIST_ID);
+        }
+
+        @Test
+        void keepsARejectedSpecialistRejectedForOtherEdits() {
+            givenCurrent(row(SpecialistVerificationStatus.REJECTED));
+
+            service.update(USER_ID, body("whatsapp_number", "+96170111222"));
+
+            verify(specialists, never()).markPending(any());
+        }
+
+        @Test
+        void leavesAPendingSpecialistPendingWhenTheMemberNumberChanges() {
+            givenCurrent(pending());
+
+            service.update(USER_ID, body("syndicate_member_number", "M-2002"));
+
+            verify(specialists, never()).markPending(any());
         }
 
         @Test
@@ -758,7 +796,7 @@ class SpecialistServiceTest {
         @Test
         void refusesAMemberNumberTakenInTheNewSyndicate() {
             givenCurrent(pending());
-            when(specialists.syndicateExists(OTHER_SYNDICATE_ID)).thenReturn(true);
+            when(syndicates.exists(OTHER_SYNDICATE_ID)).thenReturn(true);
             when(specialists.memberNumberTaken(OTHER_SYNDICATE_ID, "M-77", SPECIALIST_ID)).thenReturn(true);
 
             assertApiError(() -> service.update(USER_ID,
@@ -774,7 +812,7 @@ class SpecialistServiceTest {
             assertApiError(() -> service.update(USER_ID,
                             body("syndicate_id", OTHER_SYNDICATE_ID.toString(), "syndicate_member_number", "M-77")),
                     ErrorCode.SYNDICATE_LOCKED);
-            verify(specialists, never()).syndicateExists(any());
+            verify(syndicates, never()).exists(any());
             assertNothingWritten();
         }
 
@@ -812,7 +850,6 @@ class SpecialistServiceTest {
 
         @ParameterizedTest
         @CsvSource({
-                "uq_specialists_syndicate_member,       MEMBER_NUMBER_TAKEN",
                 "specialists_user_id_key,               PROFILE_ALREADY_EXISTS",
                 "specialists_username_key,              USERNAME_TAKEN",
                 "uq_user_identifiers_type_identifier,   USERNAME_TAKEN"

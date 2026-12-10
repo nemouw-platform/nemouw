@@ -1,6 +1,8 @@
 package com.nemouw.specialist.management;
 
 import com.nemouw.common.enums.UserStatus;
+import com.nemouw.common.query.Pagination;
+import com.nemouw.specialist.discovery.PublicSql;
 import com.nemouw.specialist.profile.SpecialistVerificationStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.core.simple.JdbcClient.StatementSpec;
@@ -11,7 +13,7 @@ import java.util.UUID;
 
 @Repository
 class ManagedSpecialistRepository {
-    /** Null fields mean "any". {@code search} is lowercase text matched literally inside the username. */
+    /** Null fields mean "any". {@code search} is lowercase text matched literally. */
     record Filter(SpecialistVerificationStatus verificationStatus, UserStatus userStatus, UUID syndicateId,
                   UUID specialtyId, UUID countryId, String search) {
 
@@ -26,13 +28,19 @@ class ManagedSpecialistRepository {
             JOIN syndicates sy ON sy.id = s.syndicate_id
             """;
 
+    /** Waiting for staff: not yet decided, and the account can be reviewed. */
+    private static final String AWAITING_REVIEW = "s.verification_status = 'pending' AND u.status = 'active'";
+
     private static final String SELECT = """
-            SELECT s.id, s.username, s.syndicate_id, s.syndicate_member_number, s.specialty_id,
-                   s.verification_status AS verification_status_code, u.status AS user_status_code,
-                   (SELECT count(*) FROM specialist_credentials c
-                     WHERE c.specialist_id = s.id AND c.verification_status = 'pending') AS pending_credentials_count,
+            SELECT s.id, s.username, u.first_name, u.last_name, s.syndicate_id, s.syndicate_member_number,
+                   s.specialty_id, s.verification_status AS verification_status_code, u.status AS user_status_code,
+                   (%s) AS is_discoverable,
+                   CASE WHEN u.status = 'active'
+                        THEN (SELECT count(*) FROM specialist_credentials c
+                              WHERE c.specialist_id = s.id AND c.verification_status = 'pending')
+                        ELSE 0 END AS pending_credentials_count,
                    s.created_at
-            """ + FROM;
+            """.formatted(PublicSql.DISCOVERABLE) + FROM;
 
     private static final String MATCHES = """
             WHERE (CAST(:syndicateId AS uuid) IS NULL OR s.syndicate_id = :syndicateId)
@@ -40,8 +48,17 @@ class ManagedSpecialistRepository {
               AND (CAST(:countryId AS uuid) IS NULL OR sy.country_id = :countryId)
               AND (CAST(:verificationStatus AS text) IS NULL OR s.verification_status = :verificationStatus)
               AND (CAST(:userStatus AS text) IS NULL OR u.status = :userStatus)
-              AND (CAST(:search AS text) IS NULL OR strpos(s.username, :search) > 0)
+              AND (CAST(:search AS text) IS NULL
+                   OR strpos(s.username, :search) > 0
+                   OR strpos(lower(concat_ws(' ', u.first_name, u.last_name)), :search) > 0
+                   OR strpos(lower(s.syndicate_member_number), :search) > 0)
             """;
+
+    private static final String ORDER = """
+            ORDER BY (%1$s) DESC,
+                     CASE WHEN %1$s THEN s.created_at END ASC,
+                     s.created_at DESC, s.id
+            """.formatted(AWAITING_REVIEW);
 
     private final JdbcClient jdbc;
 
@@ -49,22 +66,16 @@ class ManagedSpecialistRepository {
         this.jdbc = jdbc;
     }
 
-    List<ManagedSpecialistRow> search(Filter filter, int limit, int offset) {
-        return bind(jdbc.sql(SELECT + MATCHES + "ORDER BY s.created_at DESC, s.id LIMIT :limit OFFSET :offset"), filter)
-                .param("limit", limit)
-                .param("offset", offset)
+    List<ManagedSpecialistRow> search(Filter filter, Pagination pagination) {
+        return bind(jdbc.sql(SELECT + MATCHES + ORDER + "LIMIT :limit OFFSET :offset"), filter)
+                .param("limit", pagination.pageSize())
+                .param("offset", pagination.offset())
                 .query(ManagedSpecialistRow.class).list();
     }
 
     long count(Filter filter) {
         return bind(jdbc.sql("SELECT count(*) " + FROM + MATCHES), filter)
                 .query(Long.class).single();
-    }
-
-    boolean syndicateExists(UUID syndicateId) {
-        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM syndicates WHERE id = :id)")
-                .param("id", syndicateId)
-                .query(Boolean.class).single();
     }
 
     private static StatementSpec bind(StatementSpec sql, Filter filter) {

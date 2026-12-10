@@ -48,6 +48,7 @@ public enum ErrorCode {
     CREDENTIAL_VERIFIED(409, "A verified credential cannot be changed, withdraw it and submit a new one"),
     INVALID_TARGET(409, "Target account cannot be changed through this endpoint"),
     ACCOUNT_DELETED(409, "The account is deleted and awaiting purge"),
+    ACCOUNT_NOT_REVIEWABLE(409, "The account is suspended or deleted, so it cannot be reviewed"),
 
     // 413
     FILE_TOO_LARGE(413, "The file exceeds the allowed size"),

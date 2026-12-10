@@ -5,6 +5,7 @@ import com.nemouw.common.enums.UserRole;
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
 import com.nemouw.common.util.Validator;
+import com.nemouw.syndicate.SyndicateLookup;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffEmailRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffInviteRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffResponse;
@@ -32,8 +33,9 @@ class SyndicateStaffService {
     private final InviteService invites;
     private final SyndicateStaffAssembler assembler;
     private final TransactionTemplate tx;
+    private final SyndicateLookup syndicates;
 
-    SyndicateStaffService(SyndicateStaffRepository staff,
+    SyndicateStaffService(SyndicateStaffRepository staff, SyndicateLookup syndicates,
                           AccountService accounts, InviteService invites,
                           SyndicateStaffAssembler assembler, TransactionTemplate tx) {
         this.staff = staff;
@@ -41,6 +43,7 @@ class SyndicateStaffService {
         this.invites = invites;
         this.assembler = assembler;
         this.tx = tx;
+        this.syndicates = syndicates;
     }
 
     @Transactional(readOnly = true)
@@ -66,7 +69,7 @@ class SyndicateStaffService {
                 .maxLength("title", req.title(), TEXT_MAX)
                 .throwIfInvalid();
 
-        Created created = tx.execute(status -> {
+        Created created = tx.execute(_ -> {
             requireSyndicate(syndicateId);   // re-check inside the tx in case it was deleted concurrently
             Invite invite = invites.createPendingAccount(
                     UserRole.SYNDICATE_STAFF, req.firstName(), req.lastName(), req.email());
@@ -98,7 +101,7 @@ class SyndicateStaffService {
      */
     SyndicateStaffResponse changePendingEmail(UUID syndicateId, UUID staffId,
                                               SyndicateStaffEmailRequest req) {
-        Created created = tx.execute(status -> {
+        Created created = tx.execute(_ -> {
             SyndicateStaffRow member = findRow(syndicateId, staffId);
             new Validator().requiredEmail("email", req.email()).throwIfInvalid();
             Invite invite = invites.changePendingEmail(member.userId(), req.email());
@@ -117,7 +120,7 @@ class SyndicateStaffService {
     }
 
     private void requireSyndicate(UUID syndicateId) {
-        if (!staff.syndicateExists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
+        if (!syndicates.exists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
     }
 
     /**

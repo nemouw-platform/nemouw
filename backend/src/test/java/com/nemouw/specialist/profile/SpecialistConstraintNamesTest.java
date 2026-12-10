@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class SpecialistConstraintNamesTest {
 
-    private static final List<String> CONSTRAINTS = List.of("uq_specialists_syndicate_member",
+    private static final List<String> CONSTRAINTS = List.of("uq_specialists_verified_member",
             "ck_specialists_age_range", "ck_specialists_price_range", "uq_user_identifiers_type_identifier");
     private static final List<String> TRIGGER_MESSAGES = List.of("syndicate_id cannot change",
             "syndicate_member_number cannot change");

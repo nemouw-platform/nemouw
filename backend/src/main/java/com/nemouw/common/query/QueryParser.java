@@ -16,11 +16,14 @@ import java.util.regex.Pattern;
  * {@link Validator}, so a resource can add its own checks and fail once with every problem.
  */
 public final class QueryParser {
-    public static final int MAX_PAGE = 10_000;
     public static final int DEFAULT_PAGE_SIZE = 20;
     private static final int MAX_VALUES = 10;
     private static final int MAX_FILTERS = 20;
     private static final int MAX_SORTS = 3;
+    /** Cap for admin and management lists; public search chooses its own. */
+    public static final int MAX_PAGE_SIZE = 100;
+    public static final int MAX_PAGE = 10_000;
+
     private static final Pattern FILTER_KEY = Pattern.compile("^filter\\[([a-z_]+)](?:\\[([a-z_]+)])?$");
 
     private final FieldSet fields;
@@ -35,9 +38,15 @@ public final class QueryParser {
 
     public static QuerySpec parse(FieldSet fields, MultiValueMap<String, String> params, Validator v, int maxPageSize) {
         QueryParser p = new QueryParser(fields, params, v);
+        Pagination pagination = paging(params, maxPageSize, v);
+        return new QuerySpec(p.filters(), p.sorts(), pagination.page(), pagination.pageSize());
+    }
+
+    /** page and page_size with their defaults; bad values are recorded on the validator. */
+    public static Pagination paging(MultiValueMap<String, String> params, int maxPageSize, Validator v) {
         Integer page = integer(params, "page", 1, MAX_PAGE, v);
         Integer size = integer(params, "page_size", 1, maxPageSize, v);
-        return new QuerySpec(p.filters(), p.sorts(), page == null ? 1 : page, size == null ? DEFAULT_PAGE_SIZE : size);
+        return new Pagination(page == null ? 1 : page, size == null ? DEFAULT_PAGE_SIZE : size);
     }
 
     /** A whole number parameter within [min, max], or null when absent or invalid (the error is recorded). */
@@ -60,7 +69,7 @@ public final class QueryParser {
         String raw = params.getFirst(name);
         if (raw == null || raw.isBlank()) return null;
         Optional<E> value = lookup.apply(raw.trim());
-        if (value.isEmpty()) fail(v, name, "is not a valid value");
+        v.check(value.isPresent(), FieldErrors.invalidFormat(name, "is not a valid value"));
         return value.orElse(null);
     }
 
@@ -71,7 +80,7 @@ public final class QueryParser {
         try {
             return UUID.fromString(raw.trim());
         } catch (IllegalArgumentException e) {
-            fail(v, name, "must be a UUID");
+            v.check(false, FieldErrors.invalidFormat(name, "must be a UUID"));
             return null;
         }
     }

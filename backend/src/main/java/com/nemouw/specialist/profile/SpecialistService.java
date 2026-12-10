@@ -10,6 +10,7 @@ import com.nemouw.common.util.Validator;
 import com.nemouw.media.api.PublicMediaUrls;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistOnboardingRequest;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistResponse;
+import com.nemouw.syndicate.SyndicateLookup;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -24,12 +25,14 @@ import static com.nemouw.common.util.ValidationLimits.TEXT_MAX;
 @Service
 class SpecialistService {
     private final SpecialistRepository specialists;
+    private final SyndicateLookup syndicates;
     private final PublicMediaUrls publicMediaUrls;
     private static final int MAX_YEARS_OF_EXPERIENCE = 100;
     private static final int MAX_AGE = 100;
 
-    SpecialistService(SpecialistRepository specialists, PublicMediaUrls publicMediaUrls) {
+    SpecialistService(SpecialistRepository specialists, SyndicateLookup syndicates, PublicMediaUrls publicMediaUrls) {
         this.specialists = specialists;
+        this.syndicates = syndicates;
         this.publicMediaUrls = publicMediaUrls;
     }
 
@@ -51,7 +54,7 @@ class SpecialistService {
                 .throwIfInvalid();
 
         if (specialists.findByUserId(userId).isPresent()) throw new ApiException(ErrorCode.PROFILE_ALREADY_EXISTS);
-        if (!specialists.syndicateExists(req.syndicateId()))
+        if (!syndicates.exists(req.syndicateId()))
             throw Errors.invalidField("syndicate_id", "unknown syndicate");
 
         String username = normalizeUsername(Objects.requireNonNull(req.username()));
@@ -149,7 +152,7 @@ class SpecialistService {
         }
         if (syndicateChanged) {
             requireUnverified(cur, ErrorCode.SYNDICATE_LOCKED);
-            if (!specialists.syndicateExists(syndicateId))
+            if (!syndicates.exists(syndicateId))
                 throw Errors.invalidField("syndicate_id", "unknown syndicate");
             changes.put("syndicate_id", syndicateId);
         }
@@ -163,6 +166,7 @@ class SpecialistService {
 
         try {
             specialists.update(cur.id(), changes);
+            requeueIfRejected(cur, changes);
         } catch (DuplicateKeyException e) {
             throw conflict(e);
         } catch (DataIntegrityViolationException e) {
@@ -184,12 +188,19 @@ class SpecialistService {
         if (cur.verificationStatus() == SpecialistVerificationStatus.ACTIVE) throw new ApiException(lockedError);
     }
 
+    /** A rejected specialist who changes syndicate or member number is reviewed again, by the new syndicate. */
+    private void requeueIfRejected(SpecialistRow cur, Map<String, Object> changes) {
+        boolean affiliationChanged = changes.containsKey("syndicate_id") || changes.containsKey("syndicate_member_number");
+        if (affiliationChanged && cur.verificationStatus() == SpecialistVerificationStatus.REJECTED) {
+            specialists.markPending(cur.id());
+        }
+    }
+
     /**
      * Maps the unique index that fired to the contract's error. Anything else is a real bug: rethrow.
      */
     private static RuntimeException conflict(DuplicateKeyException e) {
         String m = String.valueOf(e.getMostSpecificCause().getMessage());
-        if (m.contains("uq_specialists_syndicate_member")) return new ApiException(ErrorCode.MEMBER_NUMBER_TAKEN);
         if (m.contains("specialists_user_id_key")) return new ApiException(ErrorCode.PROFILE_ALREADY_EXISTS);
         if (m.contains("specialists_username_key") || m.contains("uq_user_identifiers_type_identifier")) {
             return new ApiException(ErrorCode.USERNAME_TAKEN);
