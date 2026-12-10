@@ -14,16 +14,17 @@ import { CardHeading } from "@workspace/ui/components/card-heading"
 import { FileTypeIcon } from "@workspace/ui/components/file-type-icon"
 import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { StatusBadge } from "@workspace/ui/components/status-badge"
-import { ExternalLinkIcon, LoaderCircleIcon } from "lucide-react"
+import { EyeIcon } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 
-import { useDocumentLink } from "./use-document-link"
+import { DocumentPreviewDialog } from "./document-preview-dialog"
+import { useDocumentPreview } from "./use-document-preview"
 
 interface CredentialCardFrameProps {
   credential: CredentialResponse
   /** Under the header, e.g. why it was rejected */
   notice?: React.ReactNode
-  /** Fetches a short-lived link to the document; adds "View document" */
+  /** Fetches a short-lived link to the document; adds "View document", which shows it in a popup */
   getDocumentLink?: () => Promise<DocumentAccessResponse>
   /** The actions after "View document" */
   children?: React.ReactNode
@@ -42,7 +43,7 @@ export function CredentialCardFrame({
 }: CredentialCardFrameProps) {
   const t = useTranslations("CredentialCard")
   const format = useFormatter()
-  const link = useDocumentLink(getDocumentLink)
+  const preview = useDocumentPreview(getDocumentLink)
   const status = credential.verification_status ?? "pending"
   // Date-only values: read and shown as calendar days, whatever the time zone
   const day = (value: string) =>
@@ -91,30 +92,26 @@ export function CredentialCardFrame({
           <FormAlert>{notice}</FormAlert>
         </CardContent>
       )}
-      {link.failed && (
-        <CardContent>
-          <FormAlert>{t("viewFailed")}</FormAlert>
-        </CardContent>
-      )}
 
       <CardFooter className="flex-wrap justify-end gap-2 py-3">
         {credential.document && getDocumentLink && (
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={link.opening}
-            onClick={() => void link.open()}
-          >
-            {link.opening ? (
-              <LoaderCircleIcon
-                className="animate-spin"
-                data-icon="inline-start"
-              />
-            ) : (
-              <ExternalLinkIcon data-icon="inline-start" />
-            )}
-            {t("view")}
-          </Button>
+          <>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => void preview.open()}
+            >
+              <EyeIcon data-icon="inline-start" />
+              {t("view")}
+            </Button>
+            <DocumentPreviewDialog
+              state={preview.state}
+              mimeType={credential.document.mime_type ?? "application/pdf"}
+              title={credential.title ?? t("view")}
+              onRetry={() => void preview.retry()}
+              onClose={preview.close}
+            />
+          </>
         )}
         {children}
       </CardFooter>

@@ -18,7 +18,10 @@ import {
   toCredentialValues,
   type CredentialValues,
 } from "@/features/specialists/credentials/credential-schema"
-import { useDocumentLink } from "@workspace/dashboard/credentials"
+import {
+  DocumentPreviewDialog,
+  useDocumentPreview,
+} from "@workspace/dashboard/credentials"
 import {
   DOCUMENT_RULES,
   useSaveCredential,
@@ -166,37 +169,56 @@ export function CredentialForm({
           <FileUpload
             {...props}
             {...DOCUMENT_RULES}
-            current={stored}
+            current={stored.file}
             disabled={isPending}
           />
         )}
       />
+      {stored.preview}
     </FormCard>
   )
 }
 
-/** The saved document of the credential being edited, with a View action */
-function useStoredDocument(credential?: CredentialResponse): StoredFile | null {
+/**
+ * The saved document of the credential being edited, with a View action
+ * that shows it in a popup (`preview`, to render in the form)
+ */
+function useStoredDocument(credential?: CredentialResponse): {
+  file: StoredFile | null
+  preview: React.ReactNode
+} {
   const t = useTranslations("Credentials.document")
   const format = useFormatter()
   const id = credential?.id
-  const link = useDocumentLink(
-    id ? () => credentialsApi.documentLink(id) : undefined
+  const getLink = React.useMemo(
+    () => (id ? () => credentialsApi.documentLink(id) : undefined),
+    [id]
   )
+  const preview = useDocumentPreview(getLink)
   const document = credential?.document
-  if (!document?.mime_type) return null
+  if (!document?.mime_type) return { file: null, preview: null }
 
   return {
-    mimeType: document.mime_type,
-    label: document.mime_type === "application/pdf" ? t("pdf") : t("image"),
-    detail: document.uploaded_at
-      ? t("uploaded", {
-          date: format.dateTime(new Date(document.uploaded_at), {
-            dateStyle: "medium",
-          }),
-        })
-      : undefined,
-    onView: link.open,
-    viewing: link.opening,
+    file: {
+      mimeType: document.mime_type,
+      label: document.mime_type === "application/pdf" ? t("pdf") : t("image"),
+      detail: document.uploaded_at
+        ? t("uploaded", {
+            date: format.dateTime(new Date(document.uploaded_at), {
+              dateStyle: "medium",
+            }),
+          })
+        : undefined,
+      onView: () => void preview.open(),
+    },
+    preview: (
+      <DocumentPreviewDialog
+        state={preview.state}
+        mimeType={document.mime_type}
+        title={credential?.title ?? t("pdf")}
+        onRetry={() => void preview.retry()}
+        onClose={preview.close}
+      />
+    ),
   }
 }

@@ -1,2 +1,3 @@
 export { CredentialCardFrame } from "./credential-card-frame"
-export { useDocumentLink } from "./use-document-link"
+export { DocumentPreviewDialog } from "./document-preview-dialog"
+export { useDocumentPreview } from "./use-document-preview"

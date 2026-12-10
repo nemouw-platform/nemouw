@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { signUp, uniqueEmail } from "./support/auth"
-import { pdfFile } from "./support/files"
+import { expectDocumentPreview, pdfFile } from "./support/files"
 import { onboard, requireSyndicates } from "./support/onboarding"
 import { logInAsOwner, OWNER_EMAIL } from "./support/syndicate"
 
@@ -45,11 +45,7 @@ test.describe("syndicate", () => {
     await expect(main.getByText(`@${username}`)).toHaveCount(1)
 
     // The credential: its document opens, then it is verified
-    const popup = page.waitForEvent("popup")
-    await main.getByRole("button", { name: "View document" }).click()
-    const tab = await popup
-    await expect.poll(() => tab.url()).toContain("X-Amz-Signature")
-    await tab.close()
+    await expectDocumentPreview(main, page)
     await main.getByRole("button", { name: "Verify", exact: true }).click()
     await expect(main.getByText("Verified", { exact: true })).toBeVisible()
 
