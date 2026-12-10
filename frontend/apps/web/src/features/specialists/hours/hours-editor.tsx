@@ -7,7 +7,7 @@ import { PlusIcon, XIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import { SubmitButton } from "@/components/form/submit-button"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@/features/dashboard/form-card"
 import {
   byDay,
@@ -20,7 +20,7 @@ import {
   type HoursWindow,
 } from "@/features/specialists/hours/hours"
 import { locationsApi } from "@/lib/api"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { useFormRequest } from "@workspace/auth/forms"
 
 interface HoursEditorProps {
   /** e.g. "Opening hours at Hamra clinic" */

@@ -6,7 +6,7 @@ import {
   InputOTPSlot,
 } from "@workspace/ui/components/input-otp"
 
-import type { ControlProps } from "@/components/form/form-field"
+import type { ControlProps } from "@workspace/ui/components/form/form-field"
 
 interface CodeInputProps extends ControlProps {
   length: number

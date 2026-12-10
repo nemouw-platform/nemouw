@@ -5,7 +5,7 @@ import type { FieldValues, Path, UseFormSetError } from "react-hook-form"
 
 import { classifyMembershipError } from "@/features/specialists/membership/membership-errors"
 import type { MembershipField } from "@/features/specialists/membership/membership-schema"
-import { fieldErrorMessage } from "@/lib/forms/api-errors"
+import { fieldErrorMessage } from "@workspace/auth/forms"
 
 interface Options {
   /** The membership fields this form has */

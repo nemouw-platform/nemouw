@@ -5,7 +5,7 @@ import { LoaderCircleIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 type ActionButtonProps = Omit<
   React.ComponentProps<typeof Button>,

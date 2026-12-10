@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
-import { FormTextField } from "@/components/form/form-field"
-import { SubmitButton } from "@/components/form/submit-button"
+import { FormTextField } from "@workspace/ui/components/form/form-field"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@/features/dashboard/form-card"
 import {
   createInviteSchema,
@@ -18,8 +18,7 @@ import {
   type InviteValues,
 } from "@/features/syndicate/staff/staff-schema"
 import { syndicatesApi } from "@/lib/api"
-import { applyFieldErrors } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
 
 interface StaffFormProps {
   syndicateId: string

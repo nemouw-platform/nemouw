@@ -8,9 +8,9 @@ import { ArrowLeftIcon, FileTextIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 
-import { FormAlert } from "@/components/form/form-alert"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { LoadError } from "@/components/load-error"
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { useSyndicate } from "@/features/syndicate/me/syndicate-provider"
 import { SYNDICATE_SECTIONS } from "@/features/syndicate/sections"
 import { CredentialReview } from "@/features/syndicate/specialist/credential-review"
@@ -20,7 +20,7 @@ import {
   useSpecialistReview,
 } from "@/features/syndicate/specialist/use-specialist-review"
 import { Link } from "@/i18n/navigation"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /** /syndicate/specialist?id=…: the decision on a specialist and their credentials */
 export function SpecialistReview() {

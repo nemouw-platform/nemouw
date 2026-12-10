@@ -14,7 +14,7 @@ import * as React from "react"
 
 import { ActionButton } from "@/components/action-button"
 import { ConfirmButton } from "@/components/confirm-button"
-import { FormAlert } from "@/components/form/form-alert"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { StatusBadge } from "@/features/dashboard/status-badge"
 import { RejectButton } from "@/features/syndicate/review/reason-form"
 import { SpecialistIdentity } from "@/features/syndicate/specialist/specialist-identity"

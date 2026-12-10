@@ -8,7 +8,7 @@ import type { FieldValues, UseFormReturn } from "react-hook-form"
 
 import { useSpecialist } from "@/features/specialists/me/specialist-provider"
 import { specialistsApi } from "@/lib/api"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { useFormRequest } from "@workspace/auth/forms"
 
 interface UpdateOptions<TValues extends FieldValues> {
   /** The PATCH body for the form's values */

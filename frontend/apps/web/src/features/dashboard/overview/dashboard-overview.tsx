@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { SetupChecklist } from "@/features/dashboard/overview/setup-checklist"
 import { VerificationCard } from "@/features/dashboard/overview/verification-card"
 import { useSpecialist } from "@/features/specialists/me/specialist-provider"

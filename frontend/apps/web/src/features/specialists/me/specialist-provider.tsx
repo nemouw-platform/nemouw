@@ -9,7 +9,7 @@ import { LoadError } from "@/components/load-error"
 import { AFTER_SIGNUP_PATH } from "@/features/auth/lib/constants"
 import { useRouter } from "@/i18n/navigation"
 import { specialistsApi } from "@/lib/api"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 interface SpecialistContextValue {
   specialist: SpecialistResponse

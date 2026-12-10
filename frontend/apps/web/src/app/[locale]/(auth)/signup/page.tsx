@@ -5,8 +5,8 @@ import { getTranslations } from "next-intl/server"
 import {
   AuthPrompt,
   AuthPromptLink,
-} from "@/features/auth/components/auth-prompt"
-import { AuthStepHeader } from "@/features/auth/components/auth-step-header"
+  AuthStepHeader,
+} from "@workspace/auth/components"
 import { SIGNUP_STEPS } from "@/features/auth/lib/constants"
 import { SignupForm } from "@/features/auth/signup/signup-form"
 

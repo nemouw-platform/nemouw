@@ -20,7 +20,7 @@ import { useCredentials } from "@/features/specialists/credentials/use-credentia
 import { useLocations } from "@/features/specialists/locations/use-locations"
 import { useSpecialist } from "@/features/specialists/me/specialist-provider"
 import { Link } from "@/i18n/navigation"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /** What is left to fill in, with a link to each part */
 export function SetupChecklist() {

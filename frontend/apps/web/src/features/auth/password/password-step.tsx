@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 
-import { AuthStepHeader } from "@/features/auth/components/auth-step-header"
+import { AuthStepHeader } from "@workspace/auth/components"
 import { SIGNUP_STEPS } from "@/features/auth/lib/constants"
 import { PasswordForm } from "@/features/auth/password/password-form"
 

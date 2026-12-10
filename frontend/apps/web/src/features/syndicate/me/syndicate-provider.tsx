@@ -10,7 +10,7 @@ import * as React from "react"
 import { LoadError } from "@/components/load-error"
 import { findMemberships } from "@/features/syndicate/me/load-memberships"
 import { syndicatesApi } from "@/lib/api"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 interface SyndicateContextValue {
   syndicate: SyndicateResponse

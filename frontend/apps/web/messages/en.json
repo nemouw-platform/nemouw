@@ -4,37 +4,8 @@
     "description": "Find verified allied health specialists in Lebanon."
   },
   "Common": {
-    "toggleTheme": "Toggle theme",
-    "language": "Language",
     "retry": "Try again",
-    "signOut": "Log out",
     "close": "Close"
-  },
-  "Form": {
-    "errors": {
-      "network": "We can't reach Nemouw right now. Check your connection and try again.",
-      "unexpected": "Something went wrong on our side. Please try again.",
-      "tooManyRequests": "Too many attempts. Try again in {seconds, plural, one {# second} other {# seconds}}.",
-      "accountNotReviewable": "This account is suspended or deleted, so it can't be verified or rejected. Reload the page to see its status.",
-      "required": "{field} is required",
-      "tooShort": "Use at least {min} characters",
-      "tooLong": "Use {max} characters or fewer",
-      "incompleteCode": "Enter all {length} digits",
-      "field": {
-        "REQUIRED": "This field is required",
-        "MUST_BE_EMAIL": "Enter an email address like name@example.com",
-        "TOO_SHORT": "This is too short",
-        "TOO_LONG": "This is too long",
-        "TOO_COMMON": "This password is too common",
-        "CONTAINS_PERSONAL_INFO": "Don't include “nemouw” or the part of your email before @",
-        "INVALID_ROLE": "Only specialists can create an account",
-        "INVALID_FORMAT": "Check the format and try again"
-      },
-      "wholeNumber": "Enter a whole number, like 5",
-      "tooLarge": "Enter {max} or less",
-      "amount": "Enter an amount like 40 or 40.50",
-      "between": "Enter a number between {min} and {max}"
-    }
   },
   "PhoneInput": {
     "country": "Country: {country} (+{code})",
@@ -84,8 +55,6 @@
       "headline": "Let patients across Lebanon <em>find you</em>.",
       "description": "Nemouw helps patients find verified speech, occupational and psychomotor therapists, special educators and other allied health specialists."
     },
-    "step": "Step {current} of {total}.",
-    "copyright": "© {year} Nemouw",
     "phone": {
       "search": "Speech therapy in Beirut",
       "filterLanguage": "Arabic",
@@ -117,25 +86,7 @@
           "slot": "Thu, 2:00 PM"
         }
       }
-    },
-    "password": {
-      "show": "Show password",
-      "hide": "Hide password",
-      "requirements": "Password requirements",
-      "length": "8 to 64 characters",
-      "personal": "Doesn't include “nemouw” or the part of your email before @",
-      "common": "Not a common password like “password123”",
-      "met": "Done",
-      "notMet": "Not yet"
-    },
-    "fields": {
-      "email": "Email address",
-      "emailPlaceholder": "john.doe@example.com",
-      "password": "Password",
-      "passwordPlaceholder": "Enter your password",
-      "newPasswordPlaceholder": "Create a password"
-    },
-    "spamHint": "Can't find it? Check your spam folder."
+    }
   },
   "Signup": {
     "metaTitle": "Create your specialist account",
@@ -189,48 +140,14 @@
     "metaTitle": "Log in",
     "title": "Log in to Nemouw",
     "description": "Welcome back. Use the email and password you signed up with.",
-    "forgotPassword": "Forgot password?",
-    "submit": "Log in",
-    "submitting": "Logging in…",
     "noAccount": "New to Nemouw?",
-    "createAccount": "Create a specialist account",
-    "errors": {
-      "invalidCredentials": "Invalid email or password.",
-      "resetPassword": "Reset your password",
-      "suspended": "This account has been suspended. If you think this is a mistake, contact Nemouw support.",
-      "notVerified": "Confirm your email to finish creating your account.",
-      "verifyEmail": "Get a code"
-    }
+    "createAccount": "Create a specialist account"
   },
   "ForgotPassword": {
-    "metaTitle": "Reset your password",
-    "title": "Reset your password",
-    "description": "Enter the email you signed up with. We'll send you a link to choose a new password.",
-    "submit": "Send reset link",
-    "submitting": "Sending link…",
-    "sentTitle": "Check your email",
-    "sentDescription": "If an account exists for <strong>{email}</strong>, we sent it a link to reset your password. The link expires in 60 minutes.",
-    "resendPrompt": "Didn't get the email?",
-    "resend": "Send it again",
-    "resending": "Sending…",
-    "resendIn": "Send it again in {time}",
-    "resent": "We sent another link to <strong>{email}</strong>.",
-    "rememberPassword": "Remember your password?",
-    "logIn": "Log in"
+    "metaTitle": "Reset your password"
   },
   "ResetPassword": {
-    "metaTitle": "Choose a new password",
-    "title": "Choose a new password",
-    "description": "You'll use it to log in to Nemouw from now on.",
-    "submit": "Save new password",
-    "submitting": "Saving…",
-    "doneTitle": "Password changed",
-    "doneDescription": "Your new password is set. Log in to continue.",
-    "logIn": "Log in",
-    "errors": {
-      "invalidLink": "This link has expired or was already used.",
-      "requestNewLink": "Request a new link"
-    }
+    "metaTitle": "Choose a new password"
   },
   "Onboarding": {
     "metaTitle": "Set up your profile",

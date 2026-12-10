@@ -6,13 +6,13 @@ import { StethoscopeIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { LoadError } from "@/components/load-error"
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { ConditionsForm } from "@/features/specialists/conditions/conditions-form"
 import {
   useConditionList,
   useTreatedConditions,
 } from "@/features/specialists/conditions/use-conditions"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /** The conditions page: the specialist's picks from the platform's list */
 export function ConditionsSection() {

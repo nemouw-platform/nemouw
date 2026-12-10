@@ -18,7 +18,7 @@ import { cn } from "@workspace/ui/lib/utils"
 import { CircleCheckIcon } from "lucide-react"
 import * as React from "react"
 
-import { FormAlert } from "@/components/form/form-alert"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { CardHeading } from "@/features/dashboard/card-heading"
 
 /** Where a FormCard is shown: on the page (a card) or in a FormDialog */

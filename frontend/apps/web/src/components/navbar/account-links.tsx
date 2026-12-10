@@ -5,10 +5,9 @@ import { useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 
-import { BAR_BUTTON } from "@/components/navbar/bar-styles"
-import { SignOutButton } from "@/features/auth/components/sign-out-button"
+import { BAR_BUTTON, SignOutButton } from "@workspace/auth/shell"
 import { homePathFor } from "@/features/auth/lib/constants"
-import { getCookieSession } from "@/features/auth/session/server-session"
+import { getCookieSession } from "@workspace/auth/session/server"
 import { Link } from "@/i18n/navigation"
 
 interface AccountLinksProps {

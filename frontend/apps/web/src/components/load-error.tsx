@@ -4,7 +4,7 @@ import { Button } from "@workspace/ui/components/button"
 import { RotateCwIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { FormAlert } from "@/components/form/form-alert"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
 
 /** In place of content that could not load: what happened and a retry */
 export function LoadError({

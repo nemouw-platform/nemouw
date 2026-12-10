@@ -1,7 +1,7 @@
 import { PASSWORD_FIELDS } from "@/features/auth/password/password-schema"
 import { isApiError, type FieldErrorCode } from "@workspace/api"
 
-import { pickFieldErrors } from "@/lib/forms/api-errors"
+import { pickFieldErrors } from "@workspace/auth/forms"
 
 export type PasswordFailure =
   | {

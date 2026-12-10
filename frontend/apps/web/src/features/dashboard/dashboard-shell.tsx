@@ -2,11 +2,13 @@ import { SheetFooter } from "@workspace/ui/components/sheet"
 import { Skeleton } from "@workspace/ui/components/skeleton"
 import { useTranslations } from "next-intl"
 
-import { LocaleSwitcher } from "@/components/locale-switcher"
-import { ThemeButton } from "@/components/theme-button"
+import {
+  LocaleSwitcher,
+  SignOutButton,
+  ThemeButton,
+} from "@workspace/auth/shell"
 import { MobileMenu } from "@/components/navbar"
 import { SiteHeader } from "@/components/site-header"
-import { SignOutButton } from "@/features/auth/components/sign-out-button"
 
 interface DashboardShellProps {
   /** The area's section links, drawn as a sidebar or in the drawer */

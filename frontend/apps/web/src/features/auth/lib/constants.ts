@@ -15,9 +15,6 @@ export const SIGNUP_STEPS = {
 /** Digits in the emailed sign-up code */
 export const OTP_LENGTH = 6
 
-/** Minimum gap between two code emails; the backend answers 429 before that */
-export const RESEND_COOLDOWN_SECONDS = 60
-
 /** Where a new specialist goes once signed up: onboarding (username, syndicate) */
 export const AFTER_SIGNUP_PATH = "/onboarding"
 

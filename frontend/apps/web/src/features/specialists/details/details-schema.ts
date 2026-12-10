@@ -7,8 +7,11 @@ import type {
 import { z } from "zod"
 
 import { isPhoneNumber } from "@/components/form/phone-input/phone"
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules, parseAmount } from "@/lib/forms/validation"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+  parseAmount,
+} from "@workspace/auth/forms"
 
 /** Named like the API body, so server field errors map 1:1 */
 export const DETAILS_FIELDS = [

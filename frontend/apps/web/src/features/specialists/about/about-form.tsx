@@ -7,8 +7,11 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm, useWatch } from "react-hook-form"
 
-import { FormTextareaField, FormTextField } from "@/components/form/form-field"
-import { SubmitButton } from "@/components/form/submit-button"
+import {
+  FormTextareaField,
+  FormTextField,
+} from "@workspace/ui/components/form/form-field"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@/features/dashboard/form-card"
 import {
   ABOUT_FIELDS,
@@ -20,8 +23,7 @@ import {
   type AboutValues,
 } from "@/features/specialists/about/about-schema"
 import { specialistsApi } from "@/lib/api"
-import { applyFieldErrors } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
 
 interface AboutFormProps {
   /** The language this text is written in (not the page's language) */

@@ -16,8 +16,8 @@ import { LoaderCircleIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { FormAlert } from "@/components/form/form-alert"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 interface ConfirmButtonProps {
   /** The button's content, e.g. an icon and "Withdraw" */

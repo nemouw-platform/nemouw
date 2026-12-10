@@ -10,7 +10,7 @@ import {
   MB,
   uploadProblem,
 } from "@/components/upload/files"
-import { apiError } from "@/lib/forms/testing"
+import { apiError } from "@workspace/auth/forms/testing"
 
 describe("fileKind", () => {
   it.each([

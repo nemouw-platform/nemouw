@@ -1,8 +1,10 @@
 import type { SyndicateStaffInviteRequest } from "@workspace/api"
 import { z } from "zod"
 
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules } from "@/lib/forms/validation"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+} from "@workspace/auth/forms"
 
 /** Named like the API body, so server field errors map 1:1 */
 export const STAFF_FIELDS = [

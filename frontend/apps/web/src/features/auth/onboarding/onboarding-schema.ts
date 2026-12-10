@@ -4,7 +4,7 @@ import {
   MEMBERSHIP_FIELDS,
   membershipRules,
 } from "@/features/specialists/membership/membership-schema"
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
+import type { FormErrorsTranslator } from "@workspace/auth/forms"
 
 /** Onboarding sets every membership field at once */
 export const ONBOARDING_FIELDS = MEMBERSHIP_FIELDS
