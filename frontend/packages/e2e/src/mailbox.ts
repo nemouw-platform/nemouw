@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url"
 const MAIL_DIR =
   process.env.E2E_MAIL_DIR ??
   fileURLToPath(
-    new URL("../../../../../backend/target/dev-mails", import.meta.url)
+    new URL("../../../../backend/target/dev-mails", import.meta.url)
   )
 
 const TOKEN_LINK = /reset-password#token=([A-Za-z0-9_%.-]+)/
