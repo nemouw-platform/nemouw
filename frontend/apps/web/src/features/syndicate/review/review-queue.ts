@@ -10,7 +10,7 @@ export type QueueTab = (typeof QUEUE_TABS)[number]
 /** What one page of the queue asks the backend for */
 export interface QueueQuery {
   tab: QueueTab
-  /** Part of a username; "" for everyone */
+  /** Part of a name, username or member number; "" for everyone */
   search: string
   /** From 1 */
   page: number
@@ -37,8 +37,8 @@ export function queueParams({
   const words = search.trim()
   return {
     verification_status: STATUS_BY_TAB[tab],
-    // Usernames are stored lowercase, and may be typed with the @ shown
-    ...(words && { search: words.replace(/^@/, "").toLowerCase() }),
+    // The backend ignores case; a username may be typed with the @ shown
+    ...(words && { search: words.replace(/^@/, "") }),
     page,
     page_size: QUEUE_PAGE_SIZE,
   }

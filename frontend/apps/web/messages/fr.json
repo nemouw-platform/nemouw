@@ -15,6 +15,7 @@
       "network": "Impossible de joindre Nemouw pour le moment. Vérifiez votre connexion et réessayez.",
       "unexpected": "Un problème est survenu de notre côté. Veuillez réessayer.",
       "tooManyRequests": "Trop de tentatives. Réessayez dans {seconds, plural, one {# seconde} other {# secondes}}.",
+      "accountNotReviewable": "Ce compte est suspendu ou supprimé : il ne peut être ni vérifié ni refusé. Rechargez la page pour voir son statut.",
       "required": "{field} est obligatoire",
       "tooShort": "{min} caractères minimum",
       "tooLong": "{max} caractères maximum",
@@ -287,8 +288,8 @@
       },
       "rejected": {
         "label": "Non vérifié",
-        "description": "Votre syndicat n'a pas pu vérifier votre profil : les patients ne peuvent pas encore vous trouver. Vérifiez vos informations et contactez votre syndicat.",
-        "descriptionWithReason": "Votre syndicat n'a pas pu vérifier votre profil : {reason}. Les patients ne peuvent pas encore vous trouver. Mettez vos titres à jour ou contactez votre syndicat."
+        "description": "Votre syndicat n'a pas pu vérifier votre profil : les patients ne peuvent pas encore vous trouver. Vérifiez vos informations et contactez votre syndicat. Corriger votre syndicat ou votre numéro de membre dans Paramètres renvoie votre profil en vérification.",
+        "descriptionWithReason": "Votre syndicat n'a pas pu vérifier votre profil : {reason}. Les patients ne peuvent pas encore vous trouver. Mettez vos titres à jour ou contactez votre syndicat. Corriger votre syndicat ou votre numéro de membre dans Paramètres renvoie votre profil en vérification."
       }
     },
     "setup": {
@@ -627,9 +628,9 @@
         "all": "Aucun spécialiste n'a encore choisi votre syndicat."
       },
       "pendingCredentials": "{count, plural, one {# justificatif à vérifier} other {# justificatifs à vérifier}}",
-      "searchLabel": "Chercher par nom d'utilisateur",
-      "searchPlaceholder": "Chercher par nom d'utilisateur",
-      "noMatch": "Aucun nom d'utilisateur ne correspond à « {search} ».",
+      "searchLabel": "Chercher par nom, nom d'utilisateur ou n° de membre",
+      "searchPlaceholder": "Nom, utilisateur ou n° de membre",
+      "noMatch": "Personne ici ne correspond à « {search} ».",
       "pages": "Pages",
       "previous": "Précédente",
       "next": "Suivante",
@@ -651,7 +652,7 @@
         "rejected": "Refusé : les patients ne le trouvent pas. Le vérifier plus tard le fait réapparaître."
       },
       "rejectedBecause": "Vous l'avez refusé : {reason}",
-      "suspendedNotice": "Ce compte est suspendu : il ne peut pas se connecter et n'apparaît pas dans la recherche.",
+      "suspendedNotice": "Ce compte est suspendu : il ne peut pas se connecter et n'apparaît pas dans la recherche. Levez la suspension avant de vérifier ou de refuser quoi que ce soit.",
       "verify": "Vérifier le spécialiste",
       "reject": "Refuser le spécialiste",
       "rejectTitle": "Refuser ce spécialiste ?",

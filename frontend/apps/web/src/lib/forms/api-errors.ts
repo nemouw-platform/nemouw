@@ -82,6 +82,10 @@ export function generalErrorMessage(
   if (isTooManyRequests(error)) {
     return t("tooManyRequests", { seconds: retryAfterSeconds(error) })
   }
+  // Verify or reject on an account suspended meanwhile (e.g. by a colleague)
+  if (isApiError(error) && error.code === "ACCOUNT_NOT_REVIEWABLE") {
+    return t("accountNotReviewable")
+  }
   const isOffline =
     isApiError(error) && error.code === CLIENT_ERROR_CODES.network
   return t(isOffline ? "network" : "unexpected")
