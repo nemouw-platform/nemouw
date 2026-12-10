@@ -34,7 +34,8 @@ import { generalErrorMessage } from "@/lib/forms/api-errors"
 
 /**
  * The review queue: the syndicate's specialists by status, the ones not
- * verified yet first, a page at a time, with a username search
+ * verified yet first, a page at a time, with a search by name, username
+ * or member number
  */
 export function QueueSection() {
   const t = useTranslations("Syndicate.queue")
@@ -69,7 +70,7 @@ export function QueueSection() {
         </Tabs>
         <form
           role="search"
-          className="relative w-full sm:w-64"
+          className="relative w-full sm:w-72"
           onSubmit={(event) => {
             event.preventDefault()
             setQuery((q) => ({ ...q, search: typed, page: 1 }))

@@ -5,14 +5,15 @@ import { useTranslations } from "next-intl"
 /** What it needs of a specialist: a profile, or a row of the queue */
 interface Identifiable {
   username?: string
+  first_name?: string
+  last_name?: string
   syndicate_member_number?: string
   profile_picture_url?: string | null
 }
 
 /**
- * Who a specialist is, as far as reviewers can tell: their photo (when
- * known), username and member number (the backend does not give reviewers
- * their name yet)
+ * Who a specialist is, as far as reviewers can tell: their photo and name
+ * (when known), username and member number
  */
 export function SpecialistIdentity({
   specialist,
@@ -24,6 +25,15 @@ export function SpecialistIdentity({
   const t = useTranslations("Syndicate.specialist")
   const photo = specialist?.profile_picture_url
   const frame = size === "lg" ? "size-16" : "size-11"
+  const name = [specialist?.first_name, specialist?.last_name]
+    .filter(Boolean)
+    .join(" ")
+  const username = (
+    <span dir="ltr">@{specialist?.username ?? "…"}</span>
+  )
+  const memberNumber = t("memberNumber", {
+    number: specialist?.syndicate_member_number ?? "—",
+  })
 
   return (
     <div className="flex min-w-0 items-center gap-3">
@@ -46,18 +56,21 @@ export function SpecialistIdentity({
       </span>
       <span className="flex min-w-0 flex-col">
         <span
-          dir="ltr"
           className={cn(
             "truncate text-start font-medium",
             size === "lg" && "text-lg"
           )}
         >
-          @{specialist?.username ?? "…"}
+          {name || username}
         </span>
-        <span className="text-xs text-muted-foreground">
-          {t("memberNumber", {
-            number: specialist?.syndicate_member_number ?? "—",
-          })}
+        <span className="truncate text-xs text-muted-foreground">
+          {name ? (
+            <>
+              {username} · {memberNumber}
+            </>
+          ) : (
+            memberNumber
+          )}
         </span>
       </span>
     </div>

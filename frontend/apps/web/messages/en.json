@@ -15,6 +15,7 @@
       "network": "We can't reach Nemouw right now. Check your connection and try again.",
       "unexpected": "Something went wrong on our side. Please try again.",
       "tooManyRequests": "Too many attempts. Try again in {seconds, plural, one {# second} other {# seconds}}.",
+      "accountNotReviewable": "This account is suspended or deleted, so it can't be verified or rejected. Reload the page to see its status.",
       "required": "{field} is required",
       "tooShort": "Use at least {min} characters",
       "tooLong": "Use {max} characters or fewer",
@@ -287,8 +288,8 @@
       },
       "rejected": {
         "label": "Not verified",
-        "description": "Your syndicate couldn't verify your profile, so patients can't find you yet. Check your details and contact your syndicate.",
-        "descriptionWithReason": "Your syndicate couldn't verify your profile: {reason}. Patients can't find you yet. Update your credentials, or contact your syndicate."
+        "description": "Your syndicate couldn't verify your profile, so patients can't find you yet. Check your details and contact your syndicate. Correcting your syndicate or member number in Settings sends your profile for review again.",
+        "descriptionWithReason": "Your syndicate couldn't verify your profile: {reason}. Patients can't find you yet. Update your credentials, or contact your syndicate. Correcting your syndicate or member number in Settings sends your profile for review again."
       }
     },
     "setup": {
@@ -627,9 +628,9 @@
         "all": "No specialist has chosen your syndicate yet."
       },
       "pendingCredentials": "{count, plural, one {# credential to review} other {# credentials to review}}",
-      "searchLabel": "Search by username",
-      "searchPlaceholder": "Search by username",
-      "noMatch": "No username here matches “{search}”.",
+      "searchLabel": "Search by name, username or member number",
+      "searchPlaceholder": "Name, username or member no.",
+      "noMatch": "No one here matches “{search}”.",
       "pages": "Pages",
       "previous": "Previous",
       "next": "Next",
@@ -651,7 +652,7 @@
         "rejected": "Rejected: patients can't find them. Verifying them later brings them back."
       },
       "rejectedBecause": "You rejected them: {reason}",
-      "suspendedNotice": "This account is suspended: it can't log in and doesn't show in search.",
+      "suspendedNotice": "This account is suspended: it can't log in and doesn't show in search. Lift the suspension before verifying or rejecting anything.",
       "verify": "Verify specialist",
       "reject": "Reject specialist",
       "rejectTitle": "Reject this specialist?",

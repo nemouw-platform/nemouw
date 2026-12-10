@@ -18,12 +18,14 @@ import { FormAlert } from "@/components/form/form-alert"
 import { StatusBadge } from "@/features/dashboard/status-badge"
 import { RejectButton } from "@/features/syndicate/review/reason-form"
 import { SpecialistIdentity } from "@/features/syndicate/specialist/specialist-identity"
+import { isReviewable } from "@/features/syndicate/specialist/use-specialist-review"
 import { reviewsApi } from "@/lib/api"
 
 /**
  * The specialist and the decision on them: verifying puts them in search,
  * rejecting keeps them out (with a reason they read), and suspending stops
- * the account from logging in at all.
+ * the account from logging in at all. A suspended account cannot be
+ * verified or rejected until the suspension is lifted.
  */
 export function SpecialistDecision({
   specialist,
@@ -40,6 +42,7 @@ export function SpecialistDecision({
   const id = specialist.id ?? ""
   const status = specialist.verification_status ?? "pending"
   const suspended = specialist.user_status === "suspended"
+  const reviewable = isReviewable(specialist)
   const date = (value: string) =>
     format.dateTime(new Date(value), { dateStyle: "medium" })
 
@@ -107,7 +110,7 @@ export function SpecialistDecision({
             {t("suspend.action")}
           </ConfirmButton>
         )}
-        {status !== "rejected" && (
+        {reviewable && status !== "rejected" && (
           <RejectButton
             label={t("reject")}
             title={t("rejectTitle")}
@@ -122,7 +125,7 @@ export function SpecialistDecision({
             }
           />
         )}
-        {status !== "active" && (
+        {reviewable && status !== "active" && (
           <ActionButton
             size="sm"
             icon={<BadgeCheckIcon data-icon="inline-start" />}

@@ -6,6 +6,15 @@ import * as React from "react"
 
 import { reviewsApi, syndicatesApi } from "@/lib/api"
 
+/**
+ * Whether the syndicate can verify or reject the specialist and their
+ * credentials: only while the account is active, since a suspended or
+ * deleted account keeps its earlier decisions (ACCOUNT_NOT_REVIEWABLE)
+ */
+export function isReviewable(specialist: SpecialistResponse): boolean {
+  return (specialist.user_status ?? "active") === "active"
+}
+
 interface SpecialistReview {
   specialist: SpecialistResponse
   credentials: CredentialResponse[]

@@ -74,6 +74,7 @@ describe("generalErrorMessage", () => {
       'tooManyRequests {"seconds":5}',
     ],
     [apiError(0, CLIENT_ERROR_CODES.network), "network"],
+    [apiError(409, "ACCOUNT_NOT_REVIEWABLE"), "accountNotReviewable"],
     [apiError(500, "INTERNAL_ERROR"), "unexpected"],
     [new Error("boom"), "unexpected"],
   ])("maps %s to %s", (error, message) => {
