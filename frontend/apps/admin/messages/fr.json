@@ -34,7 +34,8 @@
     "home": "Vue d'ensemble",
     "syndicates": "Syndicats",
     "specialists": "Spécialistes",
-    "users": "Utilisateurs"
+    "users": "Utilisateurs",
+    "admins": "Admins"
   },
   "Home": {
     "metaTitle": "Vue d'ensemble",
@@ -153,7 +154,8 @@
       "confirm": "Lever la suspension",
       "cancel": "Annuler"
     },
-    "invalidTarget": "Ce compte ne peut pas être modifié ici."
+    "invalidTarget": "Ce compte ne peut pas être modifié ici.",
+    "you": "(vous)"
   },
   "Users": {
     "metaTitle": "Utilisateurs",
@@ -180,7 +182,8 @@
       "status": "Statut",
       "joined": "Inscription",
       "lastLogin": "Dernière connexion",
-      "never": "Jamais"
+      "never": "Jamais",
+      "adminPage": "Accès admin"
     },
     "form": {
       "title": "Informations du compte",
@@ -196,6 +199,33 @@
       "save": "Enregistrer",
       "saving": "Enregistrement…",
       "saved": "Enregistré"
+    }
+  },
+  "Admins": {
+    "metaTitle": "Admins",
+    "title": "Admins",
+    "description": "Les personnes qui font tourner Nemouw. Invitez un collègue, ou suspendez un admin qui ne doit plus se connecter.",
+    "list": "Admins",
+    "searchLabel": "Rechercher un admin",
+    "searchPlaceholder": "Nom ou e-mail",
+    "noMatch": "Aucun admin ne correspond à « {search} ».",
+    "invite": {
+      "action": "Inviter un admin",
+      "title": "Inviter un admin",
+      "description": "Nous lui enverrons un lien pour choisir son mot de passe. Ensuite, la personne pourra se connecter ici.",
+      "submit": "Envoyer l'invitation",
+      "sending": "Envoi…",
+      "cancel": "Annuler"
+    },
+    "view": {
+      "metaTitle": "Admin",
+      "back": "Tous les admins",
+      "notFound": "Cet admin est introuvable. Revenez à la liste et ouvrez-le depuis celle-ci.",
+      "status": "Statut",
+      "joined": "Inscription",
+      "editAccount": "Modifier le compte",
+      "isYou": "C'est vous. Un autre admin peut suspendre votre accès, vous non.",
+      "pendingHint": "La personne n'a pas encore accepté l'invitation, son accès ne peut donc pas être suspendu. Le lien est valable 24 heures."
     }
   },
   "NotFound": {
