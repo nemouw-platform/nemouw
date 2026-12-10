@@ -1,10 +1,16 @@
-import { Building2Icon, HomeIcon, UserRoundCheckIcon } from "lucide-react"
+import {
+  Building2Icon,
+  HomeIcon,
+  UserRoundCheckIcon,
+  UsersIcon,
+} from "lucide-react"
 
 /** The admin's sections, in menu order. Paths have no locale */
 export const ADMIN_SECTIONS = {
   home: { href: "/", icon: HomeIcon },
   syndicates: { href: "/syndicates", icon: Building2Icon },
   specialists: { href: "/specialists", icon: UserRoundCheckIcon },
+  users: { href: "/users", icon: UsersIcon },
 } as const
 
 export type AdminSection = keyof typeof ADMIN_SECTIONS
@@ -27,3 +33,7 @@ export const syndicatePath = (syndicateId: string) =>
 /** Every specialist of one syndicate */
 export const syndicateSpecialistsPath = (syndicateId: string) =>
   `${ADMIN_SECTIONS.specialists.href}?syndicate=${encodeURIComponent(syndicateId)}`
+
+/** An account's page: its details and whether it can log in */
+export const userPath = (userId: string) =>
+  withId(`${ADMIN_SECTIONS.users.href}/view`, userId)
