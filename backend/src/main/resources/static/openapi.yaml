@@ -498,6 +498,8 @@ paths:
                 $ref: "#/components/schemas/UserPage"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
   "/admin/users/{userId}":
     get:
       operationId: getUser
@@ -1359,7 +1361,8 @@ paths:
       operationId: listSyndicateCredentialQueue
       tags:
         - Verification
-      summary: List a syndicate's credential review queue. Credentials of suspended or deleted specialists are not listed.
+      summary: List a syndicate's credential review queue
+      description: Pending credentials of suspended or deleted specialists are not listed; their verified and rejected credentials are.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate"
@@ -2466,6 +2469,8 @@ paths:
                 $ref: "#/components/schemas/SpecialistSearchPage"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
   /specialists/search/fields:
     get:
       operationId: getSpecialistSearchFields
@@ -2580,9 +2585,10 @@ components:
       name: page_size
       in: query
       schema:
-        type: integer
-        minimum: 1
-        default: 20
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
     IsActive:
       name: is_active
       in: query
@@ -2698,13 +2704,6 @@ components:
       schema:
         type: string
         example: -created_at,last_name
-    ListPageSize:
-      name: page_size
-      in: query
-      schema:
-        type: integer
-        minimum: 1
-        default: 20
   schemas:
     Role:
       type: string
@@ -2736,6 +2735,7 @@ components:
       description: |
         Verification status of a specialist profile, independent of `UserStatus`. Suspend and unsuspend change only `UserStatus`; verify and reject change only this field.
         Login requires `UserStatus = active`. Discovery requires `UserStatus = active` and verification `active`.
+        Verify and reject decisions are only possible while the account is active; a suspended or deleted account keeps its earlier decision.
       enum:
         - pending
         - active
@@ -3583,7 +3583,7 @@ components:
               description: The document file.
     RejectionRequest:
       type: object
-      description: Removes the profile from discovery and stores the reason, which the specialist sees in `rejection_reason`. Does not affect login. A later `verifySpecialist` reinstates it.
+      description: The reason for a rejection, shown to the specialist in `rejection_reason`. Rejecting a specialist also removes the profile from discovery and does not affect login; a later `verifySpecialist` reinstates it.
       required:
         - rejection_reason
       properties:

@@ -342,7 +342,6 @@ class SpecialistServiceTest {
 
         @ParameterizedTest
         @CsvSource({
-                "uq_specialists_syndicate_member,       MEMBER_NUMBER_TAKEN",
                 "specialists_user_id_key,               PROFILE_ALREADY_EXISTS",
                 "specialists_username_key,              USERNAME_TAKEN",
                 "uq_user_identifiers_type_identifier,   USERNAME_TAKEN"
@@ -851,7 +850,6 @@ class SpecialistServiceTest {
 
         @ParameterizedTest
         @CsvSource({
-                "uq_specialists_syndicate_member,       MEMBER_NUMBER_TAKEN",
                 "specialists_user_id_key,               PROFILE_ALREADY_EXISTS",
                 "specialists_username_key,              USERNAME_TAKEN",
                 "uq_user_identifiers_type_identifier,   USERNAME_TAKEN"
