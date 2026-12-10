@@ -8,12 +8,11 @@ import * as React from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { FormTextareaField } from "@/components/form/form-field"
-import { SubmitButton } from "@/components/form/submit-button"
+import { FormTextareaField } from "@workspace/ui/components/form/form-field"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@/features/dashboard/form-card"
 import { FormDialog } from "@/features/dashboard/form-dialog"
-import { createFieldRules } from "@/lib/forms/validation"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { createFieldRules, useFormRequest } from "@workspace/auth/forms"
 
 /** The backend's ValidationLimits.DESCRIPTION_MAX */
 const REASON_MAX_LENGTH = 1000

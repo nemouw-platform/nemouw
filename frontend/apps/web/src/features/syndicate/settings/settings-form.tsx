@@ -5,10 +5,10 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
-import { FormControllerField } from "@/components/form/form-controller-field"
-import { FormTextField } from "@/components/form/form-field"
+import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
+import { FormTextField } from "@workspace/ui/components/form/form-field"
 import { PhoneInput } from "@/components/form/phone-input"
-import { SubmitButton } from "@/components/form/submit-button"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@/features/dashboard/form-card"
 import { useSyndicate } from "@/features/syndicate/me/syndicate-provider"
 import {
@@ -19,8 +19,7 @@ import {
   type SyndicateValues,
 } from "@/features/syndicate/settings/settings-schema"
 import { syndicatesApi } from "@/lib/api"
-import { applyFieldErrors } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
 
 /**
  * The syndicate's name and how specialists and patients reach it. The

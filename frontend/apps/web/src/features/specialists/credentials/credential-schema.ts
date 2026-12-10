@@ -5,8 +5,10 @@ import type {
 } from "@workspace/api"
 import { z } from "zod"
 
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules } from "@/lib/forms/validation"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+} from "@workspace/auth/forms"
 
 export const CREDENTIAL_TYPES = [
   "degree",

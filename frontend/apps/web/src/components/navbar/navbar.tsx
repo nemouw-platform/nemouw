@@ -1,8 +1,7 @@
 import { SheetFooter } from "@workspace/ui/components/sheet"
 import { useTranslations } from "next-intl"
 
-import { LocaleSwitcher } from "@/components/locale-switcher"
-import { ThemeButton } from "@/components/theme-button"
+import { LocaleSwitcher, ThemeButton } from "@workspace/auth/shell"
 import { AccountLinks } from "@/components/navbar/account-links"
 import { MobileMenu } from "@/components/navbar/mobile-menu"
 import { NavLinks } from "@/components/navbar/nav-links"

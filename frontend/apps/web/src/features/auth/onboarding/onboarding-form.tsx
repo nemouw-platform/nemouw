@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
-import { FormAlert } from "@/components/form/form-alert"
-import { SubmitButton } from "@/components/form/submit-button"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import {
   createOnboardingSchema,
   type OnboardingValues,

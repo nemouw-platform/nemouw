@@ -2,8 +2,10 @@ import type { SyndicateResponse, SyndicateUpdateRequest } from "@workspace/api"
 import { z } from "zod"
 
 import { isPhoneNumber } from "@/components/form/phone-input/phone"
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules } from "@/lib/forms/validation"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+} from "@workspace/auth/forms"
 
 /** Named like the API body, so server field errors map 1:1 */
 export const SYNDICATE_FIELDS = [

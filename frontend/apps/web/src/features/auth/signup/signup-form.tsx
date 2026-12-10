@@ -1,16 +1,15 @@
 "use client"
 
-import { FormAlert } from "@/components/form/form-alert"
-import { FormTextField } from "@/components/form/form-field"
-import { SubmitButton } from "@/components/form/submit-button"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
+import { FormTextField } from "@workspace/ui/components/form/form-field"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { FieldGroup } from "@workspace/ui/components/field"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
-import { AuthPromptLink } from "@/features/auth/components/auth-prompt"
-import { FormEmailField } from "@/features/auth/components/email-field"
+import { AuthPromptLink, FormEmailField } from "@workspace/auth/components"
 import {
   createSignupSchema,
   type SignupValues,

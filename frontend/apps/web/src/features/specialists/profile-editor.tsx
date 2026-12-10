@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl"
 
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { AboutSection } from "@/features/specialists/about/about-section"
 import { DetailsForm } from "@/features/specialists/details/details-form"
 import { PhotosCard } from "@/features/specialists/photos/photos-card"

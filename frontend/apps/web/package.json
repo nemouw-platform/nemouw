@@ -17,6 +17,7 @@
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^5.9.2",
     "@workspace/api": "workspace:*",
+    "@workspace/auth": "workspace:*",
     "@workspace/i18n": "workspace:*",
     "@workspace/ui": "workspace:*",
     "cn": "^0.5.2",

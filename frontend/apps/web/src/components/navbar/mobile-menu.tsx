@@ -16,7 +16,7 @@ import { MenuIcon, XIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import { BAR_ICON } from "@/components/navbar/bar-styles"
+import { BAR_ICON } from "@workspace/auth/shell"
 
 interface MobileMenuProps {
   /** The drawer's content: the links and the account actions */

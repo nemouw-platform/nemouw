@@ -7,12 +7,12 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 
 import { LoadError } from "@/components/load-error"
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { FormDialog } from "@/features/dashboard/form-dialog"
 import { CredentialCard } from "@/features/specialists/credentials/credential-card"
 import { CredentialForm } from "@/features/specialists/credentials/credential-form"
 import { useCredentials } from "@/features/specialists/credentials/use-credentials"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /**
  * The credentials page: each degree, licence or membership with its review

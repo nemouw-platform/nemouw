@@ -1,6 +1,6 @@
 "use client"
 
-import type { SpecialistLocation } from "@workspace/api"
+import { isApiError, type SpecialistLocation } from "@workspace/api"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -11,7 +11,6 @@ import {
   CardFooter,
   CardHeader,
 } from "@workspace/ui/components/card"
-import { isApiError } from "@workspace/api"
 import {
   ClockIcon,
   LoaderCircleIcon,
@@ -25,7 +24,7 @@ import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
 import { ConfirmButton } from "@/components/confirm-button"
-import { FormAlert } from "@/components/form/form-alert"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { formatPhone } from "@/components/form/phone-input/phone"
 import { CardHeading } from "@/features/dashboard/card-heading"
 import {
@@ -36,7 +35,7 @@ import {
 } from "@/features/specialists/hours/hours"
 import { asPrimaryRequest } from "@/features/specialists/locations/location-schema"
 import { locationsApi } from "@/lib/api"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 interface LocationCardProps {
   location: SpecialistLocation

@@ -7,7 +7,8 @@ import "@workspace/ui/globals.css"
 import { localeDirection } from "@workspace/i18n"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeProvider } from "@workspace/ui/components/theme-provider"
+import { WebAuthConfig } from "@/features/auth/auth-config"
 import { routing } from "@/i18n/routing"
 import { fontClassNames } from "@/lib/fonts"
 
@@ -46,7 +47,9 @@ export default async function LocaleLayout({
           shadow={false}
         />
         <NextIntlClientProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <WebAuthConfig>{children}</WebAuthConfig>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

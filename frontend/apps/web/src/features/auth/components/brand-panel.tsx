@@ -1,4 +1,3 @@
-import { cn } from "@workspace/ui/lib/utils"
 import { useTranslations } from "next-intl"
 
 import { PhoneMockup } from "@/features/auth/components/phone-mockup"
@@ -7,16 +6,11 @@ import { PhoneMockup } from "@/features/auth/components/phone-mockup"
  * Purple brand side of the auth screens: headline, one line of copy, and a
  * phone showing what patients see, cropped by the panel's bottom edge.
  */
-export function BrandPanel({ className }: { className?: string }) {
+export function BrandPanel() {
   const t = useTranslations("Auth.brand")
 
   return (
-    <aside
-      className={cn(
-        "relative isolate flex-col overflow-hidden rounded-3xl bg-brand text-brand-foreground",
-        className
-      )}
-    >
+    <aside className="relative isolate flex flex-1 flex-col overflow-hidden rounded-3xl bg-brand text-brand-foreground">
       <div className="flex max-w-xl flex-col gap-5 p-10 pb-0 xl:p-14 xl:pb-0">
         <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance xl:text-5xl">
           {t.rich("headline", {

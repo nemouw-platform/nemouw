@@ -8,13 +8,13 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 
 import { LoadError } from "@/components/load-error"
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { FormDialog } from "@/features/dashboard/form-dialog"
 import { useSyndicate } from "@/features/syndicate/me/syndicate-provider"
 import { StaffCard } from "@/features/syndicate/staff/staff-card"
 import { InviteForm, TitleForm } from "@/features/syndicate/staff/staff-forms"
 import { useStaff } from "@/features/syndicate/staff/use-staff"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /** What the popup shows: the invite form, or one member's title */
 type Editing =

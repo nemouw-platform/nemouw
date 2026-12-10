@@ -5,9 +5,9 @@ import { getTranslations } from "next-intl/server"
 import {
   AuthPrompt,
   AuthPromptLink,
-} from "@/features/auth/components/auth-prompt"
-import { AuthStepHeader } from "@/features/auth/components/auth-step-header"
-import { LoginForm } from "@/features/auth/login/login-form"
+  AuthStepHeader,
+} from "@workspace/auth/components"
+import { LoginForm } from "@workspace/auth/login"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Login")

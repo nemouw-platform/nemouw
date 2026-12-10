@@ -1,5 +1,7 @@
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules } from "@/lib/forms/validation"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+} from "@workspace/auth/forms"
 
 // The backend's rules (openapi.yaml `Username`, ValidationLimits.TEXT_MAX)
 export const USERNAME_MIN_LENGTH = 3

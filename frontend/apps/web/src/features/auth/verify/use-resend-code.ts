@@ -3,8 +3,10 @@
 import { useLocale } from "next-intl"
 import * as React from "react"
 
-import { RESEND_COOLDOWN_SECONDS } from "@/features/auth/lib/constants"
-import { useCooldownRequest } from "@/features/auth/lib/use-cooldown-request"
+import {
+  RESEND_COOLDOWN_SECONDS,
+  useCooldownRequest,
+} from "@workspace/auth/forms"
 import { authApi } from "@/lib/api"
 
 /** "Resend code". The countdown starts on arrival: step 1 just sent a code. */

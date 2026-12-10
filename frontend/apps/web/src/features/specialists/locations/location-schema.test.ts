@@ -9,7 +9,7 @@ import {
   toLocationValues,
   type LocationValues,
 } from "@/features/specialists/locations/location-schema"
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
+import type { FormErrorsTranslator } from "@workspace/auth/forms"
 
 const t = ((key: string, values?: object) =>
   values ? `${key} ${JSON.stringify(values)}` : key) as FormErrorsTranslator

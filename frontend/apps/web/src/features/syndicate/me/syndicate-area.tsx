@@ -1,4 +1,4 @@
-import { getCookieSession } from "@/features/auth/session/server-session"
+import { getCookieSession } from "@workspace/auth/session/server"
 import { SyndicateProvider } from "@/features/syndicate/me/syndicate-provider"
 
 /**
