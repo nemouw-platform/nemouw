@@ -5,38 +5,31 @@ import {
 } from "@workspace/auth/forms"
 import { z } from "zod"
 
-/** Named like the API body, so server field errors map 1:1 */
-export const STAFF_FIELDS = [
-  "first_name",
-  "last_name",
-  "email",
-  "title",
-] as const
+import {
+  createInviteeShape,
+  EMPTY_INVITEE,
+  INVITEE_FIELDS,
+} from "../invite/invitee-schema"
 
-/** The backend's ValidationLimits.NAME_MAX, for names and titles */
+/** Named like the API body, so server field errors map 1:1 */
+export const STAFF_FIELDS = [...INVITEE_FIELDS, "title"] as const
+
+/** The backend's ValidationLimits.NAME_MAX, for titles */
 const TEXT_MAX_LENGTH = 100
 
 export function createInviteSchema(
   labels: Record<(typeof STAFF_FIELDS)[number], string>,
   t: FormErrorsTranslator
 ) {
-  const rules = createFieldRules(t)
   return z.object({
-    first_name: rules.text(labels.first_name, TEXT_MAX_LENGTH),
-    last_name: rules.text(labels.last_name, TEXT_MAX_LENGTH),
-    email: rules.email(labels.email),
-    title: rules.text(labels.title, TEXT_MAX_LENGTH),
+    ...createInviteeShape(labels, t),
+    title: createFieldRules(t).text(labels.title, TEXT_MAX_LENGTH),
   })
 }
 
 export type InviteValues = z.infer<ReturnType<typeof createInviteSchema>>
 
-export const EMPTY_INVITE: InviteValues = {
-  first_name: "",
-  last_name: "",
-  email: "",
-  title: "",
-}
+export const EMPTY_INVITE: InviteValues = { ...EMPTY_INVITEE, title: "" }
 
 export function toInviteRequest(
   values: InviteValues

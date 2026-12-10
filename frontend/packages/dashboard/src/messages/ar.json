@@ -110,6 +110,16 @@
     "search": "ابحث عن بلد",
     "noResults": "لم يُعثر على أي بلد"
   },
+  "Invite": {
+    "firstName": "الاسم",
+    "firstNamePlaceholder": "رنا",
+    "lastName": "الشهرة",
+    "lastNamePlaceholder": "حداد",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "rana@syndicate.org.lb",
+    "emailHint": "تُرسل الدعوة إلى هذا العنوان",
+    "emailTaken": "لهذا البريد حساب على نمو."
+  },
   "Staff": {
     "invite": "دعوة عضو",
     "you": "(أنت)",
@@ -126,14 +136,6 @@
     "form": {
       "inviteTitle": "دعوة عضو",
       "inviteDescription": "سنرسل إليه رابطًا لتعيين كلمة المرور، صالحًا لمدة 24 ساعة.",
-      "firstName": "الاسم",
-      "firstNamePlaceholder": "رنا",
-      "lastName": "الشهرة",
-      "lastNamePlaceholder": "حداد",
-      "email": "البريد الإلكتروني",
-      "emailPlaceholder": "rana@syndicate.org.lb",
-      "emailHint": "تُرسل الدعوة إلى هذا العنوان",
-      "emailTaken": "لهذا البريد حساب على نمو.",
       "title": "المسمّى الوظيفي",
       "titlePlaceholder": "أمين السر",
       "invite": "إرسال الدعوة",

@@ -1,13 +1,12 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import type { Country, Specialty, SyndicateResponse } from "@workspace/api"
 import {
-  isApiError,
-  type Country,
-  type Specialty,
-  type SyndicateResponse,
-} from "@workspace/api"
-import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
+  applyCodeErrors,
+  applyFieldErrors,
+  useFormRequest,
+} from "@workspace/auth/forms"
 import {
   PhoneInput,
   phoneCountryOf,
@@ -79,22 +78,13 @@ export function CreateSyndicateForm({
     {
       onSuccess: onSaved,
       onError: (error) => {
-        if (isApiError(error) && error.code === "SYNDICATE_EXISTS") {
-          form.setError(
-            "specialty_id",
-            { message: t("exists") },
-            { shouldFocus: true }
-          )
+        if (
+          applyCodeErrors(form, error, {
+            SYNDICATE_EXISTS: { field: "specialty_id", message: t("exists") },
+            EMAIL_TAKEN: { field: "owner_email", message: t("emailTaken") },
+          })
+        )
           return true
-        }
-        if (isApiError(error) && error.code === "EMAIL_TAKEN") {
-          form.setError(
-            "owner_email",
-            { message: t("emailTaken") },
-            { shouldFocus: true }
-          )
-          return true
-        }
         return applyFieldErrors(form, error, CREATE_FIELDS, tFormErrors)
       },
     }

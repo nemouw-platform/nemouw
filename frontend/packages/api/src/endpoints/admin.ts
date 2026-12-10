@@ -1,10 +1,12 @@
 import type { ApiClient } from "../client"
 import type {
+  AdminInviteRequest,
   Role,
   SpecialistManagementPage,
   UserDetail,
   UserPage,
   UserStatus,
+  UserSummary,
   UserUpdateRequest,
 } from "../types"
 import { withQuery } from "./query"
@@ -32,6 +34,8 @@ export interface UserListParams {
 
 const userPath = (userId: string, action = "") =>
   `/admin/users/${userId}${action}`
+
+const adminPath = (userId: string, action = "") => `/admins/${userId}${action}`
 
 /** What only admins reach: every account and specialist, across syndicates */
 export function createAdminApi(client: ApiClient) {
@@ -76,6 +80,39 @@ export function createAdminApi(client: ApiClient) {
     unsuspendUser: (userId: string, options?: CallOptions) =>
       client.post<UserDetail>(
         userPath(userId, "/unsuspend"),
+        undefined,
+        options
+      ),
+
+    /** Every admin, invited ones included */
+    listAdmins: (options?: CallOptions) =>
+      client.get<UserSummary[]>("/admins", options),
+
+    /**
+     * Creates a pending admin and emails them a link to set a password.
+     * 409 EMAIL_TAKEN.
+     */
+    inviteAdmin: (body: AdminInviteRequest, options?: CallOptions) =>
+      client.post<UserSummary>("/admins", body, options),
+
+    getAdmin: (userId: string, options?: CallOptions) =>
+      client.get<UserSummary>(adminPath(userId), options),
+
+    /**
+     * Blocks an active admin's logins. 409 INVALID_TARGET for yourself, an
+     * invite not accepted yet, or someone who is not an admin.
+     */
+    suspendAdmin: (userId: string, options?: CallOptions) =>
+      client.post<UserSummary>(
+        adminPath(userId, "/suspend"),
+        undefined,
+        options
+      ),
+
+    /** Lets a suspended admin log in again */
+    unsuspendAdmin: (userId: string, options?: CallOptions) =>
+      client.post<UserSummary>(
+        adminPath(userId, "/unsuspend"),
         undefined,
         options
       ),
