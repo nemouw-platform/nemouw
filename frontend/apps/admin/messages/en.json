@@ -34,7 +34,8 @@
     "home": "Overview",
     "syndicates": "Syndicates",
     "specialists": "Specialists",
-    "users": "Users"
+    "users": "Users",
+    "admins": "Admins"
   },
   "Home": {
     "metaTitle": "Overview",
@@ -153,7 +154,8 @@
       "confirm": "Lift suspension",
       "cancel": "Cancel"
     },
-    "invalidTarget": "This account can't be changed here."
+    "invalidTarget": "This account can't be changed here.",
+    "you": "(you)"
   },
   "Users": {
     "metaTitle": "Users",
@@ -180,7 +182,8 @@
       "status": "Status",
       "joined": "Joined",
       "lastLogin": "Last login",
-      "never": "Never"
+      "never": "Never",
+      "adminPage": "Admin access"
     },
     "form": {
       "title": "Account details",
@@ -196,6 +199,33 @@
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved"
+    }
+  },
+  "Admins": {
+    "metaTitle": "Admins",
+    "title": "Admins",
+    "description": "Everyone who runs Nemouw. Invite a colleague, or suspend an admin who should no longer sign in.",
+    "list": "Admins",
+    "searchLabel": "Search admins",
+    "searchPlaceholder": "Name or email",
+    "noMatch": "No admin matches “{search}”.",
+    "invite": {
+      "action": "Invite admin",
+      "title": "Invite an admin",
+      "description": "We'll email them a link to set their password. Once they have, they can sign in here.",
+      "submit": "Send invite",
+      "sending": "Sending…",
+      "cancel": "Cancel"
+    },
+    "view": {
+      "metaTitle": "Admin",
+      "back": "All admins",
+      "notFound": "We couldn't find this admin. Go back to the list and open them from there.",
+      "status": "Status",
+      "joined": "Joined",
+      "editAccount": "Edit account",
+      "isYou": "This is you. Another admin can suspend your access; you can't.",
+      "pendingHint": "They haven't accepted the invite yet, so their access can't be suspended. It works for 24 hours."
     }
   },
   "NotFound": {

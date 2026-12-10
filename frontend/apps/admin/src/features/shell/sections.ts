@@ -1,6 +1,7 @@
 import {
   Building2Icon,
   HomeIcon,
+  ShieldCheckIcon,
   UserRoundCheckIcon,
   UsersIcon,
 } from "lucide-react"
@@ -11,6 +12,7 @@ export const ADMIN_SECTIONS = {
   syndicates: { href: "/syndicates", icon: Building2Icon },
   specialists: { href: "/specialists", icon: UserRoundCheckIcon },
   users: { href: "/users", icon: UsersIcon },
+  admins: { href: "/admins", icon: ShieldCheckIcon },
 } as const
 
 export type AdminSection = keyof typeof ADMIN_SECTIONS
@@ -37,3 +39,7 @@ export const syndicateSpecialistsPath = (syndicateId: string) =>
 /** An account's page: its details and whether it can log in */
 export const userPath = (userId: string) =>
   withId(`${ADMIN_SECTIONS.users.href}/view`, userId)
+
+/** An admin's page: whether they can log in */
+export const adminPath = (userId: string) =>
+  withId(`${ADMIN_SECTIONS.admins.href}/view`, userId)
