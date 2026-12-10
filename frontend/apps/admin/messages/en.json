@@ -29,10 +29,54 @@
   "ResetPassword": {
     "metaTitle": "Choose a new password"
   },
+  "Nav": {
+    "label": "Admin",
+    "home": "Overview",
+    "specialists": "Specialists"
+  },
   "Home": {
-    "metaTitle": "Home",
-    "title": "Welcome to Nemouw Admin",
-    "description": "You're signed in. The admin tools (admins, users, specialists, syndicates and the lists patients search by) will appear here."
+    "metaTitle": "Overview",
+    "title": "Overview",
+    "description": "What waits for you across Nemouw.",
+    "review": {
+      "title": "Specialists to review",
+      "count": "{count, plural, =0 {No one is waiting for a decision.} one {# specialist is waiting for a decision.} other {# specialists are waiting for a decision.}}",
+      "open": "Open specialists"
+    }
+  },
+  "Specialists": {
+    "metaTitle": "Specialists",
+    "title": "Specialists",
+    "description": "Every specialist on Nemouw, across syndicates. Open one to check their details and credentials.",
+    "syndicateFilter": "Syndicate",
+    "allSyndicates": "All syndicates",
+    "review": {
+      "metaTitle": "Review a specialist",
+      "back": "All specialists",
+      "title": "Review a specialist",
+      "description": "Check their credentials first, then decide on the specialist. Verifying credentials doesn't verify the specialist."
+    }
+  },
+  "Review": {
+    "reason": {
+      "placeholder": "The licence number doesn't match the syndicate's register."
+    },
+    "queue": {
+      "empty": {
+        "toReview": "Nothing to review. New specialists show here as soon as they choose a syndicate.",
+        "verified": "No verified specialists here.",
+        "rejected": "No rejected specialists here.",
+        "all": "No specialists here yet."
+      }
+    },
+    "specialist": {
+      "explain": {
+        "pending": "Not reviewed yet. Patients can't find them until they're verified."
+      },
+      "rejectedBecause": "Rejected: {reason}",
+      "credentialsDescription": "Open each document and compare it with the syndicate's register.",
+      "notFound": "We couldn't find this specialist. Go back to the list and open them from there."
+    }
   },
   "NotFound": {
     "title": "Page not found",

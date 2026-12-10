@@ -29,10 +29,54 @@
   "ResetPassword": {
     "metaTitle": "Choisir un nouveau mot de passe"
   },
+  "Nav": {
+    "label": "Administration",
+    "home": "Vue d'ensemble",
+    "specialists": "Spécialistes"
+  },
   "Home": {
-    "metaTitle": "Accueil",
-    "title": "Bienvenue dans l'administration Nemouw",
-    "description": "Vous êtes connecté. Les outils d'administration (administrateurs, utilisateurs, spécialistes, syndicats et listes de recherche des patients) apparaîtront ici."
+    "metaTitle": "Vue d'ensemble",
+    "title": "Vue d'ensemble",
+    "description": "Ce qui vous attend sur Nemouw.",
+    "review": {
+      "title": "Spécialistes à examiner",
+      "count": "{count, plural, =0 {Personne n'attend de décision.} one {# spécialiste attend une décision.} other {# spécialistes attendent une décision.}}",
+      "open": "Voir les spécialistes"
+    }
+  },
+  "Specialists": {
+    "metaTitle": "Spécialistes",
+    "title": "Spécialistes",
+    "description": "Tous les spécialistes de Nemouw, tous syndicats confondus. Ouvrez-en un pour vérifier ses informations et ses justificatifs.",
+    "syndicateFilter": "Syndicat",
+    "allSyndicates": "Tous les syndicats",
+    "review": {
+      "metaTitle": "Examiner un spécialiste",
+      "back": "Tous les spécialistes",
+      "title": "Examiner un spécialiste",
+      "description": "Vérifiez d'abord ses justificatifs, puis décidez pour le spécialiste. Vérifier les justificatifs ne vérifie pas le spécialiste."
+    }
+  },
+  "Review": {
+    "reason": {
+      "placeholder": "Le numéro de licence ne correspond pas au registre du syndicat."
+    },
+    "queue": {
+      "empty": {
+        "toReview": "Rien à examiner. Les nouveaux spécialistes apparaissent ici dès qu'ils choisissent un syndicat.",
+        "verified": "Aucun spécialiste vérifié ici.",
+        "rejected": "Aucun spécialiste refusé ici.",
+        "all": "Aucun spécialiste ici pour l'instant."
+      }
+    },
+    "specialist": {
+      "explain": {
+        "pending": "Pas encore examiné. Les patients ne peuvent pas le trouver tant qu'il n'est pas vérifié."
+      },
+      "rejectedBecause": "Refusé : {reason}",
+      "credentialsDescription": "Ouvrez chaque document et comparez-le au registre du syndicat.",
+      "notFound": "Nous n'avons pas trouvé ce spécialiste. Revenez à la liste et ouvrez-le depuis celle-ci."
+    }
   },
   "NotFound": {
     "title": "Page introuvable",

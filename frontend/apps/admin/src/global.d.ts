@@ -1,5 +1,6 @@
 import type { Locale } from "@workspace/i18n"
 import type authMessages from "@workspace/auth/messages/en.json"
+import type dashboardMessages from "@workspace/dashboard/messages/en.json"
 
 import type messages from "../messages/en.json"
 
@@ -8,7 +9,7 @@ import type messages from "../messages/en.json"
 declare module "next-intl" {
   interface AppConfig {
     Locale: Locale
-    Messages: typeof authMessages & typeof messages
+    Messages: typeof authMessages & typeof dashboardMessages & typeof messages
   }
 }
 
