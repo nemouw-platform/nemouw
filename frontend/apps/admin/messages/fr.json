@@ -32,6 +32,7 @@
   "Nav": {
     "label": "Administration",
     "home": "Vue d'ensemble",
+    "syndicates": "Syndicats",
     "specialists": "Spécialistes"
   },
   "Home": {
@@ -42,6 +43,52 @@
       "title": "Spécialistes à examiner",
       "count": "{count, plural, =0 {Personne n'attend de décision.} one {# spécialiste attend une décision.} other {# spécialistes attendent une décision.}}",
       "open": "Voir les spécialistes"
+    }
+  },
+  "Syndicates": {
+    "metaTitle": "Syndicats",
+    "title": "Syndicats",
+    "description": "Les syndicats professionnels qui vérifient les spécialistes, un par spécialité et par pays.",
+    "new": "Nouveau syndicat",
+    "list": "Syndicats",
+    "searchLabel": "Rechercher un syndicat",
+    "searchPlaceholder": "Nom, spécialité ou pays",
+    "empty": "Aucun syndicat pour l'instant. Créez le premier et son responsable.",
+    "noMatch": "Aucun syndicat ne correspond à « {search} ».",
+    "create": {
+      "title": "Nouveau syndicat",
+      "description": "Créez le syndicat, puis son responsable. Le responsable reçoit un e-mail pour choisir un mot de passe et peut inviter le reste de l'équipe.",
+      "name": "Nom",
+      "namePlaceholder": "Syndicat libanais des orthophonistes",
+      "specialty": "Spécialité",
+      "specialtyPlaceholder": "Choisissez une spécialité",
+      "country": "Pays",
+      "countryPlaceholder": "Choisissez un pays",
+      "contactEmail": "E-mail de contact",
+      "contactEmailPlaceholder": "contact@syndicat.org.lb",
+      "contactPhone": "Téléphone de contact",
+      "phoneFormat": "Saisissez un numéro de téléphone valide",
+      "owner": "Responsable",
+      "ownerHint": "La personne qui gère le syndicat sur Nemouw. Vous pourrez confier ce rôle à un autre membre plus tard.",
+      "ownerFirstName": "Prénom",
+      "ownerFirstNamePlaceholder": "Rana",
+      "ownerLastName": "Nom",
+      "ownerLastNamePlaceholder": "Haddad",
+      "ownerEmail": "E-mail",
+      "ownerEmailPlaceholder": "rana@syndicat.org.lb",
+      "exists": "Cette spécialité a déjà un syndicat dans ce pays.",
+      "emailTaken": "Cet e-mail a déjà un compte Nemouw.",
+      "submit": "Créer le syndicat",
+      "creating": "Création…",
+      "cancel": "Annuler"
+    },
+    "view": {
+      "metaTitle": "Syndicat",
+      "back": "Tous les syndicats",
+      "notFound": "Ce syndicat est introuvable. Revenez à la liste et ouvrez-le depuis celle-ci.",
+      "specialists": "Spécialistes",
+      "staffTitle": "Équipe",
+      "staffDescription": "Les personnes qui examinent les spécialistes pour ce syndicat. Corrigez l'e-mail d'une invitation ou confiez la responsabilité à quelqu'un d'autre."
     }
   },
   "Specialists": {
@@ -82,5 +129,10 @@
     "title": "Page introuvable",
     "description": "La page que vous recherchez n'existe pas.",
     "backHome": "Retour à l'accueil"
+  },
+  "Staff": {
+    "form": {
+      "editDescription": "Le rôle de {name} dans le syndicat."
+    }
   }
 }

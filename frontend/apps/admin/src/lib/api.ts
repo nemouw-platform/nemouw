@@ -2,7 +2,9 @@ import {
   createAdminApi,
   createApiClient,
   createAuthApi,
+  createCountriesApi,
   createReviewsApi,
+  createSpecialtiesApi,
   createSyndicatesApi,
 } from "@workspace/api"
 import { endSession } from "@workspace/auth/session"
@@ -35,3 +37,7 @@ export const adminApi = createAdminApi(apiClient)
 export const reviewsApi = createReviewsApi(apiClient)
 
 export const syndicatesApi = createSyndicatesApi(apiClient)
+
+export const specialtiesApi = createSpecialtiesApi(apiClient)
+
+export const countriesApi = createCountriesApi(apiClient)
