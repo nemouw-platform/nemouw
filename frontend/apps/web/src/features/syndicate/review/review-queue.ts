@@ -1,67 +1,50 @@
-import type { CredentialResponse, SpecialistResponse } from "@workspace/api"
+import type { SpecialistListParams } from "@workspace/api"
 
-/** One specialist in the review queue, with their credentials */
-export interface QueueEntry {
-  specialistId: string
-  credentials: CredentialResponse[]
-  /** Credentials waiting for a decision */
-  pending: number
+/** Specialists per page of the queue */
+export const QUEUE_PAGE_SIZE = 20
+
+/** The queue's tabs, in order */
+export const QUEUE_TABS = ["toReview", "verified", "rejected", "all"] as const
+export type QueueTab = (typeof QUEUE_TABS)[number]
+
+/** What one page of the queue asks the backend for */
+export interface QueueQuery {
+  tab: QueueTab
+  /** Part of a username; "" for everyone */
+  search: string
+  /** From 1 */
+  page: number
 }
 
-/**
- * The syndicate's credentials, gathered per specialist: those with the most
- * credentials waiting first, then the most recently changed
- */
-export function groupBySpecialist(
-  credentials: CredentialResponse[]
-): QueueEntry[] {
-  const bySpecialist = new Map<string, CredentialResponse[]>()
-  for (const credential of credentials) {
-    if (!credential.specialist_id) continue
-    const list = bySpecialist.get(credential.specialist_id) ?? []
-    list.push(credential)
-    bySpecialist.set(credential.specialist_id, list)
-  }
-  const latest = (list: CredentialResponse[]) =>
-    list.reduce(
-      (most, c) => ((c.updated_at ?? "") > most ? (c.updated_at ?? "") : most),
-      ""
-    )
-
-  return [...bySpecialist.entries()]
-    .map(([specialistId, list]) => ({
-      specialistId,
-      credentials: list,
-      pending: list.filter((c) => c.verification_status === "pending").length,
-    }))
-    .sort(
-      (a, b) =>
-        b.pending - a.pending ||
-        latest(b.credentials).localeCompare(latest(a.credentials))
-    )
+const STATUS_BY_TAB: Record<
+  QueueTab,
+  SpecialistListParams["verification_status"]
+> = {
+  // Not verified yet; a verified specialist's new credentials show as a
+  // count on their row in the other tabs
+  toReview: "pending",
+  verified: "active",
+  rejected: "rejected",
+  all: undefined,
 }
 
-/** The queue's tabs */
-export type QueueFilter = "toReview" | "verified" | "rejected" | "all"
-
-/**
- * Whether a specialist belongs under a tab. "To review": the specialist is
- * not decided yet, or has credentials waiting.
- */
-export function matchesFilter(
-  filter: QueueFilter,
-  entry: QueueEntry,
-  specialist: SpecialistResponse | undefined
-): boolean {
-  const status = specialist?.verification_status ?? "pending"
-  switch (filter) {
-    case "toReview":
-      return status === "pending" || entry.pending > 0
-    case "verified":
-      return status === "active"
-    case "rejected":
-      return status === "rejected"
-    case "all":
-      return true
+/** The backend's filters for one page of the queue */
+export function queueParams({
+  tab,
+  search,
+  page,
+}: QueueQuery): SpecialistListParams {
+  const words = search.trim()
+  return {
+    verification_status: STATUS_BY_TAB[tab],
+    // Usernames are stored lowercase, and may be typed with the @ shown
+    ...(words && { search: words.replace(/^@/, "").toLowerCase() }),
+    page,
+    page_size: QUEUE_PAGE_SIZE,
   }
+}
+
+/** Pages needed for `total` specialists (at least one) */
+export function pageCount(total: number): number {
+  return Math.max(1, Math.ceil(total / QUEUE_PAGE_SIZE))
 }

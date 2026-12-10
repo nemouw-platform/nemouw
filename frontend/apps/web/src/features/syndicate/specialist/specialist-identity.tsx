@@ -1,17 +1,24 @@
-import type { SpecialistResponse } from "@workspace/api"
 import { cn } from "@workspace/ui/lib/utils"
 import { UserRoundIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
+/** What it needs of a specialist: a profile, or a row of the queue */
+interface Identifiable {
+  username?: string
+  syndicate_member_number?: string
+  profile_picture_url?: string | null
+}
+
 /**
- * Who a specialist is, as far as reviewers can tell: their photo, username
- * and member number (the backend does not give reviewers their name yet)
+ * Who a specialist is, as far as reviewers can tell: their photo (when
+ * known), username and member number (the backend does not give reviewers
+ * their name yet)
  */
 export function SpecialistIdentity({
   specialist,
   size = "default",
 }: {
-  specialist: SpecialistResponse | undefined
+  specialist: Identifiable | undefined
   size?: "default" | "lg"
 }) {
   const t = useTranslations("Syndicate.specialist")

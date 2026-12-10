@@ -848,7 +848,7 @@ export interface paths {
         head?: never;
         /**
          * Update the authenticated specialist's profile
-         * @description Partial update. syndicate_id is locked after verification and needs syndicate_member_number in the same request. min_age_treated must not exceed max_age_treated.
+         * @description Partial update. syndicate_id and syndicate_member_number are locked after verification; changing syndicate_id needs syndicate_member_number in the same request.
          */
         patch: operations["updateMySpecialistProfile"];
         trace?: never;
@@ -3533,6 +3533,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
         };
     };
     listAllSpecialists: {
@@ -3564,6 +3565,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
         };
     };
     listSyndicateCredentialQueue: {
@@ -3881,19 +3883,12 @@ export interface operations {
                 };
             };
             403: components["responses"]["OnboardingRequired"];
-            /** @description Username or member number taken, or syndicate locked after verification */
+            /** @description Username or member number taken, or syndicate or member number locked after verification */
             409: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "status": 409,
-                     *       "code": "SYNDICATE_LOCKED",
-                     *       "message": "The syndicate cannot be changed after verification"
-                     *     }
-                     */
                     "application/json": components["schemas"]["Error"];
                 };
             };

@@ -15,5 +15,9 @@ export { createLocationsApi, type LocationsApi } from "./locations"
 export { createReviewsApi, type ReviewsApi } from "./reviews"
 export { createSpecialistsApi, type SpecialistsApi } from "./specialists"
 export { createSpecialtiesApi, type SpecialtiesApi } from "./specialties"
-export { createSyndicatesApi, type SyndicatesApi } from "./syndicates"
+export {
+  createSyndicatesApi,
+  type SpecialistListParams,
+  type SyndicatesApi,
+} from "./syndicates"
 export type { CallOptions } from "./types"

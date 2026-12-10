@@ -29,14 +29,10 @@ test.describe("syndicate", () => {
     const username = await specialistWithCredential(page)
     await logInAsOwner(page)
 
-    // The queue: the new specialist waits, with one credential to review
+    // The queue ("To review"): the new specialist waits, newest first, with
+    // one credential to review
     const row = page.getByRole("link", { name: new RegExp(`@${username}`) })
-    // The queue fetches each specialist's profile, under the rate limit, and
-    // every run adds specialists: give it time until the backend sends them
-    // with the queue (asked of the backend team)
-    await expect(row).toContainText("1 credential to review", {
-      timeout: 30_000,
-    })
+    await expect(row).toContainText("1 credential to review")
     await row.click()
     await expect(page).toHaveURL(/\/en\/syndicate\/specialist\?id=/)
     // The page shown: Next keeps visited ones in the DOM, hidden
@@ -87,8 +83,18 @@ test.describe("syndicate", () => {
     await queue.getByRole("tab", { name: "Verified" }).click()
     await expect(
       queue.getByRole("link", { name: new RegExp(`@${username}`) })
-      // The queue loads again, one profile per specialist (see above)
-    ).toContainText("Credentials reviewed", { timeout: 30_000 })
+    ).toContainText("No credentials waiting")
+
+    // The search finds them by username, typed with the @ shown
+    await queue.getByRole("tab", { name: "All" }).click()
+    await queue
+      .getByRole("searchbox", { name: "Search by username" })
+      .fill(`@${username}`)
+    await queue
+      .getByRole("searchbox", { name: "Search by username" })
+      .press("Enter")
+    await expect(queue.getByRole("listitem")).toHaveCount(1)
+    await expect(queue.getByRole("listitem")).toContainText(`@${username}`)
   })
 
   test("invite, rename and remove staff", async ({ page }) => {
