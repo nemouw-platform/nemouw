@@ -13,7 +13,12 @@ const standalone = process.env.NEXT_OUTPUT === "standalone"
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  transpilePackages: ["@workspace/ui", "@workspace/api", "@workspace/i18n"],
+  transpilePackages: [
+    "@workspace/ui",
+    "@workspace/api",
+    "@workspace/i18n",
+    "@workspace/auth",
+  ],
   ...(standalone && {
     output: "standalone",
     // Trace from the monorepo root, so the workspace packages are included

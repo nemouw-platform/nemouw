@@ -17,7 +17,7 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 
 import { LoadError } from "@/components/load-error"
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { StatusBadge } from "@/features/dashboard/status-badge"
 import { useSyndicate } from "@/features/syndicate/me/syndicate-provider"
 import {
@@ -30,7 +30,7 @@ import { useReviewQueue } from "@/features/syndicate/review/use-review-queue"
 import { specialistReviewPath } from "@/features/syndicate/sections"
 import { SpecialistIdentity } from "@/features/syndicate/specialist/specialist-identity"
 import { Link } from "@/i18n/navigation"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /**
  * The review queue: the syndicate's specialists by status, the ones not

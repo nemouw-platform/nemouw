@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 
-import { PageHeader } from "@/components/page-header"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { SettingsForm } from "@/features/syndicate/settings/settings-form"
 
 /** /syndicate/settings: the syndicate's own details */

@@ -4,9 +4,8 @@ import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { AuthStepHeader } from "@/features/auth/components/auth-step-header"
+import { AuthStepHeader, richText } from "@workspace/auth/components"
 import { SIGNUP_STEPS } from "@/features/auth/lib/constants"
-import { richText } from "@/features/auth/lib/rich-text"
 import { VerifyForm } from "@/features/auth/verify/verify-form"
 import { useRouter } from "@/i18n/navigation"
 

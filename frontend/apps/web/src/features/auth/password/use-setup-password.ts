@@ -9,8 +9,7 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import type { UseFormReturn } from "react-hook-form"
 
-import { fieldErrorMessage } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { fieldErrorMessage, useFormRequest } from "@workspace/auth/forms"
 
 /**
  * Submits step 3: sets the first password, which activates the account and

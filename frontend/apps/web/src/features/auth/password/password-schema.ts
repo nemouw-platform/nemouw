@@ -1,7 +1,7 @@
-import { passwordRule } from "@/features/auth/lib/validation"
+import { passwordRule } from "@workspace/auth/password"
 import { z } from "zod"
 
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
+import type { FormErrorsTranslator } from "@workspace/auth/forms"
 
 export const PASSWORD_FIELDS = ["password"] as const
 

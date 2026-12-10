@@ -1,7 +1,7 @@
 import { createOnboardingSchema } from "@/features/auth/onboarding/onboarding-schema"
 import { describe, expect, it } from "vitest"
 
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
+import type { FormErrorsTranslator } from "@workspace/auth/forms"
 
 /** Translator stub that echoes the key and values */
 const t = ((key: string, values?: object) =>

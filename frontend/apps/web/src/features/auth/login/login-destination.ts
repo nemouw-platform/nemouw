@@ -1,7 +1,7 @@
 import { isApiError, type Role } from "@workspace/api"
+import { nextFromLocation } from "@workspace/auth/session"
 
 import { AFTER_SIGNUP_PATH, homePathFor } from "@/features/auth/lib/constants"
-import { NEXT_PARAM, safeNextPath } from "@/features/auth/session/route-access"
 import { specialistsApi } from "@/lib/api"
 
 /**
@@ -28,11 +28,4 @@ async function hasSpecialistProfile(signal?: AbortSignal): Promise<boolean> {
     if (isApiError(error) && error.code === "SPECIALIST_NOT_FOUND") return false
     throw error
   }
-}
-
-/** The safe `?next=` of the current page (read at call time, browser only) */
-function nextFromLocation(): string | null {
-  return safeNextPath(
-    new URLSearchParams(window.location.search).get(NEXT_PARAM)
-  )
 }

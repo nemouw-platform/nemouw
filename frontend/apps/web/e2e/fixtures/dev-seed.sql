@@ -75,3 +75,21 @@ INSERT INTO syndicate_staff (syndicate_id, user_id, title, is_owner)
 SELECT s.id, owner.id, 'President', true
 FROM owner
 JOIN syndicates s ON s.name = 'Lebanese Syndicate of Speech Therapists';
+
+-- An admin for the admin app, pending like one invited with the create-user
+-- command. It has no password: activate it with "Forgot password" on the
+-- admin app's login page.
+WITH admin AS (
+  INSERT INTO users (role_id, country_id, first_name, last_name)
+  SELECT r.id, c.id, 'Nour', 'Admin'
+  FROM user_roles r
+  JOIN countries c ON c.iso_code = 'LB'
+  WHERE r.code = 'admin'
+    AND NOT EXISTS (
+      SELECT 1 FROM user_identifiers
+      WHERE identifier_type = 'email' AND identifier = 'admin@nemouw.example'
+    )
+  RETURNING id
+)
+INSERT INTO user_identifiers (user_id, identifier_type, identifier, is_primary)
+SELECT id, 'email', 'admin@nemouw.example', true FROM admin;

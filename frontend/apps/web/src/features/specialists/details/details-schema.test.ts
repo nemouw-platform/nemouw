@@ -7,7 +7,7 @@ import {
   toUpdateRequest,
   type DetailsValues,
 } from "@/features/specialists/details/details-schema"
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
+import type { FormErrorsTranslator } from "@workspace/auth/forms"
 
 const t = ((key: string) => key) as FormErrorsTranslator
 const schema = createDetailsSchema(t, {

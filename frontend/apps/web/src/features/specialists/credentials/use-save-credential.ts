@@ -17,8 +17,7 @@ import {
   type CredentialValues,
 } from "@/features/specialists/credentials/credential-schema"
 import { credentialsApi } from "@/lib/api"
-import { applyFieldErrors } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
 
 /** The backend's app.media.credential-document.max-size */
 export const DOCUMENT_RULES = { accept: DOCUMENT_TYPES, maxBytes: 10 * MB }

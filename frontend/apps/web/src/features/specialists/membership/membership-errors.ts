@@ -1,7 +1,7 @@
 import { isApiError, type FieldErrorCode } from "@workspace/api"
 
 import type { MembershipField } from "@/features/specialists/membership/membership-schema"
-import { pickFieldErrors } from "@/lib/forms/api-errors"
+import { pickFieldErrors } from "@workspace/auth/forms"
 
 export type MembershipFailure =
   | {

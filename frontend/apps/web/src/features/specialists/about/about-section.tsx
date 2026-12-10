@@ -14,7 +14,7 @@ import { LoadError } from "@/components/load-error"
 import { AboutForm } from "@/features/specialists/about/about-form"
 import { hasBio } from "@/features/specialists/about/about-schema"
 import { useProfileContent } from "@/features/specialists/about/use-profile-content"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /**
  * The public text, one tab per site language. Patients read the version in

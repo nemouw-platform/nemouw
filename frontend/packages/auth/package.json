@@ -1,0 +1,53 @@
+{
+  "name": "@workspace/auth",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.2",
+    "@workspace/api": "workspace:*",
+    "@workspace/i18n": "workspace:*",
+    "@workspace/ui": "workspace:*",
+    "lucide-react": "^1.68.0",
+    "next": "16.4.5",
+    "next-intl": "^4.14.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.91.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "eslint": "^10",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  },
+  "exports": {
+    "./config": "./src/config.tsx",
+    "./i18n/routing": "./src/i18n/routing.ts",
+    "./i18n/navigation": "./src/i18n/navigation.ts",
+    "./i18n/messages": "./src/i18n/messages.ts",
+    "./messages/*": "./src/messages/*",
+    "./forms": "./src/forms/index.ts",
+    "./forms/testing": "./src/forms/testing.ts",
+    "./session": "./src/session/index.ts",
+    "./session/server": "./src/session/server.ts",
+    "./password": "./src/password/index.ts",
+    "./components": "./src/components/index.ts",
+    "./shell": "./src/shell/index.ts",
+    "./shell/auth-shell": "./src/shell/auth-shell.tsx",
+    "./login": "./src/login/index.ts",
+    "./forgot": "./src/forgot/index.ts",
+    "./reset": "./src/reset/index.ts"
+  }
+}

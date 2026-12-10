@@ -8,7 +8,7 @@ import {
   isTooManyRequests,
   pickFieldErrors,
   retryAfterSeconds,
-} from "@/lib/forms/api-errors"
+} from "@workspace/auth/forms"
 
 /** What the form should show for a failed sign-up request; anything else is general */
 export type SignupFailure =

@@ -9,9 +9,9 @@ import type {
   UseFormRegisterReturn,
 } from "react-hook-form"
 
-import { FormControllerField } from "@/components/form/form-controller-field"
-import { FormTextField } from "@/components/form/form-field"
-import { AuthPromptButton } from "@/features/auth/components/auth-prompt"
+import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
+import { FormTextField } from "@workspace/ui/components/form/form-field"
+import { AuthPromptButton } from "@workspace/auth/components"
 import { SyndicateSelect } from "@/features/specialists/membership/syndicate-select"
 import { useSyndicates } from "@/features/specialists/membership/use-syndicates"
 

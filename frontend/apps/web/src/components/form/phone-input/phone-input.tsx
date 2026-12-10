@@ -9,7 +9,7 @@ import { cn } from "@workspace/ui/lib/utils"
 import type { CountryCode } from "libphonenumber-js"
 import * as React from "react"
 
-import type { ControlProps } from "@/components/form/form-field"
+import type { ControlProps } from "@workspace/ui/components/form/form-field"
 import { CountrySelect } from "@/components/form/phone-input/country-select"
 import {
   examplePhone,

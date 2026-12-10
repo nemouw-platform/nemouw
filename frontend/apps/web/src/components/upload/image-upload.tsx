@@ -19,7 +19,7 @@ import {
   useUploadTexts,
 } from "@/components/upload/file-picker"
 import { IMAGE_TYPES, uploadProblem } from "@/components/upload/files"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 const SHAPES = {
   /** A round profile picture beside its buttons */

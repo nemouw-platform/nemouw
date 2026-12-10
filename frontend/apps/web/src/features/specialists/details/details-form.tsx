@@ -5,11 +5,11 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
-import { FormControllerField } from "@/components/form/form-controller-field"
-import { FormTextField } from "@/components/form/form-field"
+import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
+import { FormTextField } from "@workspace/ui/components/form/form-field"
 import { PhoneInput } from "@/components/form/phone-input"
-import { SelectControl } from "@/components/form/select-control"
-import { SubmitButton } from "@/components/form/submit-button"
+import { SelectControl } from "@workspace/ui/components/form/select-control"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@/features/dashboard/form-card"
 import {
   createDetailsSchema,
@@ -22,7 +22,7 @@ import {
 } from "@/features/specialists/details/details-schema"
 import { useSpecialist } from "@/features/specialists/me/specialist-provider"
 import { useUpdateSpecialist } from "@/features/specialists/me/use-update-specialist"
-import { applyFieldErrors } from "@/lib/forms/api-errors"
+import { applyFieldErrors } from "@workspace/auth/forms"
 
 /** Practical facts patients filter and decide by */
 export function DetailsForm() {

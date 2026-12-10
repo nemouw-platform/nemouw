@@ -19,7 +19,7 @@ import {
 import { useFormatter, useTranslations } from "next-intl"
 
 import { ConfirmButton } from "@/components/confirm-button"
-import { FormAlert } from "@/components/form/form-alert"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { FileTypeIcon } from "@/components/upload"
 import { CardHeading } from "@/features/dashboard/card-heading"
 import { StatusBadge } from "@/features/dashboard/status-badge"

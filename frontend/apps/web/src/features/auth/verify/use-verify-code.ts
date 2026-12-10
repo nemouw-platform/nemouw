@@ -7,7 +7,7 @@ import { authApi } from "@/lib/api"
 import { useTranslations } from "next-intl"
 import type { UseFormReturn } from "react-hook-form"
 
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { useFormRequest } from "@workspace/auth/forms"
 
 /**
  * Submits step 2. Success sets the short-lived setup cookie and moves to the

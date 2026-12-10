@@ -2,7 +2,7 @@ import { classifyMembershipError } from "@/features/specialists/membership/membe
 import { MEMBERSHIP_FIELDS } from "@/features/specialists/membership/membership-schema"
 import { describe, expect, it } from "vitest"
 
-import { apiError } from "@/lib/forms/testing"
+import { apiError } from "@workspace/auth/forms/testing"
 
 const fieldError = (field: string, code: "INVALID_FORMAT" | "REQUIRED") =>
   apiError(422, "VALIDATION_ERROR", {

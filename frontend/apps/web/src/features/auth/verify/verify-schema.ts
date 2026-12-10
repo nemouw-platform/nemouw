@@ -1,8 +1,10 @@
 import { OTP_LENGTH } from "@/features/auth/lib/constants"
 import { z } from "zod"
 
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules } from "@/lib/forms/validation"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+} from "@workspace/auth/forms"
 
 export function createVerifySchema(
   labels: { code: string },

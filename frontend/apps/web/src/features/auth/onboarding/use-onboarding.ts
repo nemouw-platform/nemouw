@@ -11,7 +11,7 @@ import {
 import { useMembershipErrors } from "@/features/specialists/membership/use-membership-errors"
 import { useRouter } from "@/i18n/navigation"
 import { specialistsApi } from "@/lib/api"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { useFormRequest } from "@workspace/auth/forms"
 
 /**
  * Sends the specialist away if onboarding is already done (they have a
