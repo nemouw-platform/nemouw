@@ -110,6 +110,16 @@
     "search": "Search countries",
     "noResults": "No country found"
   },
+  "Invite": {
+    "firstName": "First name",
+    "firstNamePlaceholder": "Rana",
+    "lastName": "Last name",
+    "lastNamePlaceholder": "Haddad",
+    "email": "Email",
+    "emailPlaceholder": "rana@syndicate.org.lb",
+    "emailHint": "The invite goes to this address",
+    "emailTaken": "This email already has a Nemouw account."
+  },
   "Staff": {
     "invite": "Invite staff",
     "you": "(you)",
@@ -126,14 +136,6 @@
     "form": {
       "inviteTitle": "Invite staff",
       "inviteDescription": "We'll email them a link to set their password. It works for 24 hours.",
-      "firstName": "First name",
-      "firstNamePlaceholder": "Rana",
-      "lastName": "Last name",
-      "lastNamePlaceholder": "Haddad",
-      "email": "Email",
-      "emailPlaceholder": "rana@syndicate.org.lb",
-      "emailHint": "The invite goes to this address",
-      "emailTaken": "This email already has a Nemouw account.",
       "title": "Title",
       "titlePlaceholder": "Registrar",
       "invite": "Send invite",
