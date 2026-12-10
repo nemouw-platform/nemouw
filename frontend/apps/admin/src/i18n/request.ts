@@ -1,4 +1,5 @@
 import { authMessages, mergeMessages } from "@workspace/auth/i18n/messages"
+import { dashboardMessages } from "@workspace/dashboard/i18n/messages"
 import { hasLocale } from "next-intl"
 import { getRequestConfig } from "next-intl/server"
 import { notFound } from "next/navigation"
@@ -15,11 +16,15 @@ export default getRequestConfig(async ({ locale }) => {
     locale = param
   }
 
-  // The shared texts (sign-in, form errors, bar controls), then this app's
+  // The shared texts (sign-in, form errors, bar controls; then the
+  // dashboard's: review screens, shell), then this app's
   return {
     locale,
     messages: mergeMessages(
-      await authMessages(locale),
+      mergeMessages(
+        await authMessages(locale),
+        await dashboardMessages(locale)
+      ),
       (await import(`../../messages/${locale}.json`)).default
     ),
   }

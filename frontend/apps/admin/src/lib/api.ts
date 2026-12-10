@@ -1,4 +1,10 @@
-import { createApiClient, createAuthApi } from "@workspace/api"
+import {
+  createAdminApi,
+  createApiClient,
+  createAuthApi,
+  createReviewsApi,
+  createSyndicatesApi,
+} from "@workspace/api"
 import { endSession } from "@workspace/auth/session"
 
 import { isGuestPath } from "@/features/auth/routes"
@@ -23,3 +29,9 @@ export const apiClient = createApiClient({
 })
 
 export const authApi = createAuthApi(apiClient)
+
+export const adminApi = createAdminApi(apiClient)
+
+export const reviewsApi = createReviewsApi(apiClient)
+
+export const syndicatesApi = createSyndicatesApi(apiClient)
