@@ -12,7 +12,7 @@ import {
   FormTextField,
 } from "@workspace/ui/components/form/form-field"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   ABOUT_FIELDS,
   ABOUT_MAX_LENGTH,

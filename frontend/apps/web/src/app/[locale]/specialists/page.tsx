@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 
 import { Navbar } from "@/components/navbar"
-import { SiteHeader } from "@/components/site-header"
+import { SiteHeader } from "@workspace/dashboard/shell"
 import { readFilters } from "@/features/discovery/search/search-params"
 import { SearchSkeleton } from "@/features/discovery/search/search-skeleton"
 import { SearchView } from "@/features/discovery/search/search-view"

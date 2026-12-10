@@ -7,9 +7,8 @@ import { MapPinIcon, PlusIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { LoadError } from "@/components/load-error"
+import { FormDialog, LoadError } from "@workspace/dashboard/components"
 import { PageHeader } from "@workspace/ui/components/page-header"
-import { FormDialog } from "@/features/dashboard/form-dialog"
 import { HoursEditor } from "@/features/specialists/hours/hours-editor"
 import { toWindows } from "@/features/specialists/hours/hours"
 import {
@@ -19,7 +18,7 @@ import {
 import { LocationForm } from "@/features/specialists/locations/location-form"
 import { useLocations } from "@/features/specialists/locations/use-locations"
 import { generalErrorMessage } from "@workspace/auth/forms"
-import { CardHeading } from "@/features/dashboard/card-heading"
+import { CardHeading } from "@workspace/ui/components/card-heading"
 
 /**
  * The popup's content: a location's details (a new one without id), or the

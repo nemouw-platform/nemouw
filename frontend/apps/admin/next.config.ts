@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
     "@workspace/api",
     "@workspace/i18n",
     "@workspace/auth",
+    "@workspace/dashboard",
   ],
   ...(standalone && {
     output: "standalone",

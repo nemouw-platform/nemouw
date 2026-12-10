@@ -1,0 +1,112 @@
+{
+  "Common": {
+    "retry": "Réessayer",
+    "close": "Fermer"
+  },
+  "Review": {
+    "status": {
+      "pending": "À vérifier",
+      "active": "Vérifié",
+      "rejected": "Refusé",
+      "suspended": "Suspendu"
+    },
+    "reason": {
+      "label": "Motif",
+      "placeholder": "Le numéro de licence ne correspond pas à notre registre.",
+      "hint": "Le spécialiste lit ce motif dans son tableau de bord : indiquez ce qu'il doit corriger.",
+      "cancel": "Annuler",
+      "sending": "Envoi…"
+    },
+    "queue": {
+      "filters": "Afficher",
+      "filter": {
+        "toReview": "À vérifier",
+        "verified": "Vérifiés",
+        "rejected": "Refusés",
+        "all": "Tous"
+      },
+      "empty": {
+        "toReview": "Rien à vérifier. Les nouveaux spécialistes apparaissent ici dès qu'ils choisissent votre syndicat.",
+        "verified": "Vous n'avez encore vérifié personne.",
+        "rejected": "Vous n'avez refusé personne.",
+        "all": "Aucun spécialiste n'a encore choisi votre syndicat."
+      },
+      "pendingCredentials": "{count, plural, one {# justificatif à vérifier} other {# justificatifs à vérifier}}",
+      "searchLabel": "Chercher par nom, nom d'utilisateur ou n° de membre",
+      "searchPlaceholder": "Nom, utilisateur ou n° de membre",
+      "noMatch": "Personne ici ne correspond à « {search} ».",
+      "pages": "Pages",
+      "previous": "Précédente",
+      "next": "Suivante",
+      "pageOf": "Page {page} sur {pages}",
+      "noCredentialsWaiting": "Aucun justificatif en attente"
+    },
+    "specialist": {
+      "notFound": "Nous n'avons pas trouvé ce spécialiste. Revenez à vos vérifications et ouvrez-le depuis la liste.",
+      "memberNumber": "Membre n° {number}",
+      "joined": "Inscrit le {date}",
+      "reviewed": "Dernière décision le {date}",
+      "explain": {
+        "pending": "Pas encore vérifié. Les patients ne le trouvent pas tant que vous ne l'avez pas vérifié.",
+        "active": "Vérifié : les patients le trouvent dans la recherche.",
+        "rejected": "Refusé : les patients ne le trouvent pas. Le vérifier plus tard le fait réapparaître."
+      },
+      "rejectedBecause": "Vous l'avez refusé : {reason}",
+      "suspendedNotice": "Ce compte est suspendu : il ne peut pas se connecter et n'apparaît pas dans la recherche. Levez la suspension avant de vérifier ou de refuser quoi que ce soit.",
+      "verify": "Vérifier le spécialiste",
+      "reject": "Refuser le spécialiste",
+      "rejectTitle": "Refuser ce spécialiste ?",
+      "rejectDescription": "@{username} n'apparaîtra plus dans la recherche. Il verra votre motif dans son tableau de bord.",
+      "rejectSubmit": "Refuser le spécialiste",
+      "suspend": {
+        "action": "Suspendre",
+        "title": "Suspendre ce compte ?",
+        "description": "@{username} ne pourra plus se connecter et les patients ne le trouveront plus, jusqu'à la levée de la suspension.",
+        "confirm": "Suspendre",
+        "cancel": "Annuler"
+      },
+      "unsuspend": "Lever la suspension",
+      "credentialsTitle": "Justificatifs",
+      "credentialsDescription": "Ouvrez chaque document et comparez-le avec votre registre.",
+      "credentialsEmpty": "Ce spécialiste n'a encore envoyé aucun justificatif."
+    },
+    "credential": {
+      "verify": "Vérifier",
+      "reject": "Refuser",
+      "rejectTitle": "Refuser ce justificatif ?",
+      "rejectDescription": "« {title} » apparaîtra comme refusé, avec votre motif, jusqu'à ce que le spécialiste le renvoie.",
+      "rejectSubmit": "Refuser le justificatif",
+      "rejectedBecause": "Refusé : {reason}"
+    }
+  },
+  "CredentialCard": {
+    "types": {
+      "degree": "Diplôme",
+      "license": "Licence d'exercice",
+      "certification": "Certification",
+      "membership": "Adhésion"
+    },
+    "status": {
+      "pending": "En cours d'examen",
+      "verified": "Vérifié",
+      "rejected": "Refusé"
+    },
+    "number": "N° {number}",
+    "issued": "Délivré le {date}",
+    "expires": "Expire le {date}",
+    "view": "Voir le document",
+    "preview": {
+      "image": "Image",
+      "pdf": "Document PDF",
+      "openInTab": "Ouvrir dans un nouvel onglet",
+      "failed": "Nous n'avons pas pu ouvrir le document.",
+      "missing": "Ce fichier est introuvable. Il a peut-être été supprimé : demandez au spécialiste de le téléverser à nouveau."
+    }
+  },
+  "Shell": {
+    "home": "Accueil Nemouw",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  }
+}

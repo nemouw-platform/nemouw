@@ -1,6 +1,6 @@
 "use client"
 
-import { LoadError } from "@/components/load-error"
+import { LoadError } from "@workspace/dashboard/components"
 import {
   Card,
   CardContent,
@@ -12,7 +12,7 @@ import { cn } from "@workspace/ui/lib/utils"
 import { ChevronRightIcon, CircleCheckIcon, CircleIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { CardHeading } from "@/features/dashboard/card-heading"
+import { CardHeading } from "@workspace/ui/components/card-heading"
 import { setupSteps } from "@/features/dashboard/overview/setup-steps"
 import { useProfileContent } from "@/features/specialists/about/use-profile-content"
 import { useTreatedConditions } from "@/features/specialists/conditions/use-conditions"

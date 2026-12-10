@@ -55,7 +55,7 @@ export function ProfileCredentials({
   credentials: PublicCredential[]
 }) {
   const t = useTranslations("PublicProfile.credentials")
-  const tTypes = useTranslations("Credentials.types")
+  const tTypes = useTranslations("CredentialCard.types")
   const format = useFormatter()
   if (credentials.length === 0) return null
 

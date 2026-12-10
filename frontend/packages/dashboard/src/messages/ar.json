@@ -1,0 +1,112 @@
+{
+  "Common": {
+    "retry": "حاول مجددًا",
+    "close": "إغلاق"
+  },
+  "Review": {
+    "status": {
+      "pending": "بانتظار المراجعة",
+      "active": "موثّق",
+      "rejected": "مرفوض",
+      "suspended": "موقوف"
+    },
+    "reason": {
+      "label": "السبب",
+      "placeholder": "رقم الترخيص لا يطابق سجلّنا.",
+      "hint": "سيقرأ الأخصائي هذا السبب في لوحة التحكم، فاذكر ما عليه تصحيحه.",
+      "cancel": "إلغاء",
+      "sending": "جارٍ الإرسال…"
+    },
+    "queue": {
+      "filters": "عرض",
+      "filter": {
+        "toReview": "بانتظار المراجعة",
+        "verified": "موثّقون",
+        "rejected": "مرفوضون",
+        "all": "الكل"
+      },
+      "empty": {
+        "toReview": "لا شيء للمراجعة. يظهر الأخصائيون الجدد هنا بمجرد اختيارهم نقابتك.",
+        "verified": "لم توثّق أحدًا بعد.",
+        "rejected": "لم ترفض أحدًا.",
+        "all": "لم يختر أي أخصائي نقابتك بعد."
+      },
+      "pendingCredentials": "{count, plural, one {مستند واحد للمراجعة} two {مستندان للمراجعة} few {# مستندات للمراجعة} many {# مستندًا للمراجعة} other {# مستند للمراجعة}}",
+      "searchLabel": "ابحث بالاسم أو اسم المستخدم أو رقم العضوية",
+      "searchPlaceholder": "الاسم أو اسم المستخدم أو رقم العضوية",
+      "noMatch": "لا أحد هنا يطابق «{search}».",
+      "pages": "الصفحات",
+      "previous": "السابقة",
+      "next": "التالية",
+      "pageOf": "الصفحة {page} من {pages}",
+      "noCredentialsWaiting": "لا مستندات بانتظار المراجعة"
+    },
+    "specialist": {
+      "notFound": "لم نجد هذا الأخصائي. عد إلى المراجعات وافتحه من القائمة.",
+      "memberNumber": "رقم العضوية {number}",
+      "joined": "انضم في {date}",
+      "reviewed": "آخر قرار في {date}",
+      "explain": {
+        "pending": "لم تتم مراجعته بعد. لا يجده المرضى حتى توثّقه.",
+        "active": "موثّق: يجده المرضى في البحث.",
+        "rejected": "مرفوض: لا يجده المرضى. توثيقه لاحقًا يعيده إلى البحث."
+      },
+      "rejectedBecause": "رفضته: {reason}",
+      "suspendedNotice": "هذا الحساب موقوف: لا يمكنه تسجيل الدخول ولا يظهر في البحث. ارفع الإيقاف قبل توثيق أي شيء أو رفضه.",
+      "verify": "توثيق الأخصائي",
+      "reject": "رفض الأخصائي",
+      "rejectTitle": "رفض هذا الأخصائي؟",
+      "rejectDescription": "لن يظهر ‎@{username}‎ في البحث، وسيرى السبب في لوحة التحكم.",
+      "rejectSubmit": "رفض الأخصائي",
+      "suspend": {
+        "action": "إيقاف",
+        "title": "إيقاف هذا الحساب؟",
+        "description": "لن يتمكن ‎@{username}‎ من تسجيل الدخول ولن يجده المرضى حتى ترفع الإيقاف.",
+        "confirm": "إيقاف",
+        "cancel": "إلغاء"
+      },
+      "unsuspend": "رفع الإيقاف",
+      "credentialsTitle": "المستندات",
+      "credentialsDescription": "افتح كل مستند وقارنه بسجلّكم.",
+      "credentialsEmpty": "لم يرسل هذا الأخصائي أي مستند بعد."
+    },
+    "credential": {
+      "verify": "توثيق",
+      "reject": "رفض",
+      "rejectTitle": "رفض هذا المستند؟",
+      "rejectDescription": "سيظهر «{title}» مرفوضًا مع السبب حتى يرسله الأخصائي من جديد.",
+      "rejectSubmit": "رفض المستند",
+      "rejectedBecause": "مرفوض: {reason}"
+    }
+  },
+  "CredentialCard": {
+    "types": {
+      "degree": "شهادة جامعية",
+      "license": "رخصة مزاولة",
+      "certification": "شهادة اختصاص",
+      "membership": "عضوية"
+    },
+    "status": {
+      "pending": "قيد المراجعة",
+      "verified": "موثّقة",
+      "rejected": "مرفوضة"
+    },
+    "number": "رقم {number}",
+    "issued": "صدرت في {date}",
+    "expires": "تنتهي في {date}",
+    "view": "عرض المستند",
+    "preview": {
+      "image": "صورة",
+      "pdf": "مستند PDF",
+      "openInTab": "فتح في علامة تبويب جديدة",
+      "failed": "تعذّر فتح المستند.",
+      "missing": "لا يمكن العثور على هذا الملف. ربما تمت إزالته: اطلب من الأخصائي رفعه مجددًا."
+    }
+  },
+  "Shell": {
+    "home": "الصفحة الرئيسية لنمو",
+    "menu": "القائمة",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة"
+  }
+}

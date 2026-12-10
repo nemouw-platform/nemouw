@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { signUp, uniqueEmail } from "./support/auth"
-import { pdfFile } from "./support/files"
+import { expectDocumentPreview, pdfFile } from "./support/files"
 import { onboard, requireSyndicates } from "./support/onboarding"
 import { logInAsOwner, OWNER_EMAIL } from "./support/syndicate"
 
@@ -29,8 +29,13 @@ test.describe("syndicate", () => {
     const username = await specialistWithCredential(page)
     await logInAsOwner(page)
 
-    // The queue ("To review"): the new specialist waits, newest first, with
-    // one credential to review
+    // The queue ("To review"): the new specialist waits with one credential
+    // to review. Those waiting come oldest first, so find them by username
+    const search = page.getByRole("searchbox", {
+      name: "Search by name, username or member number",
+    })
+    await search.fill(`@${username}`)
+    await search.press("Enter")
     const row = page.getByRole("link", { name: new RegExp(`@${username}`) })
     await expect(row).toContainText("1 credential to review")
     await row.click()
@@ -40,11 +45,7 @@ test.describe("syndicate", () => {
     await expect(main.getByText(`@${username}`)).toHaveCount(1)
 
     // The credential: its document opens, then it is verified
-    const popup = page.waitForEvent("popup")
-    await main.getByRole("button", { name: "View document" }).click()
-    const tab = await popup
-    await expect.poll(() => tab.url()).toContain("X-Amz-Signature")
-    await tab.close()
+    await expectDocumentPreview(main, page)
     await main.getByRole("button", { name: "Verify", exact: true }).click()
     await expect(main.getByText("Verified", { exact: true })).toBeVisible()
 

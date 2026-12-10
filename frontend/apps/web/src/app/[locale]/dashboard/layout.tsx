@@ -2,10 +2,7 @@ import { useTranslations } from "next-intl"
 import { Suspense } from "react"
 
 import { DashboardNav } from "@/features/dashboard/dashboard-nav"
-import {
-  DashboardShell,
-  PageSkeleton,
-} from "@/features/dashboard/dashboard-shell"
+import { DashboardShell, PageSkeleton } from "@workspace/dashboard/shell"
 import { SpecialistProvider } from "@/features/specialists/me/specialist-provider"
 import { VisitorCountryProvider } from "@/lib/visitor-country/visitor-country-provider"
 

@@ -1,10 +1,7 @@
 import { useTranslations } from "next-intl"
 import { Suspense } from "react"
 
-import {
-  DashboardShell,
-  PageSkeleton,
-} from "@/features/dashboard/dashboard-shell"
+import { DashboardShell, PageSkeleton } from "@workspace/dashboard/shell"
 import { SyndicateArea } from "@/features/syndicate/me/syndicate-area"
 import { SyndicateNav } from "@/features/syndicate/syndicate-nav"
 import { VisitorCountryProvider } from "@/lib/visitor-country/visitor-country-provider"

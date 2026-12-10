@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form"
 import { z } from "zod"
 
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import { useSpecialist } from "@/features/specialists/me/specialist-provider"
 import { useUpdateSpecialist } from "@/features/specialists/me/use-update-specialist"
 import { UsernameField } from "@/features/specialists/membership/membership-fields"

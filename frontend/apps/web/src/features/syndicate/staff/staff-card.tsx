@@ -6,7 +6,7 @@ import { Button } from "@workspace/ui/components/button"
 import { CrownIcon, MailIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { ConfirmButton } from "@/components/confirm-button"
+import { ConfirmButton } from "@workspace/dashboard/components"
 import { syndicatesApi } from "@/lib/api"
 
 interface StaffCardProps {

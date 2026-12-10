@@ -11,6 +11,7 @@ import type {
   SyndicateUpdateRequest,
   UserStatus,
 } from "../types"
+import { withQuery } from "./query"
 import type { CallOptions } from "./types"
 
 const staffPath = (syndicateId: string, staffId?: string) =>
@@ -20,7 +21,7 @@ const staffPath = (syndicateId: string, staffId?: string) =>
 export interface SpecialistListParams {
   verification_status?: SpecialistVerificationStatus
   user_status?: UserStatus
-  /** Part of a username */
+  /** Part of a username, full name or member number */
   search?: string
   /** From 1 */
   page?: number
@@ -104,24 +105,18 @@ export function createSyndicatesApi(client: ApiClient) {
 
     /**
      * The syndicate's specialists in any status, newest first, a page at a
-     * time (page_size up to 100). `search` matches the username. Its staff
+     * time (page_size up to 100). `search` matches username, full name or member number. Its staff
      * and admins; 422 on a bad parameter.
      */
     listSpecialists: (
       syndicateId: string,
       params: SpecialistListParams = {},
       options?: CallOptions
-    ) => {
-      const query = new URLSearchParams()
-      for (const [key, value] of Object.entries(params)) {
-        if (value !== undefined && value !== "") query.set(key, String(value))
-      }
-      const suffix = query.size > 0 ? `?${query}` : ""
-      return client.get<SpecialistManagementPage>(
-        `/syndicates/${syndicateId}/specialists${suffix}`,
+    ) =>
+      client.get<SpecialistManagementPage>(
+        withQuery(`/syndicates/${syndicateId}/specialists`, { ...params }),
         options
-      )
-    },
+      ),
 
     /** The syndicate's credentials, optionally of one status. Its staff and admins */
     credentialQueue: (

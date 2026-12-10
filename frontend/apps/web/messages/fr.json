@@ -3,10 +3,6 @@
     "title": "Nemouw",
     "description": "Trouvez des spécialistes paramédicaux vérifiés au Liban."
   },
-  "Common": {
-    "retry": "Réessayer",
-    "close": "Fermer"
-  },
   "PhoneInput": {
     "country": "Pays : {country} (+{code})",
     "search": "Rechercher un pays",
@@ -37,10 +33,7 @@
     "forSpecialists": "Pour les spécialistes",
     "logIn": "Se connecter",
     "join": "Inscription spécialiste",
-    "dashboard": "Tableau de bord",
-    "menu": "Menu",
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "dashboard": "Tableau de bord"
   },
   "HomePage": {
     "tagline": "Site public pour les patients et les spécialistes."
@@ -321,29 +314,13 @@
     "title": "Diplômes et titres",
     "description": "Ajoutez vos diplômes, licences et adhésions. Votre syndicat examine chacun d'eux ; une fois vérifié, les patients peuvent vous trouver.",
     "add": "Ajouter un titre",
-    "types": {
-      "degree": "Diplôme",
-      "license": "Licence d'exercice",
-      "certification": "Certification",
-      "membership": "Adhésion"
-    },
-    "status": {
-      "pending": "En cours d'examen",
-      "verified": "Vérifié",
-      "rejected": "Refusé"
-    },
     "empty": {
       "title": "Aucun titre pour l'instant",
       "description": "Ajoutez votre diplôme ou votre licence pour l'envoyer à votre syndicat."
     },
     "card": {
-      "number": "N° {number}",
-      "issued": "Délivré le {date}",
-      "expires": "Expire le {date}",
       "rejected": "Votre syndicat n'a pas pu vérifier ce titre. Modifiez-le ou remplacez son document pour le renvoyer à l'examen.",
       "rejectedBecause": "Votre syndicat n'a pas pu vérifier ce titre : {reason}. Modifiez-le ou remplacez son document pour le renvoyer à l'examen.",
-      "view": "Voir le document",
-      "viewFailed": "Impossible d'ouvrir le document. Réessayez.",
       "edit": "Modifier"
     },
     "withdraw": {
@@ -514,86 +491,16 @@
       "title": "Vous ne faites partie d'aucun syndicat",
       "description": "Ce compte ne fait partie de l'équipe d'aucun syndicat : il n'y a rien à vérifier. Demandez au responsable de votre syndicat de vous inviter à nouveau."
     },
-    "status": {
-      "pending": "À vérifier",
-      "active": "Vérifié",
-      "rejected": "Refusé",
-      "suspended": "Suspendu"
-    },
-    "reason": {
-      "label": "Motif",
-      "placeholder": "Le numéro de licence ne correspond pas à notre registre.",
-      "hint": "Le spécialiste lit ce motif dans son tableau de bord : indiquez ce qu'il doit corriger.",
-      "cancel": "Annuler",
-      "sending": "Envoi…"
-    },
     "queue": {
       "metaTitle": "Vérifications",
       "title": "Vérifications",
-      "description": "Les spécialistes qui ont choisi {syndicate}. Ouvrez-en un pour comparer ses informations et ses justificatifs avec votre registre.",
-      "filters": "Afficher",
-      "filter": {
-        "toReview": "À vérifier",
-        "verified": "Vérifiés",
-        "rejected": "Refusés",
-        "all": "Tous"
-      },
-      "empty": {
-        "toReview": "Rien à vérifier. Les nouveaux spécialistes apparaissent ici dès qu'ils choisissent votre syndicat.",
-        "verified": "Vous n'avez encore vérifié personne.",
-        "rejected": "Vous n'avez refusé personne.",
-        "all": "Aucun spécialiste n'a encore choisi votre syndicat."
-      },
-      "pendingCredentials": "{count, plural, one {# justificatif à vérifier} other {# justificatifs à vérifier}}",
-      "searchLabel": "Chercher par nom, nom d'utilisateur ou n° de membre",
-      "searchPlaceholder": "Nom, utilisateur ou n° de membre",
-      "noMatch": "Personne ici ne correspond à « {search} ».",
-      "pages": "Pages",
-      "previous": "Précédente",
-      "next": "Suivante",
-      "pageOf": "Page {page} sur {pages}",
-      "noCredentialsWaiting": "Aucun justificatif en attente"
+      "description": "Les spécialistes qui ont choisi {syndicate}. Ouvrez-en un pour comparer ses informations et ses justificatifs avec votre registre."
     },
     "specialist": {
       "metaTitle": "Vérifier un spécialiste",
       "back": "Toutes les vérifications",
       "title": "Vérifier un spécialiste",
-      "description": "Vérifiez d'abord ses justificatifs, puis décidez pour le spécialiste. Vérifier les justificatifs ne vérifie pas le spécialiste.",
-      "notFound": "Nous n'avons pas trouvé ce spécialiste. Revenez à vos vérifications et ouvrez-le depuis la liste.",
-      "memberNumber": "Membre n° {number}",
-      "joined": "Inscrit le {date}",
-      "reviewed": "Dernière décision le {date}",
-      "explain": {
-        "pending": "Pas encore vérifié. Les patients ne le trouvent pas tant que vous ne l'avez pas vérifié.",
-        "active": "Vérifié : les patients le trouvent dans la recherche.",
-        "rejected": "Refusé : les patients ne le trouvent pas. Le vérifier plus tard le fait réapparaître."
-      },
-      "rejectedBecause": "Vous l'avez refusé : {reason}",
-      "suspendedNotice": "Ce compte est suspendu : il ne peut pas se connecter et n'apparaît pas dans la recherche. Levez la suspension avant de vérifier ou de refuser quoi que ce soit.",
-      "verify": "Vérifier le spécialiste",
-      "reject": "Refuser le spécialiste",
-      "rejectTitle": "Refuser ce spécialiste ?",
-      "rejectDescription": "@{username} n'apparaîtra plus dans la recherche. Il verra votre motif dans son tableau de bord.",
-      "rejectSubmit": "Refuser le spécialiste",
-      "suspend": {
-        "action": "Suspendre",
-        "title": "Suspendre ce compte ?",
-        "description": "@{username} ne pourra plus se connecter et les patients ne le trouveront plus, jusqu'à la levée de la suspension.",
-        "confirm": "Suspendre",
-        "cancel": "Annuler"
-      },
-      "unsuspend": "Lever la suspension",
-      "credentialsTitle": "Justificatifs",
-      "credentialsDescription": "Ouvrez chaque document et comparez-le avec votre registre.",
-      "credentialsEmpty": "Ce spécialiste n'a encore envoyé aucun justificatif."
-    },
-    "credential": {
-      "verify": "Vérifier",
-      "reject": "Refuser",
-      "rejectTitle": "Refuser ce justificatif ?",
-      "rejectDescription": "« {title} » apparaîtra comme refusé, avec votre motif, jusqu'à ce que le spécialiste le renvoie.",
-      "rejectSubmit": "Refuser le justificatif",
-      "rejectedBecause": "Refusé : {reason}"
+      "description": "Vérifiez d'abord ses justificatifs, puis décidez pour le spécialiste. Vérifier les justificatifs ne vérifie pas le spécialiste."
     },
     "staff": {
       "metaTitle": "Équipe",

@@ -1,5 +1,5 @@
 // Public API of the upload components. The rest of this folder is internal.
-export { FileTypeIcon } from "@/components/upload/file-icon"
+export { FileTypeIcon } from "@workspace/ui/components/file-type-icon"
 export {
   FileUpload,
   type FileUploadProps,

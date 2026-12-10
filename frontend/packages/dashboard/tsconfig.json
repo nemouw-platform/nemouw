@@ -1,0 +1,17 @@
+{
+  "extends": "@workspace/typescript-config/react-library.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "paths": {
+      "@workspace/ui/*": ["../ui/src/*"],
+      "@workspace/api": ["../api/src/index.ts"],
+      "@workspace/api/*": ["../api/src/*"],
+      "@workspace/i18n": ["../i18n/src/index.ts"],
+      "@workspace/auth/*": ["../auth/src/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
