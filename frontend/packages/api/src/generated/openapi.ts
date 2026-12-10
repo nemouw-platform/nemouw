@@ -1149,7 +1149,7 @@ export interface paths {
         };
         /**
          * Get daily analytics
-         * @description Daily rows for charts. For a summary, use `getMyDashboard`.
+         * @description One row per Beirut calendar day in the range, both ends inclusive, with days without activity returned as zeros, plus the totals for the whole range in `period`. Without dates: the last 30 days ending today. With only `end_date`: the 30 days ending then. With only `start_date`: from then until today. At most 366 days; dates outside the available data return zeros. Analytics are estimates of browser activity, not counts of individual people. For the home screen summary, use `getMyDashboard`.
          */
         get: operations["getMyAnalytics"];
         put?: never;
@@ -1169,7 +1169,7 @@ export interface paths {
         };
         /**
          * Get the dashboard summary
-         * @description Totals, trailing-window figures, verification status, and display fields for the home screen. For daily figures, use `getMyAnalytics`.
+         * @description Profile details and verification status, shown separately from performance figures, plus the last 7 and last 30 days. Both windows end today and include it (Beirut time). For another range, use `getMyAnalytics`.
          */
         get: operations["getMyDashboard"];
         put?: never;
@@ -1253,7 +1253,7 @@ export interface paths {
         put?: never;
         /**
          * Record a profile view or WhatsApp click
-         * @description Public. Events are deduplicated per specialist, visitor, and event type per day; duplicates still return `202`. Events without `visitor_id` count toward totals but not unique visitors. The username is resolved to the specialist id before storage.
+         * @description Public. Events are deduplicated per specialist, visitor, and event type per Beirut calendar day; duplicates still return `202`. Events without `visitor_id` are always counted, never deduplicated, and do not count toward unique visitors. `404` unless the specialist is discoverable. The body is limited to 1 KB. Excluding a specialist's own visits is up to the client.
          */
         post: operations["recordAnalyticsEvent"];
         delete?: never;
@@ -1923,7 +1923,7 @@ export interface components {
         AnalyticsEventType: "profile_view" | "whatsapp_click";
         AnalyticsEventRequest: {
             event_type: components["schemas"]["AnalyticsEventType"];
-            /** @description Client-generated id used for deduplication and unique-visitor counts. */
+            /** @description Client-generated random id used for deduplication and unique-visitor counts. Stored only as a keyed hash. */
             visitor_id?: string;
         };
         AnalyticsDailyRow: {
@@ -1934,7 +1934,20 @@ export interface components {
             whatsapp_clicks?: number;
         };
         AnalyticsSummaryResponse: {
+            period?: components["schemas"]["AnalyticsPeriod"];
             data?: components["schemas"]["AnalyticsDailyRow"][];
+        };
+        /** @description Metrics for one inclusive range of Beirut calendar days. `unique_visitors` counts distinct visitors across the whole range, so daily values must not be added up. */
+        AnalyticsPeriod: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            profile_views: number;
+            unique_visitors: number;
+            whatsapp_clicks: number;
+            /** @description WhatsApp clicks divided by profile views, capped at 1 and rounded to 4 decimals. `null` when there are no profile views. An engagement indicator, not a confirmed contact. */
+            whatsapp_click_rate: number | null;
         };
         DashboardResponse: {
             first_name?: string;
@@ -1942,13 +1955,8 @@ export interface components {
             profile_picture_url?: string | null;
             verification_status?: components["schemas"]["SpecialistVerificationStatus"];
             pending_credentials_count?: number;
-            total_profile_views?: number;
-            total_unique_visitors?: number;
-            total_whatsapp_clicks?: number;
-            profile_views_last_7_days?: number;
-            profile_views_last_30_days?: number;
-            whatsapp_clicks_last_7_days?: number;
-            whatsapp_clicks_last_30_days?: number;
+            last_7_days?: components["schemas"]["AnalyticsPeriod"];
+            last_30_days?: components["schemas"]["AnalyticsPeriod"];
         };
         Error: {
             /** @description HTTP status code. */
@@ -2197,6 +2205,22 @@ export interface components {
                  *       "status": 413,
                  *       "code": "FILE_TOO_LARGE",
                  *       "message": "The file exceeds the allowed size"
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description The request body exceeds the allowed size */
+        PayloadTooLarge: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "status": 413,
+                 *       "code": "PAYLOAD_TOO_LARGE",
+                 *       "message": "The request body exceeds the allowed size"
                  *     }
                  */
                 "application/json": components["schemas"]["Error"];
@@ -4647,7 +4671,9 @@ export interface operations {
     getMyAnalytics: {
         parameters: {
             query?: {
+                /** @description First day, `YYYY-MM-DD`. */
                 start_date?: string;
+                /** @description Last day, `YYYY-MM-DD`. */
                 end_date?: string;
             };
             header?: never;
@@ -4666,6 +4692,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["OnboardingRequired"];
+            422: components["responses"]["ValidationError"];
         };
     };
     getMyDashboard: {
@@ -4810,7 +4837,9 @@ export interface operations {
                 };
                 content?: never;
             };
+            400: components["responses"]["MalformedJson"];
             404: components["responses"]["NotFound"];
+            413: components["responses"]["PayloadTooLarge"];
             422: components["responses"]["ValidationError"];
             429: components["responses"]["TooManyRequests"];
         };
