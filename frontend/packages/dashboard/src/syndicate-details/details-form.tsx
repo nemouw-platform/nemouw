@@ -1,34 +1,44 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import type { SyndicateResponse } from "@workspace/api"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
 import { FormTextField } from "@workspace/ui/components/form/form-field"
-import { PhoneInput } from "@/components/form/phone-input"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@workspace/ui/components/form/form-card"
-import { useSyndicate } from "@/features/syndicate/me/syndicate-provider"
+
+import { useDashboardConfig } from "../config"
+import { PhoneInput } from "../phone/phone-input"
 import {
   createSyndicateSchema,
   SYNDICATE_FIELDS,
   toSyndicateRequest,
   toSyndicateValues,
   type SyndicateValues,
-} from "@/features/syndicate/settings/settings-schema"
-import { syndicatesApi } from "@/lib/api"
-import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
+} from "./details-schema"
 
 /**
  * The syndicate's name and how specialists and patients reach it. The
- * owner edits them; the rest of the staff see them read-only.
+ * owner and admins edit them; the rest of the staff see them read-only.
  */
-export function SettingsForm() {
-  const t = useTranslations("Syndicate.settings")
+export function SyndicateDetailsForm({
+  syndicate,
+  canEdit,
+  onSaved,
+}: {
+  syndicate: SyndicateResponse
+  canEdit: boolean
+  /** Gets the syndicate as the backend saved it */
+  onSaved: (syndicate: SyndicateResponse) => void
+}) {
+  const t = useTranslations("SyndicateDetails")
   const tFormErrors = useTranslations("Form.errors")
-  const { syndicate, setSyndicate, isOwner } = useSyndicate()
+  const { syndicates } = useDashboardConfig()
   const schema = React.useMemo(
     () =>
       createSyndicateSchema({ name: t("name") }, tFormErrors, {
@@ -43,12 +53,12 @@ export function SettingsForm() {
   })
   const save = useFormRequest(
     (signal, values: SyndicateValues) =>
-      syndicatesApi.update(syndicate.id ?? "", toSyndicateRequest(values), {
+      syndicates.update(syndicate.id ?? "", toSyndicateRequest(values), {
         signal,
       }),
     {
       onSuccess: (saved) => {
-        setSyndicate(saved)
+        onSaved(saved)
         form.reset(toSyndicateValues(saved))
       },
       onError: (error) =>
@@ -58,17 +68,17 @@ export function SettingsForm() {
   const { errors, isDirty } = form.formState
   // Not loaded (see createSyndicateSchema): say that blank keeps them
   const contactHint =
-    isOwner && !syndicate.contact_email ? t("keepHint") : undefined
+    canEdit && !syndicate.contact_email ? t("keepHint") : undefined
 
   return (
     <FormCard
       title={t("detailsTitle")}
-      description={isOwner ? t("detailsDescription") : t("readOnly")}
+      description={canEdit ? t("detailsDescription") : t("readOnly")}
       onSubmit={form.handleSubmit((values) => save.run(values))}
       formError={save.formError}
       savedMessage={save.succeeded && !isDirty ? t("saved") : undefined}
       submit={
-        isOwner ? (
+        canEdit ? (
           <SubmitButton
             pending={save.isPending}
             pendingLabel={t("saving")}
@@ -79,7 +89,7 @@ export function SettingsForm() {
         ) : undefined
       }
     >
-      <fieldset disabled={!isOwner} className="contents">
+      <fieldset disabled={!canEdit} className="contents">
         <FormTextField
           id="name"
           required
@@ -106,7 +116,7 @@ export function SettingsForm() {
             label={t("phone")}
             description={contactHint}
             error={errors.contact_phone}
-            render={(props) => <PhoneInput {...props} disabled={!isOwner} />}
+            render={(props) => <PhoneInput {...props} disabled={!canEdit} />}
           />
         </div>
       </fieldset>

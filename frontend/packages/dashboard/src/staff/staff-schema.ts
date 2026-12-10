@@ -1,10 +1,9 @@
 import type { SyndicateStaffInviteRequest } from "@workspace/api"
-import { z } from "zod"
-
 import {
   createFieldRules,
   type FormErrorsTranslator,
 } from "@workspace/auth/forms"
+import { z } from "zod"
 
 /** Named like the API body, so server field errors map 1:1 */
 export const STAFF_FIELDS = [
@@ -50,4 +49,9 @@ export function createTitleSchema(label: string, t: FormErrorsTranslator) {
   return z.object({
     title: createFieldRules(t).text(label, TEXT_MAX_LENGTH),
   })
+}
+
+/** Fixing a pending invite: only the email can change */
+export function createEmailSchema(label: string, t: FormErrorsTranslator) {
+  return z.object({ email: createFieldRules(t).email(label) })
 }

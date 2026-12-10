@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form"
 
 import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
 import { FormTextField } from "@workspace/ui/components/form/form-field"
-import { PhoneInput } from "@/components/form/phone-input"
+import { PhoneInput } from "@workspace/dashboard/phone"
 import { SelectControl } from "@workspace/ui/components/form/select-control"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@workspace/ui/components/form/form-card"

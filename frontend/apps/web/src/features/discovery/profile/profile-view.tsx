@@ -18,7 +18,7 @@ import {
   fullName,
   priceFormat,
 } from "@/features/discovery/profile/profile"
-import { localizedLabel } from "@/lib/localized-label"
+import { localizedLabel } from "@workspace/i18n"
 
 /** A specialist's public page; a 404 when there is no such verified specialist */
 export async function ProfileView({

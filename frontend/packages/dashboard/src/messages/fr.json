@@ -108,5 +108,73 @@
     "menu": "Menu",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
+  },
+  "PhoneInput": {
+    "country": "Pays : {country} (+{code})",
+    "search": "Rechercher un pays",
+    "noResults": "Aucun pays trouvé"
+  },
+  "Staff": {
+    "invite": "Inviter",
+    "you": "(vous)",
+    "owner": "Responsable",
+    "invited": "Invitation envoyée",
+    "edit": "Modifier",
+    "remove": {
+      "action": "Retirer",
+      "title": "Retirer ce membre ?",
+      "description": "{name} perd l'accès immédiatement et son compte est supprimé.",
+      "confirm": "Retirer",
+      "cancel": "Le garder"
+    },
+    "form": {
+      "inviteTitle": "Inviter un membre",
+      "inviteDescription": "Nous lui enverrons un lien pour choisir son mot de passe. Il est valable 24 heures.",
+      "firstName": "Prénom",
+      "firstNamePlaceholder": "Rana",
+      "lastName": "Nom",
+      "lastNamePlaceholder": "Haddad",
+      "email": "E-mail",
+      "emailPlaceholder": "rana@syndicate.org.lb",
+      "emailHint": "L'invitation est envoyée à cette adresse",
+      "emailTaken": "Cette adresse a déjà un compte Nemouw.",
+      "title": "Fonction",
+      "titlePlaceholder": "Secrétaire",
+      "invite": "Envoyer l'invitation",
+      "sending": "Envoi…",
+      "cancel": "Annuler",
+      "editTitle": "Modifier la fonction",
+      "editDescription": "La fonction de {name} dans votre syndicat.",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "emailTitle": "Corriger l'e-mail de l'invitation",
+      "emailDescription": "{name} n'a pas encore accepté l'invitation. Nous la renverrons à cette adresse.",
+      "resend": "Renvoyer l'invitation",
+      "alreadyActive": "Cette personne a déjà accepté l'invitation : son e-mail ne peut plus être modifié ici."
+    },
+    "list": "Équipe",
+    "changeEmail": "Corriger l'e-mail",
+    "makeOwner": {
+      "action": "Nommer propriétaire",
+      "title": "Nommer {name} propriétaire ?",
+      "description": "{name} pourra inviter et retirer des membres et modifier les informations du syndicat. {owner} reste dans l'équipe.",
+      "confirm": "Nommer propriétaire",
+      "cancel": "Annuler"
+    }
+  },
+  "SyndicateDetails": {
+    "detailsTitle": "Nom et contact",
+    "detailsDescription": "Les spécialistes les voient quand ils choisissent leur syndicat.",
+    "readOnly": "Seul le responsable de votre syndicat peut les modifier.",
+    "name": "Nom",
+    "namePlaceholder": "Syndicat libanais des orthophonistes",
+    "email": "E-mail de contact",
+    "emailPlaceholder": "contact@syndicate.org.lb",
+    "phone": "Téléphone de contact",
+    "phoneFormat": "Saisissez un numéro de téléphone valide",
+    "keepHint": "Laissez vide pour garder l'actuel",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré"
   }
 }

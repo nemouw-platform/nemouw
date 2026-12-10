@@ -108,5 +108,73 @@
     "menu": "القائمة",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة"
+  },
+  "PhoneInput": {
+    "country": "البلد: {country} (‎+{code}‎)",
+    "search": "ابحث عن بلد",
+    "noResults": "لم يُعثر على أي بلد"
+  },
+  "Staff": {
+    "invite": "دعوة عضو",
+    "you": "(أنت)",
+    "owner": "المسؤول",
+    "invited": "أُرسلت الدعوة",
+    "edit": "تعديل",
+    "remove": {
+      "action": "إزالة",
+      "title": "إزالة هذا العضو؟",
+      "description": "سيفقد {name} الوصول فورًا وسيُحذف حسابه.",
+      "confirm": "إزالة",
+      "cancel": "إبقاؤه"
+    },
+    "form": {
+      "inviteTitle": "دعوة عضو",
+      "inviteDescription": "سنرسل إليه رابطًا لتعيين كلمة المرور، صالحًا لمدة 24 ساعة.",
+      "firstName": "الاسم",
+      "firstNamePlaceholder": "رنا",
+      "lastName": "الشهرة",
+      "lastNamePlaceholder": "حداد",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "rana@syndicate.org.lb",
+      "emailHint": "تُرسل الدعوة إلى هذا العنوان",
+      "emailTaken": "لهذا البريد حساب على نمو.",
+      "title": "المسمّى الوظيفي",
+      "titlePlaceholder": "أمين السر",
+      "invite": "إرسال الدعوة",
+      "sending": "جارٍ الإرسال…",
+      "cancel": "إلغاء",
+      "editTitle": "تعديل المسمّى",
+      "editDescription": "دور {name} في نقابتك.",
+      "save": "حفظ",
+      "saving": "جارٍ الحفظ…",
+      "emailTitle": "تصحيح بريد الدعوة",
+      "emailDescription": "لم يقبل {name} الدعوة بعد. سنرسلها مجددًا إلى هذا العنوان.",
+      "resend": "إعادة إرسال الدعوة",
+      "alreadyActive": "قبل هذا الشخص الدعوة بالفعل، لذا لا يمكن تغيير بريده هنا."
+    },
+    "list": "الفريق",
+    "changeEmail": "تصحيح البريد",
+    "makeOwner": {
+      "action": "تعيين مالكًا",
+      "title": "تعيين {name} مالكًا؟",
+      "description": "سيتمكن {name} من دعوة أعضاء الفريق وإزالتهم وتعديل بيانات النقابة. يبقى {owner} ضمن الفريق.",
+      "confirm": "تعيين مالكًا",
+      "cancel": "إلغاء"
+    }
+  },
+  "SyndicateDetails": {
+    "detailsTitle": "الاسم والتواصل",
+    "detailsDescription": "يراها الأخصائيون عند اختيار نقابتهم.",
+    "readOnly": "وحده مسؤول نقابتك يمكنه تعديلها.",
+    "name": "الاسم",
+    "namePlaceholder": "نقابة معالجي النطق في لبنان",
+    "email": "بريد التواصل",
+    "emailPlaceholder": "contact@syndicate.org.lb",
+    "phone": "هاتف التواصل",
+    "phoneFormat": "أدخل رقم هاتف صحيحًا",
+    "keepHint": "اتركه فارغًا للإبقاء على الحالي",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "saved": "تم الحفظ"
   }
 }

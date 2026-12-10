@@ -108,5 +108,73 @@
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
+  },
+  "PhoneInput": {
+    "country": "Country: {country} (+{code})",
+    "search": "Search countries",
+    "noResults": "No country found"
+  },
+  "Staff": {
+    "invite": "Invite staff",
+    "you": "(you)",
+    "owner": "Owner",
+    "invited": "Invite sent",
+    "edit": "Edit",
+    "remove": {
+      "action": "Remove",
+      "title": "Remove this staff member?",
+      "description": "{name} loses access right away, and their account is deleted.",
+      "confirm": "Remove",
+      "cancel": "Keep them"
+    },
+    "form": {
+      "inviteTitle": "Invite staff",
+      "inviteDescription": "We'll email them a link to set their password. It works for 24 hours.",
+      "firstName": "First name",
+      "firstNamePlaceholder": "Rana",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "Haddad",
+      "email": "Email",
+      "emailPlaceholder": "rana@syndicate.org.lb",
+      "emailHint": "The invite goes to this address",
+      "emailTaken": "This email already has a Nemouw account.",
+      "title": "Title",
+      "titlePlaceholder": "Registrar",
+      "invite": "Send invite",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "editTitle": "Edit title",
+      "editDescription": "{name}'s role in your syndicate.",
+      "save": "Save",
+      "saving": "Saving…",
+      "emailTitle": "Fix the invite's email",
+      "emailDescription": "{name} hasn't accepted the invite yet. We'll send it again to this address.",
+      "resend": "Send invite again",
+      "alreadyActive": "They already accepted the invite, so their email can't change here."
+    },
+    "list": "Staff",
+    "changeEmail": "Fix email",
+    "makeOwner": {
+      "action": "Make owner",
+      "title": "Make {name} the owner?",
+      "description": "{name} will invite and remove staff and edit the syndicate's details. {owner} stays on the staff.",
+      "confirm": "Make owner",
+      "cancel": "Cancel"
+    }
+  },
+  "SyndicateDetails": {
+    "detailsTitle": "Name and contact",
+    "detailsDescription": "Specialists see these when they choose their syndicate.",
+    "readOnly": "Only your syndicate's owner can change these.",
+    "name": "Name",
+    "namePlaceholder": "Lebanese Syndicate of Speech Therapists",
+    "email": "Contact email",
+    "emailPlaceholder": "contact@syndicate.org.lb",
+    "phone": "Contact phone",
+    "phoneFormat": "Enter a valid phone number",
+    "keepHint": "Leave empty to keep the current one",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved"
   }
 }

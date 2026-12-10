@@ -6,19 +6,21 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import { FormTextField } from "@workspace/ui/components/form/form-field"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@workspace/ui/components/form/form-card"
+
+import { useDashboardConfig } from "../config"
 import {
+  createEmailSchema,
   createInviteSchema,
   createTitleSchema,
   EMPTY_INVITE,
   STAFF_FIELDS,
   toInviteRequest,
   type InviteValues,
-} from "@/features/syndicate/staff/staff-schema"
-import { syndicatesApi } from "@/lib/api"
-import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
+} from "./staff-schema"
 
 interface StaffFormProps {
   syndicateId: string
@@ -31,7 +33,7 @@ interface StaffFormProps {
  * password (valid 24 hours), and can review once they have
  */
 export function InviteForm({ syndicateId, onSaved, onCancel }: StaffFormProps) {
-  const t = useTranslations("Syndicate.staff.form")
+  const t = useTranslations("Staff.form")
   const tFormErrors = useTranslations("Form.errors")
   const schema = React.useMemo(
     () =>
@@ -51,9 +53,10 @@ export function InviteForm({ syndicateId, onSaved, onCancel }: StaffFormProps) {
     defaultValues: EMPTY_INVITE,
     mode: "onTouched",
   })
+  const { syndicates } = useDashboardConfig()
   const save = useFormRequest(
     (signal, values: InviteValues) =>
-      syndicatesApi.inviteStaff(syndicateId, toInviteRequest(values), {
+      syndicates.inviteStaff(syndicateId, toInviteRequest(values), {
         signal,
       }),
     {
@@ -141,7 +144,7 @@ export function TitleForm({
   onSaved,
   onCancel,
 }: StaffFormProps & { member: SyndicateStaffResponse }) {
-  const t = useTranslations("Syndicate.staff.form")
+  const t = useTranslations("Staff.form")
   const tFormErrors = useTranslations("Form.errors")
   const schema = React.useMemo(
     () => createTitleSchema(t("title"), tFormErrors),
@@ -152,9 +155,10 @@ export function TitleForm({
     defaultValues: { title: member.title ?? "" },
     mode: "onTouched",
   })
+  const { syndicates } = useDashboardConfig()
   const save = useFormRequest(
     (signal, title: string) =>
-      syndicatesApi.updateStaff(syndicateId, member.id ?? "", title, {
+      syndicates.updateStaff(syndicateId, member.id ?? "", title, {
         signal,
       }),
     {
@@ -166,9 +170,7 @@ export function TitleForm({
   return (
     <FormCard
       title={t("editTitle")}
-      description={t("editDescription", {
-        name: `${member.user?.first_name ?? ""} ${member.user?.last_name ?? ""}`.trim(),
-      })}
+      description={t("editDescription", { name: staffName(member) })}
       onSubmit={form.handleSubmit(({ title }) => save.run(title))}
       formError={save.formError}
       cancel={{ label: t("cancel"), onClick: onCancel }}
@@ -189,6 +191,86 @@ export function TitleForm({
         placeholder={t("titlePlaceholder")}
         error={form.formState.errors.title}
         {...form.register("title")}
+      />
+    </FormCard>
+  )
+}
+
+/** The name on a staff row, "First Last" */
+export function staffName(member: SyndicateStaffResponse): string {
+  return `${member.user?.first_name ?? ""} ${member.user?.last_name ?? ""}`.trim()
+}
+
+/**
+ * Fixes the email of an invite not accepted yet (a typo), and sends the
+ * invite again to the new address. Admins only.
+ */
+export function EmailForm({
+  syndicateId,
+  member,
+  onSaved,
+  onCancel,
+}: StaffFormProps & { member: SyndicateStaffResponse }) {
+  const t = useTranslations("Staff.form")
+  const tFormErrors = useTranslations("Form.errors")
+  const schema = React.useMemo(
+    () => createEmailSchema(t("email"), tFormErrors),
+    [t, tFormErrors]
+  )
+  const form = useForm<{ email: string }>({
+    resolver: zodResolver(schema),
+    defaultValues: { email: member.user?.email ?? "" },
+    mode: "onTouched",
+  })
+  const { syndicates } = useDashboardConfig()
+  const save = useFormRequest(
+    (signal, email: string) =>
+      syndicates.changeStaffEmail(syndicateId, member.id ?? "", email, {
+        signal,
+      }),
+    {
+      onSuccess: onSaved,
+      onError: (error) => {
+        if (isApiError(error) && error.code === "EMAIL_TAKEN") {
+          form.setError("email", { message: t("emailTaken") }, { shouldFocus: true })
+          return true
+        }
+        if (isApiError(error) && error.code === "ACCOUNT_ALREADY_ACTIVE") {
+          form.setError("email", { message: t("alreadyActive") }, { shouldFocus: true })
+          return true
+        }
+        return applyFieldErrors(form, error, ["email"], tFormErrors)
+      },
+    }
+  )
+
+  return (
+    <FormCard
+      title={t("emailTitle")}
+      description={t("emailDescription", { name: staffName(member) })}
+      onSubmit={form.handleSubmit(({ email }) => save.run(email))}
+      formError={save.formError}
+      cancel={{ label: t("cancel"), onClick: onCancel }}
+      submit={
+        <SubmitButton
+          pending={save.isPending}
+          pendingLabel={t("sending")}
+          size="default"
+        >
+          {t("resend")}
+        </SubmitButton>
+      }
+    >
+      <FormTextField
+        id={`email-${member.id}`}
+        type="email"
+        dir="ltr"
+        required
+        autoComplete="off"
+        label={t("email")}
+        placeholder={t("emailPlaceholder")}
+        error={form.formState.errors.email}
+        {...form.register("email")}
       />
     </FormCard>
   )

@@ -18,8 +18,8 @@ import {
   countryOptions,
   matchesCountry,
   type CountryOption,
-} from "@/components/form/phone-input/countries"
-import { CountryFlag } from "@/components/form/phone-input/country-flag"
+} from "./countries"
+import { CountryFlag } from "./country-flag"
 
 interface CountrySelectProps {
   value: CountryCode

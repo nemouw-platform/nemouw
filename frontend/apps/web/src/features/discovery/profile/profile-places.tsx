@@ -8,7 +8,7 @@ import { ExternalLinkIcon, MapPinIcon, PhoneIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
 import { Block, Display, Pill } from "@/components/public/blocks"
-import { formatPhone } from "@/components/form/phone-input/phone"
+import { formatPhone } from "@workspace/dashboard/phone"
 import {
   formatClock,
   mapsLink,
@@ -20,7 +20,7 @@ import {
   WEEK_DAYS,
   weekdayName,
 } from "@/features/specialists/hours/hours"
-import { regionName } from "@/lib/region-names"
+import { regionName } from "@workspace/i18n"
 
 /** Where they work and when: one card per place, with its weekly hours */
 export function ProfilePlaces({

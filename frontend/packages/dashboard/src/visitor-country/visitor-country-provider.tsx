@@ -1,7 +1,7 @@
 import { headers } from "next/headers"
 
-import { countryFromHeaders } from "@/lib/visitor-country/country-from-headers"
-import { VisitorCountryContext } from "@/lib/visitor-country/visitor-country-context"
+import { countryFromHeaders } from "./country-from-headers"
+import { VisitorCountryContext } from "./visitor-country-context"
 
 /**
  * Reads the visitor's country from the request on the server and provides it

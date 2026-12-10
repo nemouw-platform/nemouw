@@ -8,7 +8,7 @@ import * as React from "react"
 import { ActionButton } from "../components/action-button"
 import { CredentialCardFrame } from "../credentials/credential-card-frame"
 import { RejectButton } from "./reason-form"
-import { useReviewConfig } from "./review-config"
+import { useDashboardConfig } from "../config"
 
 /**
  * A credential as its reviewer sees it: the document to check, then
@@ -28,7 +28,7 @@ export function CredentialReview({
   onChange: (credential: CredentialResponse) => void
 }) {
   const t = useTranslations("Review.credential")
-  const { reviews } = useReviewConfig()
+  const { reviews } = useDashboardConfig()
   const [error, setError] = React.useState<string | null>(null)
   const id = credential.id ?? ""
   const status = credential.verification_status ?? "pending"

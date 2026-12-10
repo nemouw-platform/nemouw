@@ -3,14 +3,17 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import type { Country, SpecialistLocation } from "@workspace/api"
 import { Checkbox } from "@workspace/ui/components/checkbox"
-import { isSupportedCountry } from "libphonenumber-js"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import * as React from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 
 import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
 import { FormTextField } from "@workspace/ui/components/form/form-field"
-import { CountryFlag, PhoneInput } from "@/components/form/phone-input"
+import {
+  PhoneInput,
+  phoneCountryOf,
+  useCountryOptions,
+} from "@workspace/dashboard/phone"
 import { SelectControl } from "@workspace/ui/components/form/select-control"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FormCard } from "@workspace/ui/components/form/form-card"
@@ -24,8 +27,7 @@ import {
 } from "@/features/specialists/locations/location-schema"
 import { locationsApi } from "@/lib/api"
 import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
-import { regionName } from "@/lib/region-names"
-import { useVisitorCountry } from "@/lib/visitor-country/visitor-country-context"
+import { useVisitorCountry } from "@workspace/dashboard/visitor-country"
 
 interface LocationFormProps {
   /** The location to edit; none to add one */
@@ -47,7 +49,6 @@ export function LocationForm({
 }: LocationFormProps) {
   const t = useTranslations("Locations.form")
   const tFormErrors = useTranslations("Form.errors")
-  const locale = useLocale()
   const visitorCountry = useVisitorCountry()
   const schema = React.useMemo(
     () =>
@@ -87,20 +88,8 @@ export function LocationForm({
 
   // The phone field starts on the location's country
   const countryId = useWatch({ control: form.control, name: "country_id" })
-  const isoCode = countries.find(
-    (country) => country.id === countryId
-  )?.iso_code
-  const phoneCountry =
-    isoCode && isSupportedCountry(isoCode) ? isoCode : undefined
-
-  const countryOptions = countries.map((country) => ({
-    value: country.id ?? "",
-    label: regionName(country.iso_code ?? "", locale) ?? country.name ?? "",
-    icon:
-      country.iso_code && isSupportedCountry(country.iso_code) ? (
-        <CountryFlag country={country.iso_code} />
-      ) : undefined,
-  }))
+  const phoneCountry = phoneCountryOf(countries, countryId)
+  const countryOptions = useCountryOptions(countries)
   const id = (name: string) => `${name}-${location?.id ?? "new"}`
 
   /** "33.8938, 35.5018" pasted from Google Maps fills both fields */
