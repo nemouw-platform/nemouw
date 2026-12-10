@@ -24,6 +24,7 @@ public record AppProperties(
     public record Security(
             @NotBlank @Size(min = 32) String jwtSecret,
             @NotBlank @Size(min = 32) String otpHashSecret,
+            @NotBlank @Size(min = 32) String analyticsHashSecret,
             boolean cookieSecure,
             boolean trustProxy,
             @Min(1) @DefaultValue("900") int accessTtlSeconds,
@@ -42,7 +43,8 @@ public record AppProperties(
             @Valid @NotNull Budget login,
             @Valid @NotNull Budget codeVerify,
             @Valid @NotNull Budget codeSend,
-            @Valid @NotNull Budget search) {
+            @Valid @NotNull Budget search,
+            @Valid @NotNull Budget events) {
 
         public record Store(@Min(1) long maximumSize, @NotNull Duration expireAfterAccess) {
         }

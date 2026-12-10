@@ -5,5 +5,6 @@ public enum RateLimitPolicy {
     LOGIN,
     CODE_VERIFY,
     CODE_SEND,
-    SEARCH
+    SEARCH,
+    EVENTS
 }

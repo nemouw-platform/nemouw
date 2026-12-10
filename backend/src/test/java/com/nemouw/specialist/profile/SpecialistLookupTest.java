@@ -28,4 +28,18 @@ class SpecialistLookupTest {
     void answersOnboardingRequiredForAUserWithoutAProfile() {
         assertApiError(() -> lookup.requireIdOf(USER_ID), ErrorCode.ONBOARDING_REQUIRED);
     }
+
+    @Test
+    void summarisesTheSpecialistForTheDashboard() {
+        when(specialists.findSummary(SPECIALIST_ID))
+                .thenReturn(Optional.of(new SpecialistSummaryRow("Amira", "Haddad", "media/p.webp", "active")));
+
+        assertThat(lookup.summaryOf(SPECIALIST_ID)).isEqualTo(
+                new SpecialistLookup.Summary("Amira", "Haddad", "media/p.webp", SpecialistVerificationStatus.ACTIVE));
+    }
+
+    @Test
+    void answersNotFoundWhenTheSpecialistHasNoSummary() {
+        assertApiError(() -> lookup.summaryOf(SPECIALIST_ID), ErrorCode.NOT_FOUND);
+    }
 }

@@ -69,6 +69,10 @@ public final class Errors {
         return new TooManyRequestsException(retryAfterSeconds);
     }
 
+    public static ApiException payloadTooLarge() {
+        return new ApiException(ErrorCode.PAYLOAD_TOO_LARGE);
+    }
+
     // ---- Security / middleware ----
     public static ApiException missingAccessToken() {
         return new ApiException(ErrorCode.UNAUTHENTICATED);

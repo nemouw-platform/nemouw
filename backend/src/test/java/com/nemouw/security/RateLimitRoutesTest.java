@@ -18,6 +18,7 @@ class RateLimitRoutesTest {
             "POST,/v1/auth/signup,CODE_SEND",
             "POST,/v1/auth/resend-otp,CODE_SEND",
             "POST,/v1/auth/password/forgot,CODE_SEND",
+            "POST,/v1/specialists/dr.jane/events,EVENTS",
             "GET,/v1/specialists,SEARCH"})
     void addsTheRoutePolicyAfterTheShield(String method, String path, RateLimitPolicy expected) {
         var request = new MockHttpServletRequest(method, path);
@@ -29,6 +30,7 @@ class RateLimitRoutesTest {
     @CsvSource({
             "GET,/v1/countries",
             "GET,/v1/specialists/dr.jane",
+            "GET,/v1/specialists/dr.jane/events",
             "GET,/v1/specialists/search/fields",
             "GET,/v1/auth/login",
             "POST,/v1/auth/refresh"})

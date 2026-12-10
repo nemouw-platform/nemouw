@@ -73,6 +73,7 @@ public class SecurityConfig {
 
     private static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
     private static final long HSTS_MAX_AGE_SECONDS = 31_536_000;
+    private static final int EVENT_BODY_MAX_BYTES = 1024;
     private static final RequestMatcher ANY_REQUEST = _ -> true;
 
     /** Only exists when app.docs.enabled=true (local development). */
@@ -99,8 +100,10 @@ public class SecurityConfig {
 
     @Bean
     @Order(2)
-    SecurityFilterChain publicReadChain(HttpSecurity http, RateLimitFilterFactory rateLimits) {
+    SecurityFilterChain publicChain(HttpSecurity http, RateLimitFilterFactory rateLimits,
+                                    SecurityErrorHandler errors) {
         applyStatelessDefaults(http, rateLimits.create());
+        http.addFilterAfter(new RequestBodyLimitFilter(EVENT_BODY_MAX_BYTES, errors), RateLimitFilter.class);
 
         var path = PathPatternRequestMatcher.withDefaults();
         RequestMatcher[] reads = Arrays.stream(PUBLIC_READS)
@@ -109,9 +112,10 @@ public class SecurityConfig {
         RequestMatcher publicProfile = new AndRequestMatcher(
                 path.matcher(HttpMethod.GET, SPECIALIST_PROFILE),
                 new NegatedRequestMatcher(path.matcher(OWN_PROFILE)));
+        RequestMatcher recordEvent = path.matcher(HttpMethod.POST, API + "/specialists/*/events");
 
         return http
-                .securityMatcher(new OrRequestMatcher(new OrRequestMatcher(reads), publicProfile))
+                .securityMatcher(new OrRequestMatcher(new OrRequestMatcher(reads), publicProfile, recordEvent))
                 .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
                 .build();
     }

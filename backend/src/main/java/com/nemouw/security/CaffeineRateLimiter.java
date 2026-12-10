@@ -66,6 +66,7 @@ class CaffeineRateLimiter implements RateLimiter {
             case CODE_VERIFY -> bandwidth(limits.codeVerify());
             case CODE_SEND -> bandwidth(limits.codeSend());
             case SEARCH -> bandwidth(limits.search());
+            case EVENTS -> bandwidth(limits.events());
         };
     }
 
