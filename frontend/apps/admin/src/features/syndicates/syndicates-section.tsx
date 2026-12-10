@@ -15,7 +15,7 @@ import * as React from "react"
 import { syndicatePath } from "@/features/shell/sections"
 import { CreateSyndicateForm } from "@/features/syndicates/create-syndicate-form"
 import { SyndicateRow } from "@/features/syndicates/syndicate-row"
-import { useLookups } from "@/features/syndicates/use-lookups"
+import { useLookups } from "@/features/lookups/use-lookups"
 import { useRouter } from "@/i18n/navigation"
 import { syndicatesApi } from "@/lib/api"
 

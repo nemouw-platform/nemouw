@@ -35,10 +35,6 @@
       "searchLabel": "ابحث بالاسم أو اسم المستخدم أو رقم العضوية",
       "searchPlaceholder": "الاسم أو اسم المستخدم أو رقم العضوية",
       "noMatch": "لا أحد هنا يطابق «{search}».",
-      "pages": "الصفحات",
-      "previous": "السابقة",
-      "next": "التالية",
-      "pageOf": "الصفحة {page} من {pages}",
       "noCredentialsWaiting": "لا مستندات بانتظار المراجعة"
     },
     "specialist": {
@@ -176,5 +172,11 @@
     "save": "حفظ",
     "saving": "جارٍ الحفظ…",
     "saved": "تم الحفظ"
+  },
+  "Pager": {
+    "pages": "الصفحات",
+    "previous": "السابقة",
+    "next": "التالية",
+    "pageOf": "الصفحة {page} من {pages}"
   }
 }

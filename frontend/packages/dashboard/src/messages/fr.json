@@ -35,10 +35,6 @@
       "searchLabel": "Chercher par nom, nom d'utilisateur ou n° de membre",
       "searchPlaceholder": "Nom, utilisateur ou n° de membre",
       "noMatch": "Personne ici ne correspond à « {search} ».",
-      "pages": "Pages",
-      "previous": "Précédente",
-      "next": "Suivante",
-      "pageOf": "Page {page} sur {pages}",
       "noCredentialsWaiting": "Aucun justificatif en attente"
     },
     "specialist": {
@@ -176,5 +172,11 @@
     "save": "Enregistrer",
     "saving": "Enregistrement…",
     "saved": "Enregistré"
+  },
+  "Pager": {
+    "pages": "Pages",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "pageOf": "Page {page} sur {pages}"
   }
 }

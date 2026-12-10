@@ -64,3 +64,16 @@ export async function logInSeeded(page: Page, email: string, home: RegExp) {
   await logIn(page, email)
   await expect(page).toHaveURL(home)
 }
+
+/**
+ * Accepts the invite last emailed to `email` (a syndicate's staff, an
+ * admin) through the API: sets PASSWORD, which activates the account
+ */
+export async function acceptInvite(page: Page, email: string) {
+  const token = await readResetToken(email)
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"
+  const response = await page.request.post(`${apiUrl}/v1/auth/password/reset`, {
+    data: { token, new_password: PASSWORD },
+  })
+  expect(response.ok(), await response.text()).toBe(true)
+}

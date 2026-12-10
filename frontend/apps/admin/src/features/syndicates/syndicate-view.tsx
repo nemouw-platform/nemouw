@@ -1,73 +1,49 @@
 "use client"
 
-import { isApiError, type SyndicateResponse } from "@workspace/api"
-import { generalErrorMessage } from "@workspace/auth/forms"
-import { BackLink, LoadError } from "@workspace/dashboard/components"
+import type { SyndicateResponse } from "@workspace/api"
+import { RecordPage } from "@workspace/dashboard/components"
 import { StaffManager } from "@workspace/dashboard/staff"
 import { SyndicateDetailsForm } from "@workspace/dashboard/syndicate-details"
 import { buttonVariants } from "@workspace/ui/components/button"
-import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { PageHeader } from "@workspace/ui/components/page-header"
-import { Skeleton } from "@workspace/ui/components/skeleton"
-import { useLoad } from "@workspace/ui/hooks/use-load"
 import { UserRoundCheckIcon } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
-import * as React from "react"
 
+import { useLookups } from "@/features/lookups/use-lookups"
 import {
   ADMIN_SECTIONS,
   syndicateSpecialistsPath,
 } from "@/features/shell/sections"
-import { useLookups } from "@/features/syndicates/use-lookups"
 import { Link } from "@/i18n/navigation"
 import { syndicatesApi } from "@/lib/api"
 
 /** /syndicates/view?id=…: a syndicate's details and its staff */
 export function SyndicateView() {
   const t = useTranslations("Syndicates.view")
-  const id = useSearchParams().get("id")
 
   return (
-    <div className="flex flex-col gap-6">
-      <BackLink href={ADMIN_SECTIONS.syndicates.href} label={t("back")} />
-      {id ? (
-        <SyndicatePage key={id} syndicateId={id} />
-      ) : (
-        <FormAlert>{t("notFound")}</FormAlert>
+    <RecordPage
+      back={{ href: ADMIN_SECTIONS.syndicates.href, label: t("back") }}
+      notFound={t("notFound")}
+      load={(id, signal) => syndicatesApi.get(id, { signal })}
+    >
+      {(syndicate, replace) => (
+        <SyndicatePage syndicate={syndicate} onSaved={replace} />
       )}
-    </div>
+    </RecordPage>
   )
 }
 
-function SyndicatePage({ syndicateId }: { syndicateId: string }) {
+function SyndicatePage({
+  syndicate,
+  onSaved,
+}: {
+  syndicate: SyndicateResponse
+  onSaved: (syndicate: SyndicateResponse) => void
+}) {
   const t = useTranslations("Syndicates.view")
-  const tFormErrors = useTranslations("Form.errors")
   const lookups = useLookups()
-  const load = useLoad((signal) => syndicatesApi.get(syndicateId, { signal }))
-  // What a save returned, over what was loaded
-  const [saved, setSaved] = React.useState<SyndicateResponse>()
-  const syndicate = saved ?? load.data
-
-  if (load.failed) {
-    return isApiError(load.error) && load.error.status === 404 ? (
-      <FormAlert>{t("notFound")}</FormAlert>
-    ) : (
-      <LoadError
-        message={generalErrorMessage(load.error, tFormErrors)}
-        onRetry={load.retry}
-      />
-    )
-  }
-  if (!syndicate) {
-    return (
-      <div className="flex flex-col gap-6" aria-busy>
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-64 w-full rounded-xl" />
-      </div>
-    )
-  }
-
+  const syndicateId = syndicate.id ?? ""
   const detail = [
     lookups.specialtyLabel(syndicate.specialty_id),
     lookups.countryName(syndicate.country_id),
@@ -90,7 +66,7 @@ function SyndicatePage({ syndicateId }: { syndicateId: string }) {
           </Link>
         }
       />
-      <SyndicateDetailsForm syndicate={syndicate} canEdit onSaved={setSaved} />
+      <SyndicateDetailsForm syndicate={syndicate} canEdit onSaved={onSaved} />
       <StaffManager
         syndicateId={syndicateId}
         canManage

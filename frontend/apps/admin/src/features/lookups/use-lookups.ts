@@ -9,9 +9,9 @@ import * as React from "react"
 import { countriesApi, specialtiesApi } from "@/lib/api"
 
 /**
- * Every specialty and country, retired ones too (a syndicate may still use
- * one), loaded once: the names on syndicates (theirs are only ids) and the
- * choices for a new one. Until they load, names are blank.
+ * Every specialty and country, retired ones too (a record may still use
+ * one), loaded once: the names on syndicates and accounts (theirs are only
+ * ids) and the choices of their forms. Until they load, names are blank.
  */
 export function useLookups() {
   const locale = useLocale()

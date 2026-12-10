@@ -1,9 +1,10 @@
 "use client"
 
 import type { SpecialistManagementRow } from "@workspace/api"
-import { Badge } from "@workspace/ui/components/badge"
-import { StatusBadge } from "@workspace/ui/components/status-badge"
-import { BanIcon } from "lucide-react"
+import {
+  AccountStatusBadge,
+  StatusBadge,
+} from "@workspace/ui/components/status-badge"
 import { useTranslations } from "next-intl"
 
 import { LinkRow } from "../components/link-row"
@@ -41,10 +42,9 @@ export function QueueRow({
         <span className="flex min-w-0 flex-col gap-1.5 sm:ms-auto sm:max-w-1/2 sm:shrink-0 sm:items-end">
           <span className="flex flex-wrap gap-1.5 sm:justify-end">
             {row.user_status === "suspended" && (
-              <Badge variant="destructive">
-                <BanIcon data-icon="inline-start" />
+              <AccountStatusBadge status="suspended">
                 {tStatus("suspended")}
-              </Badge>
+              </AccountStatusBadge>
             )}
             <StatusBadge status={status}>{tStatus(status)}</StatusBadge>
           </span>
