@@ -1,14 +1,38 @@
 {
   "Metadata": {
     "title": "Nemouw Admin",
-    "description": "Staff dashboard for credential review and moderation."
+    "description": "The staff dashboard for Nemouw: syndicates, specialists, accounts and the lists patients search by."
   },
-  "Common": {
-    "toggleTheme": "Toggle theme",
-    "language": "Language"
+  "Auth": {
+    "brand": {
+      "headline": "Keep Nemouw <em>trustworthy</em>.",
+      "description": "The admin dashboard is where Nemouw staff look after the platform patients rely on.",
+      "duties": {
+        "verify": "Set up syndicates and their owners, so only verified specialists reach patients.",
+        "accounts": "Invite admins, manage user accounts, and suspend those that break the rules.",
+        "lists": "Keep specialties, conditions and countries up to date."
+      }
+    }
   },
-  "Dashboard": {
-    "tagline": "Staff dashboard: credential review and moderation."
+  "Login": {
+    "metaTitle": "Log in",
+    "title": "Log in to Nemouw Admin",
+    "description": "For Nemouw staff. Use the email you were invited with.",
+    "errors": {
+      "notAllowed": "Only Nemouw admins can sign in here. Specialists and syndicate staff log in on the main site."
+    }
+  },
+  "ForgotPassword": {
+    "metaTitle": "Reset your password",
+    "description": "Enter the email you were invited with. We'll send you a link to choose a new password."
+  },
+  "ResetPassword": {
+    "metaTitle": "Choose a new password"
+  },
+  "Home": {
+    "metaTitle": "Home",
+    "title": "Welcome to Nemouw Admin",
+    "description": "You're signed in. The admin tools (admins, users, specialists, syndicates and the lists patients search by) will appear here."
   },
   "NotFound": {
     "title": "Page not found",
