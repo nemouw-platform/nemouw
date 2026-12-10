@@ -612,7 +612,7 @@
     "queue": {
       "metaTitle": "Vérifications",
       "title": "Vérifications",
-      "description": "Les spécialistes qui ont choisi {syndicate}, avec les justificatifs qu'ils vous ont envoyés. Comparez chacun avec votre registre.",
+      "description": "Les spécialistes qui ont choisi {syndicate}. Ouvrez-en un pour comparer ses informations et ses justificatifs avec votre registre.",
       "filters": "Afficher",
       "filter": {
         "toReview": "À vérifier",
@@ -621,13 +621,20 @@
         "all": "Tous"
       },
       "empty": {
-        "toReview": "Rien à vérifier. Les nouveaux spécialistes apparaissent ici dès qu'ils envoient un justificatif.",
+        "toReview": "Rien à vérifier. Les nouveaux spécialistes apparaissent ici dès qu'ils choisissent votre syndicat.",
         "verified": "Vous n'avez encore vérifié personne.",
         "rejected": "Vous n'avez refusé personne.",
-        "all": "Aucun spécialiste n'a encore envoyé de justificatif à votre syndicat."
+        "all": "Aucun spécialiste n'a encore choisi votre syndicat."
       },
       "pendingCredentials": "{count, plural, one {# justificatif à vérifier} other {# justificatifs à vérifier}}",
-      "credentialsReviewed": "Justificatifs vérifiés"
+      "searchLabel": "Chercher par nom d'utilisateur",
+      "searchPlaceholder": "Chercher par nom d'utilisateur",
+      "noMatch": "Aucun nom d'utilisateur ne correspond à « {search} ».",
+      "pages": "Pages",
+      "previous": "Précédente",
+      "next": "Suivante",
+      "pageOf": "Page {page} sur {pages}",
+      "noCredentialsWaiting": "Aucun justificatif en attente"
     },
     "specialist": {
       "metaTitle": "Vérifier un spécialiste",

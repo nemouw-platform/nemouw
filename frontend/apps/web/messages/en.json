@@ -612,7 +612,7 @@
     "queue": {
       "metaTitle": "Reviews",
       "title": "Reviews",
-      "description": "Specialists who chose {syndicate}, with the credentials they sent you. Check each one against your register.",
+      "description": "Specialists who chose {syndicate}. Open one to check their details and credentials against your register.",
       "filters": "Show",
       "filter": {
         "toReview": "To review",
@@ -621,13 +621,20 @@
         "all": "All"
       },
       "empty": {
-        "toReview": "Nothing to review. New specialists show here once they send a credential.",
+        "toReview": "Nothing to review. New specialists show here as soon as they choose your syndicate.",
         "verified": "You haven't verified anyone yet.",
         "rejected": "You haven't rejected anyone.",
-        "all": "No specialist has sent your syndicate a credential yet."
+        "all": "No specialist has chosen your syndicate yet."
       },
       "pendingCredentials": "{count, plural, one {# credential to review} other {# credentials to review}}",
-      "credentialsReviewed": "Credentials reviewed"
+      "searchLabel": "Search by username",
+      "searchPlaceholder": "Search by username",
+      "noMatch": "No username here matches “{search}”.",
+      "pages": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}",
+      "noCredentialsWaiting": "No credentials waiting"
     },
     "specialist": {
       "metaTitle": "Review a specialist",

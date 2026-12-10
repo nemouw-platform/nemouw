@@ -75,3 +75,7 @@ export type PublicCredential = Schemas["PublicCredential"]
 /** One specialist in search results, with the one location that matched */
 export type SpecialistSearchResult = Schemas["SpecialistSearchResult"]
 export type SpecialistSearchPage = Schemas["SpecialistSearchPage"]
+/** A specialist as their syndicate's staff (and admins) list them */
+export type SpecialistManagementRow = Schemas["SpecialistManagementRow"]
+export type SpecialistManagementPage = Schemas["SpecialistManagementPage"]
+export type UserStatus = Schemas["UserStatus"]
