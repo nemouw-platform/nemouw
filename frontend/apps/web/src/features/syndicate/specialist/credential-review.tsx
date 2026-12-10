@@ -13,13 +13,17 @@ import { reviewsApi } from "@/lib/api"
 /**
  * A credential as its reviewer sees it: the document to check, then
  * Verify or Reject. A decision can be changed later, e.g. a verified
- * licence that turns out to be revoked.
+ * licence that turns out to be revoked. Neither shows while the
+ * specialist's account is suspended.
  */
 export function CredentialReview({
   credential,
+  reviewable,
   onChange,
 }: {
   credential: CredentialResponse
+  /** False while the specialist cannot be reviewed (a suspended account) */
+  reviewable: boolean
   /** Gets the credential as the backend saved the decision */
   onChange: (credential: CredentialResponse) => void
 }) {
@@ -39,7 +43,7 @@ export function CredentialReview({
           t("rejectedBecause", { reason: credential.rejection_reason }))
       }
     >
-      {status !== "rejected" && (
+      {reviewable && status !== "rejected" && (
         <RejectButton
           label={t("reject")}
           title={t("rejectTitle")}
@@ -52,7 +56,7 @@ export function CredentialReview({
           }
         />
       )}
-      {status !== "verified" && (
+      {reviewable && status !== "verified" && (
         <ActionButton
           size="sm"
           icon={<BadgeCheckIcon data-icon="inline-start" />}

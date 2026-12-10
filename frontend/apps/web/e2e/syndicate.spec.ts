@@ -73,6 +73,10 @@ test.describe("syndicate", () => {
       .getByRole("button", { name: "Suspend" })
       .click()
     await expect(main.getByText(/This account is suspended/)).toBeVisible()
+    // No decisions on a suspended account, the specialist's or a credential's
+    await expect(
+      main.getByRole("button", { name: /^(Verify|Reject)/ })
+    ).toHaveCount(0)
     await main.getByRole("button", { name: "Lift suspension" }).click()
     await expect(main.getByText(/This account is suspended/)).toBeHidden()
 
@@ -88,10 +92,14 @@ test.describe("syndicate", () => {
     // The search finds them by username, typed with the @ shown
     await queue.getByRole("tab", { name: "All" }).click()
     await queue
-      .getByRole("searchbox", { name: "Search by username" })
+      .getByRole("searchbox", {
+        name: "Search by name, username or member number",
+      })
       .fill(`@${username}`)
     await queue
-      .getByRole("searchbox", { name: "Search by username" })
+      .getByRole("searchbox", {
+        name: "Search by name, username or member number",
+      })
       .press("Enter")
     await expect(queue.getByRole("listitem")).toHaveCount(1)
     await expect(queue.getByRole("listitem")).toContainText(`@${username}`)

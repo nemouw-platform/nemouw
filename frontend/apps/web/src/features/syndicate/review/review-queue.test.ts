@@ -25,10 +25,13 @@ describe("queueParams", () => {
     ).toBeUndefined()
   })
 
-  it("searches the username as stored: lowercase, without the @", () => {
+  it("searches what was typed, trimmed and without a username's @", () => {
     expect(
       queueParams({ tab: "all", search: "  @Rana.H ", page: 1 }).search
-    ).toBe("rana.h")
+    ).toBe("Rana.H")
+    expect(
+      queueParams({ tab: "all", search: "Rana Haddad", page: 1 }).search
+    ).toBe("Rana Haddad")
     expect(
       queueParams({ tab: "all", search: "   ", page: 1 })
     ).not.toHaveProperty("search")

@@ -15,7 +15,10 @@ import { useSyndicate } from "@/features/syndicate/me/syndicate-provider"
 import { SYNDICATE_SECTIONS } from "@/features/syndicate/sections"
 import { CredentialReview } from "@/features/syndicate/specialist/credential-review"
 import { SpecialistDecision } from "@/features/syndicate/specialist/specialist-decision"
-import { useSpecialistReview } from "@/features/syndicate/specialist/use-specialist-review"
+import {
+  isReviewable,
+  useSpecialistReview,
+} from "@/features/syndicate/specialist/use-specialist-review"
 import { Link } from "@/i18n/navigation"
 import { generalErrorMessage } from "@/lib/forms/api-errors"
 
@@ -101,6 +104,7 @@ function ReviewBody({ specialistId }: { specialistId: string }) {
             renderCard={(credential) => (
               <CredentialReview
                 credential={credential}
+                reviewable={isReviewable(review.specialist)}
                 onChange={load.setCredential}
               />
             )}
