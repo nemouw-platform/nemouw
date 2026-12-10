@@ -43,6 +43,14 @@ class CredentialRepository {
                 .list();
     }
 
+    int countPending(UUID specialistId) {
+        return jdbc.sql("SELECT count(*) FROM specialist_credentials WHERE specialist_id = :id AND verification_status = :status")
+                .param("id", specialistId)
+                .param("status", CredentialVerificationStatus.PENDING.code())
+                .query(Integer.class)
+                .single();
+    }
+
     /** Pending credentials of suspended or deleted owners are excluded. */
     List<CredentialRow> findBySyndicate(UUID syndicateId, CredentialVerificationStatus status) {
         return jdbc.sql(SELECT + """

@@ -54,6 +54,19 @@ class SpecialistRepository {
                 .optional();
     }
 
+    Optional<SpecialistSummaryRow> findSummary(UUID specialistId) {
+        return jdbc.sql("""
+                        SELECT u.first_name, u.last_name, pm.s3_key AS profile_picture_key,
+                               s.verification_status AS verification_status_code
+                        FROM specialists s
+                        JOIN users u ON u.id = s.user_id
+                        LEFT JOIN media pm ON pm.id = s.profile_picture_id
+                        WHERE s.id = :id""")
+                .param("id", specialistId)
+                .query(SpecialistSummaryRow.class)
+                .optional();
+    }
+
     Optional<SpecialistRow> lockById(UUID id) {
         return jdbc.sql(SELECT + "WHERE s.id = :id FOR UPDATE OF s")
                 .param("id", id)

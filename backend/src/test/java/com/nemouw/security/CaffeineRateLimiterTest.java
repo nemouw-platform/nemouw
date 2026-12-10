@@ -26,7 +26,7 @@ class CaffeineRateLimiterTest {
     private CaffeineRateLimiter limiterWithLoginBudget(int requests) {
         var login = new Budget(requests, Duration.ofMinutes(1));
         var other = new Budget(100, Duration.ofMinutes(1));
-        var limits = new RateLimit(100, new Store(1_000, Duration.ofMinutes(15)), login, other, other, other);
+        var limits = new RateLimit(100, new Store(1_000, Duration.ofMinutes(15)), login, other, other, other, other);
         return new CaffeineRateLimiter(limits, clock);
     }
 
