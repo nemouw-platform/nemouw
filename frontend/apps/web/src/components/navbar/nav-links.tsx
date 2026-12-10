@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl"
 
-import { NavList } from "@/components/nav-list"
+import { NavList } from "@workspace/dashboard/components"
 
 /** The site's main sections, in menu order. Paths have no locale */
 const NAV_ITEMS = [

@@ -3,7 +3,7 @@
 import { cn } from "@workspace/ui/lib/utils"
 import type { LucideIcon } from "lucide-react"
 
-import { Link, usePathname } from "@/i18n/navigation"
+import { Link, usePathname } from "@workspace/auth/i18n/navigation"
 
 export interface NavItem {
   /** Path without locale, e.g. "/dashboard/profile" or "/#how-it-works" */

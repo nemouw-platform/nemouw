@@ -1,14 +1,13 @@
 import { SheetFooter } from "@workspace/ui/components/sheet"
 import { Skeleton } from "@workspace/ui/components/skeleton"
-import { useTranslations } from "next-intl"
 
 import {
   LocaleSwitcher,
   SignOutButton,
   ThemeButton,
 } from "@workspace/auth/shell"
-import { MobileMenu } from "@/components/navbar"
-import { SiteHeader } from "@/components/site-header"
+import { MobileMenu } from "./mobile-menu"
+import { SiteHeader } from "./site-header"
 
 interface DashboardShellProps {
   /** The area's section links, drawn as a sidebar or in the drawer */
@@ -20,7 +19,8 @@ interface DashboardShellProps {
 }
 
 /**
- * Frame of a signed-in area (the specialist dashboard, the syndicate area):
+ * Frame of a signed-in area (the specialist dashboard, the syndicate area,
+ * the admin app):
  * the top bar with log out, the section links (a sidebar from the lg
  * breakpoint, the burger drawer below it) and the page.
  */
@@ -29,8 +29,6 @@ export function DashboardShell({
   navLabel,
   children,
 }: DashboardShellProps) {
-  const t = useTranslations("Common")
-
   return (
     <div className="min-h-svh bg-background">
       <SiteHeader>

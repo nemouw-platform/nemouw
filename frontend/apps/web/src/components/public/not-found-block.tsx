@@ -2,7 +2,7 @@ import { Suspense } from "react"
 
 import { Navbar } from "@/components/navbar"
 import { Block, Display } from "@/components/public/blocks"
-import { SiteHeader } from "@/components/site-header"
+import { SiteHeader } from "@workspace/dashboard/shell"
 import { Link } from "@/i18n/navigation"
 
 interface NotFoundTexts {

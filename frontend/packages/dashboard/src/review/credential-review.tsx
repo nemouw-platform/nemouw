@@ -5,10 +5,10 @@ import { BadgeCheckIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { ActionButton } from "@/components/action-button"
-import { CredentialCardFrame } from "@/features/specialists/credentials/credential-card"
-import { RejectButton } from "@/features/syndicate/review/reason-form"
-import { reviewsApi } from "@/lib/api"
+import { ActionButton } from "../components/action-button"
+import { CredentialCardFrame } from "../credentials/credential-card-frame"
+import { RejectButton } from "./reason-form"
+import { useReviewConfig } from "./review-config"
 
 /**
  * A credential as its reviewer sees it: the document to check, then
@@ -27,7 +27,8 @@ export function CredentialReview({
   /** Gets the credential as the backend saved the decision */
   onChange: (credential: CredentialResponse) => void
 }) {
-  const t = useTranslations("Syndicate.credential")
+  const t = useTranslations("Review.credential")
+  const { reviews } = useReviewConfig()
   const [error, setError] = React.useState<string | null>(null)
   const id = credential.id ?? ""
   const status = credential.verification_status ?? "pending"
@@ -35,7 +36,7 @@ export function CredentialReview({
   return (
     <CredentialCardFrame
       credential={credential}
-      getDocumentLink={() => reviewsApi.credentialDocument(id)}
+      getDocumentLink={() => reviews.credentialDocument(id)}
       notice={
         error ??
         (status === "rejected" &&
@@ -52,7 +53,7 @@ export function CredentialReview({
           })}
           submitLabel={t("rejectSubmit")}
           onSubmit={async (reason, signal) =>
-            onChange(await reviewsApi.rejectCredential(id, reason, { signal }))
+            onChange(await reviews.rejectCredential(id, reason, { signal }))
           }
         />
       )}
@@ -61,7 +62,7 @@ export function CredentialReview({
           size="sm"
           icon={<BadgeCheckIcon data-icon="inline-start" />}
           onFailure={setError}
-          onAction={async () => onChange(await reviewsApi.verifyCredential(id))}
+          onAction={async () => onChange(await reviews.verifyCredential(id))}
         >
           {t("verify")}
         </ActionButton>

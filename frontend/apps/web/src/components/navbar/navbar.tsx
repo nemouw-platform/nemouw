@@ -3,9 +3,9 @@ import { useTranslations } from "next-intl"
 
 import { LocaleSwitcher, ThemeButton } from "@workspace/auth/shell"
 import { AccountLinks } from "@/components/navbar/account-links"
-import { MobileMenu } from "@/components/navbar/mobile-menu"
+import { MobileMenu } from "@workspace/dashboard/shell"
 import { NavLinks } from "@/components/navbar/nav-links"
-import { SiteHeader } from "@/components/site-header"
+import { SiteHeader } from "@workspace/dashboard/shell"
 
 /**
  * The public site's top bar, pinned while the page scrolls. From the xl

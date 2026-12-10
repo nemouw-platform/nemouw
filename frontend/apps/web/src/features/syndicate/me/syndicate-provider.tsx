@@ -7,7 +7,7 @@ import { Building2Icon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { LoadError } from "@/components/load-error"
+import { LoadError } from "@workspace/dashboard/components"
 import { findMemberships } from "@/features/syndicate/me/load-memberships"
 import { syndicatesApi } from "@/lib/api"
 import { generalErrorMessage } from "@workspace/auth/forms"

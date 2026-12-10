@@ -23,10 +23,10 @@ import {
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import { ConfirmButton } from "@/components/confirm-button"
+import { ConfirmButton } from "@workspace/dashboard/components"
 import { FormAlert } from "@workspace/ui/components/form/form-alert"
 import { formatPhone } from "@/components/form/phone-input/phone"
-import { CardHeading } from "@/features/dashboard/card-heading"
+import { CardHeading } from "@workspace/ui/components/card-heading"
 import {
   byDay,
   WEEK_DAYS,

@@ -3,7 +3,7 @@
 import { Dialog, DialogContent } from "@workspace/ui/components/dialog"
 import { useTranslations } from "next-intl"
 
-import { FormFrame } from "@/features/dashboard/form-card"
+import { FormFrame } from "@workspace/ui/components/form/form-card"
 
 interface FormDialogProps {
   open: boolean

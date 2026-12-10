@@ -11,14 +11,14 @@ import { FormTextField } from "@workspace/ui/components/form/form-field"
 import { SelectControl } from "@workspace/ui/components/form/select-control"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { FileUpload, type StoredFile } from "@/components/upload"
-import { FormCard } from "@/features/dashboard/form-card"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   CREDENTIAL_TYPES,
   createCredentialSchema,
   toCredentialValues,
   type CredentialValues,
 } from "@/features/specialists/credentials/credential-schema"
-import { useDocumentLink } from "@/features/specialists/credentials/use-credentials"
+import { useDocumentLink } from "@workspace/dashboard/credentials"
 import {
   DOCUMENT_RULES,
   useSaveCredential,
@@ -39,7 +39,7 @@ export function CredentialForm({
   onCancel,
 }: CredentialFormProps) {
   const t = useTranslations("Credentials.form")
-  const tTypes = useTranslations("Credentials.types")
+  const tTypes = useTranslations("CredentialCard.types")
   const tFormErrors = useTranslations("Form.errors")
   const schema = React.useMemo(
     () =>

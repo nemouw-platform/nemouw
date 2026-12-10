@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form"
 
 import { FormTextField } from "@workspace/ui/components/form/form-field"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   createInviteSchema,
   createTitleSchema,

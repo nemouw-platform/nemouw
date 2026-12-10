@@ -5,7 +5,7 @@ import { Skeleton } from "@workspace/ui/components/skeleton"
 import { StethoscopeIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-import { LoadError } from "@/components/load-error"
+import { LoadError } from "@workspace/dashboard/components"
 import { PageHeader } from "@workspace/ui/components/page-header"
 import { ConditionsForm } from "@/features/specialists/conditions/conditions-form"
 import {

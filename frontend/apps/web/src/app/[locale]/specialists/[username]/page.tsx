@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
 import { Navbar } from "@/components/navbar"
-import { SiteHeader } from "@/components/site-header"
+import { SiteHeader } from "@workspace/dashboard/shell"
 import { readUsername } from "@/features/discovery/profile/profile"
 import { ProfileSkeleton } from "@/features/discovery/profile/profile-skeleton"
 import {

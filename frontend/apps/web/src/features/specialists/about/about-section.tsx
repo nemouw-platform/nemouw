@@ -10,7 +10,7 @@ import {
 } from "@workspace/ui/components/tabs"
 import { useLocale, useTranslations } from "next-intl"
 
-import { LoadError } from "@/components/load-error"
+import { LoadError } from "@workspace/dashboard/components"
 import { AboutForm } from "@/features/specialists/about/about-form"
 import { hasBio } from "@/features/specialists/about/about-schema"
 import { useProfileContent } from "@/features/specialists/about/use-profile-content"

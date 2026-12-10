@@ -1,4 +1,9 @@
 // One file per backend area (auth, specialists, ...), each a factory taking an ApiClient
+export {
+  createAdminApi,
+  type AdminApi,
+  type AdminSpecialistListParams,
+} from "./admin"
 export { createAuthApi, type AuthApi } from "./auth"
 export { createConditionsApi, type ConditionsApi } from "./conditions"
 export { createCountriesApi, type CountriesApi } from "./countries"
@@ -20,4 +25,5 @@ export {
   type SpecialistListParams,
   type SyndicatesApi,
 } from "./syndicates"
+export { withQuery, type QueryParams } from "./query"
 export type { CallOptions } from "./types"
