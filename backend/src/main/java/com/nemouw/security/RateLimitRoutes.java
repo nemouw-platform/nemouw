@@ -27,7 +27,8 @@ class RateLimitRoutes {
                 route(path, HttpMethod.POST, "/auth/signup", RateLimitPolicy.CODE_SEND),
                 route(path, HttpMethod.POST, "/auth/resend-otp", RateLimitPolicy.CODE_SEND),
                 route(path, HttpMethod.POST, "/auth/password/forgot", RateLimitPolicy.CODE_SEND),
-                route(path, HttpMethod.GET, "/specialists", RateLimitPolicy.SEARCH));
+                route(path, HttpMethod.GET, "/specialists", RateLimitPolicy.SEARCH),
+                route(path, HttpMethod.POST, "/specialists/*/events", RateLimitPolicy.EVENTS));
     }
 
     List<RateLimitPolicy> policiesFor(HttpServletRequest request) {

@@ -22,7 +22,7 @@ class AppPropertiesTest {
     private static AppProperties withSecrets(String jwtSecret, String otpHashSecret) {
         AppProperties base = props();
         return new AppProperties(
-                new AppProperties.Security(jwtSecret, otpHashSecret, true, false,
+                new AppProperties.Security(jwtSecret, otpHashSecret, ANALYTICS_SECRET, true, false,
                         900, 90),
                 base.cors(), base.rateLimit(), base.mail());
     }
@@ -56,6 +56,12 @@ class AppPropertiesTest {
         AppProperties properties = withSecrets(JWT_SECRET, "b".repeat(31));
 
         assertThat(violatedPaths(properties)).containsExactly("security.otpHashSecret");
+    }
+
+    @Test
+    void rejectsAnAnalyticsHashSecretOf31Characters() {
+        assertThat(violatedPaths(propsWithAnalyticsSecret("c".repeat(31))))
+                .containsExactly("security.analyticsHashSecret");
     }
 
     @ParameterizedTest

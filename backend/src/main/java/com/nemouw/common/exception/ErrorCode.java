@@ -52,6 +52,7 @@ public enum ErrorCode {
 
     // 413
     FILE_TOO_LARGE(413, "The file exceeds the allowed size"),
+    PAYLOAD_TOO_LARGE(413, "The request body exceeds the allowed size"),
 
     // 415
     UNSUPPORTED_FILE_TYPE(415, "File type not allowed"),
