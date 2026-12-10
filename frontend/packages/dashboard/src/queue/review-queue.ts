@@ -1,20 +1,26 @@
-import type { SpecialistListParams } from "@workspace/api"
+import type {
+  SpecialistListParams,
+  SpecialistManagementPage,
+} from "@workspace/api"
 
-/** Specialists per page of the queue */
-export const QUEUE_PAGE_SIZE = 20
+import {
+  PAGE_SIZE,
+  searchParam,
+  type PagedQuery,
+} from "../paged-list/paged-query"
+
+/** Loads one page of specialists: a syndicate's, or every one (admins) */
+export type QueueLoader = (
+  params: SpecialistListParams,
+  signal: AbortSignal
+) => Promise<SpecialistManagementPage>
 
 /** The queue's tabs, in order */
 export const QUEUE_TABS = ["toReview", "verified", "rejected", "all"] as const
 export type QueueTab = (typeof QUEUE_TABS)[number]
 
-/** What one page of the queue asks the backend for */
-export interface QueueQuery {
-  tab: QueueTab
-  /** Part of a name, username or member number; "" for everyone */
-  search: string
-  /** From 1 */
-  page: number
-}
+/** One page of the queue: a tab, a search and the page */
+export type QueueQuery = PagedQuery<QueueTab>
 
 const STATUS_BY_TAB: Record<
   QueueTab,
@@ -34,17 +40,11 @@ export function queueParams({
   search,
   page,
 }: QueueQuery): SpecialistListParams {
-  const words = search.trim()
   return {
     verification_status: STATUS_BY_TAB[tab],
     // The backend ignores case; a username may be typed with the @ shown
-    ...(words && { search: words.replace(/^@/, "") }),
+    ...searchParam(search.trim().replace(/^@/, "")),
     page,
-    page_size: QUEUE_PAGE_SIZE,
+    page_size: PAGE_SIZE,
   }
-}
-
-/** Pages needed for `total` specialists (at least one) */
-export function pageCount(total: number): number {
-  return Math.max(1, Math.ceil(total / QUEUE_PAGE_SIZE))
 }

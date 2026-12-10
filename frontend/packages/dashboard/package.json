@@ -49,6 +49,7 @@
     "./visitor-country": "./src/visitor-country/index.ts",
     "./visitor-country/server": "./src/visitor-country/server.ts",
     "./staff": "./src/staff/index.ts",
-    "./syndicate-details": "./src/syndicate-details/index.ts"
+    "./syndicate-details": "./src/syndicate-details/index.ts",
+    "./paged-list": "./src/paged-list/index.ts"
   }
 }

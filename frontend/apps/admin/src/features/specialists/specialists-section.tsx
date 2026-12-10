@@ -1,12 +1,12 @@
 "use client"
 
 import { SpecialistQueue, type QueueLoader } from "@workspace/dashboard/queue"
+import { FilterSelect } from "@workspace/ui/components/filter-select"
 import { PageHeader } from "@workspace/ui/components/page-header"
 import { useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { SyndicateFilter } from "@/features/specialists/syndicate-filter"
 import { useSyndicates } from "@/features/specialists/use-syndicates"
 import { adminApi } from "@/lib/api"
 
@@ -36,10 +36,15 @@ export function SpecialistsSection() {
         load={load}
         filterKey={syndicateId}
         filters={
-          <SyndicateFilter
-            syndicates={syndicates}
+          <FilterSelect
+            options={syndicates.map((s) => ({
+              value: s.id ?? "",
+              label: s.name ?? "",
+            }))}
             value={syndicateId}
             onChange={setSyndicateId}
+            allLabel={t("allSyndicates")}
+            label={t("syndicateFilter")}
           />
         }
         rowDetail={(row) => nameOf(row.syndicate_id) ?? null}

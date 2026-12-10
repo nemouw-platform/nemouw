@@ -3,13 +3,8 @@
 import type { SyndicateStaffResponse } from "@workspace/api"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
-import {
-  AtSignIcon,
-  CrownIcon,
-  MailIcon,
-  PencilIcon,
-  Trash2Icon,
-} from "lucide-react"
+import { AccountStatusBadge } from "@workspace/ui/components/status-badge"
+import { AtSignIcon, CrownIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { ConfirmButton } from "../components/confirm-button"
@@ -67,10 +62,9 @@ export function StaffCard({
             </Badge>
           )}
           {invited && (
-            <Badge variant="secondary">
-              <MailIcon data-icon="inline-start" />
+            <AccountStatusBadge status="pending">
               {t("invited")}
-            </Badge>
+            </AccountStatusBadge>
           )}
         </div>
         <span className="text-sm break-words text-muted-foreground">

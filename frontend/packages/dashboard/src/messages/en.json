@@ -35,10 +35,6 @@
       "searchLabel": "Search by name, username or member number",
       "searchPlaceholder": "Name, username or member no.",
       "noMatch": "No one here matches “{search}”.",
-      "pages": "Pages",
-      "previous": "Previous",
-      "next": "Next",
-      "pageOf": "Page {page} of {pages}",
       "noCredentialsWaiting": "No credentials waiting"
     },
     "specialist": {
@@ -176,5 +172,11 @@
     "save": "Save",
     "saving": "Saving…",
     "saved": "Saved"
+  },
+  "Pager": {
+    "pages": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}"
   }
 }
