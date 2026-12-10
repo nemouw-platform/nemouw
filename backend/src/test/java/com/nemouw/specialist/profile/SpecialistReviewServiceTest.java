@@ -9,6 +9,7 @@ import com.nemouw.specialist.profile.SpecialistDtos.SpecialistRejectionRequest;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistResponse;
 import com.nemouw.user.api.AccountService;
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DuplicateKeyException;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -41,6 +42,15 @@ class SpecialistReviewServiceTest {
 
         verify(specialists).markVerified(SPECIALIST_ID, REVIEWER_ID);
         assertThat(response.verificationStatus()).isEqualTo(ACTIVE);
+    }
+
+    @Test
+    void refusesToVerifyWhenAnotherSpecialistHoldsTheMemberNumber() {
+        when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING)));
+        doThrow(new DuplicateKeyException("uq_specialists_verified_member")).when(specialists)
+                .markVerified(SPECIALIST_ID, REVIEWER_ID);
+
+        assertApiError(() -> service.verify(SPECIALIST_ID, REVIEWER_ID), ErrorCode.MEMBER_NUMBER_TAKEN);
     }
 
     @Test

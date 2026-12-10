@@ -49,12 +49,13 @@ class CredentialRepository {
                     JOIN specialists s ON s.id = c.specialist_id
                     JOIN users u ON u.id = s.user_id
                     WHERE s.syndicate_id = :syndicateId
-                      AND (c.verification_status <> :pending OR u.status = :active)
+                      AND (u.status = :active OR c.verification_status <> :pending)
                       AND (CAST(:status AS text) IS NULL OR c.verification_status = :status)
                     ORDER BY c.created_at, c.id
                     """)
                 .param("syndicateId", syndicateId)
                 .param("active", UserStatus.ACTIVE.code())
+                .param("pending", CredentialVerificationStatus.PENDING.code())
                 .param("status", status == null ? null : status.code())
                 .query(CredentialRow.class)
                 .list();
