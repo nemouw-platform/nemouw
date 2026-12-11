@@ -1,9 +1,6 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
 
-import { logInAsAdmin } from "./support/admin"
-
-/** The page's content (pages visited before stay mounted, hidden) */
-const main = (page: Page) => page.locator("main > div:visible")
+import { logInAsAdmin, main } from "./support/admin"
 
 test.describe("specialists", () => {
   test("every specialist across syndicates, narrowed by syndicate", async ({

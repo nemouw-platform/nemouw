@@ -3,12 +3,9 @@ import { callApi } from "@workspace/e2e/api"
 import { uniqueEmail } from "@workspace/e2e/auth"
 import { readResetToken } from "@workspace/e2e/mailbox"
 
-import { logInAsAdmin } from "./support/admin"
+import { logInAsAdmin, main } from "./support/admin"
 
 const SPEECH = "Lebanese Syndicate of Speech Therapists"
-
-/** The page's content (pages visited before stay mounted, hidden) */
-const main = (page: Page) => page.locator("main > div:visible")
 
 /**
  * A specialty of its own, so the test can set up a syndicate for it (one per

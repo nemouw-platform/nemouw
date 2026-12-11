@@ -3,10 +3,7 @@ import { callApi } from "@workspace/e2e/api"
 import { acceptInvite, uniqueEmail } from "@workspace/e2e/auth"
 import { readResetToken } from "@workspace/e2e/mailbox"
 
-import { ADMIN_EMAIL, logInAsAdmin } from "./support/admin"
-
-/** The page's content (pages visited before stay mounted, hidden) */
-const main = (page: Page) => page.locator("main > div:visible")
+import { ADMIN_EMAIL, logInAsAdmin, main } from "./support/admin"
 
 async function openAdmin(page: Page, email: string) {
   await page.goto("/en/admins")

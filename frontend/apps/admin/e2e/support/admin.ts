@@ -14,3 +14,6 @@ export const HOME = /\/en$/
 export function logInAsAdmin(page: Page) {
   return logInSeeded(page, ADMIN_EMAIL, HOME)
 }
+
+/** The page's content (pages visited before stay mounted, hidden) */
+export const main = (page: Page) => page.locator("main > div:visible")
