@@ -51,6 +51,7 @@
     "./staff": "./src/staff/index.ts",
     "./syndicate-details": "./src/syndicate-details/index.ts",
     "./paged-list": "./src/paged-list/index.ts",
-    "./invite": "./src/invite/index.ts"
+    "./invite": "./src/invite/index.ts",
+    "./crud": "./src/crud/index.ts"
   }
 }

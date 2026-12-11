@@ -2,11 +2,11 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import type { Country, SpecialistLocation } from "@workspace/api"
-import { Checkbox } from "@workspace/ui/components/checkbox"
 import { useTranslations } from "next-intl"
 import * as React from "react"
-import { Controller, useForm, useWatch } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 
+import { FormCheckboxField } from "@workspace/ui/components/form/form-checkbox-field"
 import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
 import { FormTextField } from "@workspace/ui/components/form/form-field"
 import {
@@ -204,18 +204,10 @@ export function LocationForm({
         </p>
       </div>
       {canChoosePrimary && (
-        <Controller
+        <FormCheckboxField
           name="is_primary"
           control={form.control}
-          render={({ field }) => (
-            <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm">
-              <Checkbox
-                checked={field.value}
-                onCheckedChange={(checked) => field.onChange(checked === true)}
-              />
-              {t("makePrimary")}
-            </label>
-          )}
+          label={t("makePrimary")}
         />
       )}
     </FormCard>
