@@ -1,4 +1,5 @@
 import {
+  BookMarkedIcon,
   Building2Icon,
   HomeIcon,
   ShieldCheckIcon,
@@ -13,6 +14,7 @@ export const ADMIN_SECTIONS = {
   specialists: { href: "/specialists", icon: UserRoundCheckIcon },
   users: { href: "/users", icon: UsersIcon },
   admins: { href: "/admins", icon: ShieldCheckIcon },
+  catalog: { href: "/catalog", icon: BookMarkedIcon },
 } as const
 
 export type AdminSection = keyof typeof ADMIN_SECTIONS
@@ -43,3 +45,10 @@ export const userPath = (userId: string) =>
 /** An admin's page: whether they can log in */
 export const adminPath = (userId: string) =>
   withId(`${ADMIN_SECTIONS.admins.href}/view`, userId)
+
+/** The catalog's lists, one page each; specialties on the section's own */
+export const CATALOG_PAGES = {
+  specialties: ADMIN_SECTIONS.catalog.href,
+  conditions: `${ADMIN_SECTIONS.catalog.href}/conditions`,
+  countries: `${ADMIN_SECTIONS.catalog.href}/countries`,
+} as const

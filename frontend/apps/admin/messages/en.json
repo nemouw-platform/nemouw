@@ -35,7 +35,8 @@
     "syndicates": "Syndicates",
     "specialists": "Specialists",
     "users": "Users",
-    "admins": "Admins"
+    "admins": "Admins",
+    "catalog": "Catalog"
   },
   "Home": {
     "metaTitle": "Overview",
@@ -236,6 +237,107 @@
   "Staff": {
     "form": {
       "editDescription": "{name}'s role in the syndicate."
+    }
+  },
+  "Catalog": {
+    "title": "Catalog",
+    "description": "The specialties, conditions and countries people choose from across Nemouw.",
+    "navLabel": "Catalog lists",
+    "tabs": {
+      "specialties": "Specialties",
+      "conditions": "Conditions",
+      "countries": "Countries"
+    },
+    "retired": "Retired",
+    "lookupForm": {
+      "code": "Code",
+      "codeHint": "Lowercase letters, digits and _, starting with a letter. Links and filters use it.",
+      "codeFormat": "Use 2 to 50 lowercase letters, digits or _, starting with a letter",
+      "codeTaken": "Another one already has this code",
+      "name": "Name",
+      "nameHint": "For staff; the public sees the labels.",
+      "labels": "What people see",
+      "labelsHint": "English is required. Without a French or Arabic label, the English one is shown.",
+      "label": "Label in English",
+      "labelFr": "Label in French",
+      "labelAr": "Label in Arabic",
+      "description": "Description",
+      "descriptionPlaceholder": "A short note on what it covers",
+      "active": "In use",
+      "cancel": "Cancel",
+      "create": "Add",
+      "save": "Save changes",
+      "saving": "Saving…"
+    },
+    "specialties": {
+      "metaTitle": "Specialties",
+      "add": "New specialty",
+      "list": "Specialties",
+      "searchLabel": "Search specialties",
+      "searchPlaceholder": "Search by name or code",
+      "empty": "No specialties yet",
+      "noMatch": "No specialty matches “{search}”",
+      "createTitle": "New specialty",
+      "editTitle": "Edit specialty",
+      "formDescription": "Syndicates and specialists are set up under a specialty.",
+      "codePlaceholder": "speech_therapy",
+      "namePlaceholder": "Speech therapy",
+      "labelPlaceholder": "Speech therapist",
+      "labelFrPlaceholder": "Orthophoniste",
+      "labelArPlaceholder": "معالج نطق",
+      "activeHint": "A specialty is never deleted. Turn this off to retire it: no new syndicate or specialist can pick it."
+    },
+    "conditions": {
+      "metaTitle": "Conditions",
+      "add": "New condition",
+      "list": "Conditions",
+      "searchLabel": "Search conditions",
+      "searchPlaceholder": "Search by name or code",
+      "empty": "No conditions yet",
+      "noMatch": "No condition matches “{search}”",
+      "createTitle": "New condition",
+      "editTitle": "Edit condition",
+      "formDescription": "Specialists list the conditions they treat; patients search by them.",
+      "codePlaceholder": "stuttering",
+      "namePlaceholder": "Stuttering",
+      "labelPlaceholder": "Stuttering",
+      "labelFrPlaceholder": "Bégaiement",
+      "labelArPlaceholder": "التأتأة",
+      "activeHint": "Turn this off to stop specialists from adding it. Those who treat it keep it.",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "It is removed for good. A condition specialists treat can't be deleted: turn it off instead.",
+      "inUse": "Specialists treat this condition, so it can't be deleted. Turn it off instead."
+    },
+    "countries": {
+      "metaTitle": "Countries",
+      "add": "New country",
+      "list": "Countries",
+      "searchLabel": "Search countries",
+      "searchPlaceholder": "Search by name, ISO or phone code",
+      "empty": "No countries yet",
+      "noMatch": "No country matches “{search}”",
+      "createTitle": "New country",
+      "editTitle": "Edit country",
+      "formDescription": "Accounts, syndicates and practice locations are in a country.",
+      "name": "Name in English",
+      "namePlaceholder": "Lebanon",
+      "nameHint": "Pages show the name in their own language, from the ISO code.",
+      "iso": "ISO code",
+      "isoPlaceholder": "LB",
+      "isoFormat": "Use the 2-letter ISO code",
+      "isoTaken": "Another country has this ISO code",
+      "currency": "Currency",
+      "currencyPlaceholder": "LBP",
+      "currencyFormat": "Use the 3-letter currency code",
+      "phoneCode": "Phone code",
+      "phoneCodePlaceholder": "+961",
+      "phoneCodeFormat": "Use + then 1 to 4 digits",
+      "region": "Region",
+      "regionPlaceholder": "Middle East",
+      "activeHint": "Turn this off to take it out of service: no one new can pick it.",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "It is removed for good. A country accounts or syndicates use can't be deleted: turn it off instead.",
+      "inUse": "Accounts or syndicates use this country, so it can't be deleted. Turn it off instead."
     }
   }
 }
