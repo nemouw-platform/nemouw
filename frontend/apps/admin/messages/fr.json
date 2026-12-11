@@ -35,7 +35,8 @@
     "syndicates": "Syndicats",
     "specialists": "Spécialistes",
     "users": "Utilisateurs",
-    "admins": "Admins"
+    "admins": "Admins",
+    "catalog": "Catalogue"
   },
   "Home": {
     "metaTitle": "Vue d'ensemble",
@@ -236,6 +237,107 @@
   "Staff": {
     "form": {
       "editDescription": "Le rôle de {name} dans le syndicat."
+    }
+  },
+  "Catalog": {
+    "title": "Catalogue",
+    "description": "Les spécialités, les troubles et les pays parmi lesquels on choisit sur Nemouw.",
+    "navLabel": "Listes du catalogue",
+    "tabs": {
+      "specialties": "Spécialités",
+      "conditions": "Troubles",
+      "countries": "Pays"
+    },
+    "retired": "Retiré",
+    "lookupForm": {
+      "code": "Code",
+      "codeHint": "Lettres minuscules, chiffres et _, en commençant par une lettre. Les liens et les filtres l’utilisent.",
+      "codeFormat": "Utilisez 2 à 50 lettres minuscules, chiffres ou _, en commençant par une lettre",
+      "codeTaken": "Ce code est déjà utilisé",
+      "name": "Nom",
+      "nameHint": "Pour l’équipe ; le public voit les libellés.",
+      "labels": "Ce que le public voit",
+      "labelsHint": "L’anglais est obligatoire. Sans libellé français ou arabe, l’anglais s’affiche.",
+      "label": "Libellé en anglais",
+      "labelFr": "Libellé en français",
+      "labelAr": "Libellé en arabe",
+      "description": "Description",
+      "descriptionPlaceholder": "Une courte note sur ce qu’il couvre",
+      "active": "En service",
+      "cancel": "Annuler",
+      "create": "Ajouter",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "specialties": {
+      "metaTitle": "Spécialités",
+      "add": "Nouvelle spécialité",
+      "list": "Spécialités",
+      "searchLabel": "Rechercher des spécialités",
+      "searchPlaceholder": "Rechercher par nom ou code",
+      "empty": "Aucune spécialité pour l’instant",
+      "noMatch": "Aucune spécialité ne correspond à « {search} »",
+      "createTitle": "Nouvelle spécialité",
+      "editTitle": "Modifier la spécialité",
+      "formDescription": "Les syndicats et les spécialistes sont rattachés à une spécialité.",
+      "codePlaceholder": "speech_therapy",
+      "namePlaceholder": "Speech therapy",
+      "labelPlaceholder": "Speech therapist",
+      "labelFrPlaceholder": "Orthophoniste",
+      "labelArPlaceholder": "معالج نطق",
+      "activeHint": "Une spécialité n’est jamais supprimée. Décochez pour la retirer : aucun nouveau syndicat ni spécialiste ne pourra la choisir."
+    },
+    "conditions": {
+      "metaTitle": "Troubles",
+      "add": "Nouveau trouble",
+      "list": "Troubles",
+      "searchLabel": "Rechercher des troubles",
+      "searchPlaceholder": "Rechercher par nom ou code",
+      "empty": "Aucun trouble pour l’instant",
+      "noMatch": "Aucun trouble ne correspond à « {search} »",
+      "createTitle": "Nouveau trouble",
+      "editTitle": "Modifier le trouble",
+      "formDescription": "Les spécialistes indiquent les troubles qu’ils traitent ; les patients les recherchent ainsi.",
+      "codePlaceholder": "stuttering",
+      "namePlaceholder": "Stuttering",
+      "labelPlaceholder": "Stuttering",
+      "labelFrPlaceholder": "Bégaiement",
+      "labelArPlaceholder": "التأتأة",
+      "activeHint": "Décochez pour que les spécialistes ne puissent plus l’ajouter. Ceux qui le traitent le gardent.",
+      "deleteTitle": "Supprimer {name} ?",
+      "deleteDescription": "Il est supprimé définitivement. Un trouble traité par des spécialistes ne peut pas être supprimé : décochez « En service » à la place.",
+      "inUse": "Des spécialistes traitent ce trouble, il ne peut donc pas être supprimé. Mettez-le hors service à la place."
+    },
+    "countries": {
+      "metaTitle": "Pays",
+      "add": "Nouveau pays",
+      "list": "Pays",
+      "searchLabel": "Rechercher des pays",
+      "searchPlaceholder": "Rechercher par nom, code ISO ou indicatif",
+      "empty": "Aucun pays pour l’instant",
+      "noMatch": "Aucun pays ne correspond à « {search} »",
+      "createTitle": "Nouveau pays",
+      "editTitle": "Modifier le pays",
+      "formDescription": "Les comptes, les syndicats et les lieux d’exercice sont situés dans un pays.",
+      "name": "Nom en anglais",
+      "namePlaceholder": "Lebanon",
+      "nameHint": "Les pages affichent le nom dans leur langue, d’après le code ISO.",
+      "iso": "Code ISO",
+      "isoPlaceholder": "LB",
+      "isoFormat": "Utilisez le code ISO à 2 lettres",
+      "isoTaken": "Un autre pays a ce code ISO",
+      "currency": "Devise",
+      "currencyPlaceholder": "LBP",
+      "currencyFormat": "Utilisez le code de devise à 3 lettres",
+      "phoneCode": "Indicatif",
+      "phoneCodePlaceholder": "+961",
+      "phoneCodeFormat": "Utilisez + puis 1 à 4 chiffres",
+      "region": "Région",
+      "regionPlaceholder": "Middle East",
+      "activeHint": "Décochez pour le mettre hors service : personne de nouveau ne pourra le choisir.",
+      "deleteTitle": "Supprimer {name} ?",
+      "deleteDescription": "Il est supprimé définitivement. Un pays utilisé par des comptes ou des syndicats ne peut pas être supprimé : mettez-le hors service à la place.",
+      "inUse": "Des comptes ou des syndicats utilisent ce pays, il ne peut donc pas être supprimé. Mettez-le hors service à la place."
     }
   }
 }

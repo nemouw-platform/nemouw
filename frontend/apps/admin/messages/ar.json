@@ -35,7 +35,8 @@
     "syndicates": "النقابات",
     "specialists": "الأخصائيون",
     "users": "المستخدمون",
-    "admins": "المسؤولون"
+    "admins": "المسؤولون",
+    "catalog": "الفهرس"
   },
   "Home": {
     "metaTitle": "نظرة عامة",
@@ -236,6 +237,107 @@
   "Staff": {
     "form": {
       "editDescription": "دور {name} في النقابة."
+    }
+  },
+  "Catalog": {
+    "title": "الفهرس",
+    "description": "الاختصاصات والحالات والبلدان التي يختار منها الجميع على نمو.",
+    "navLabel": "قوائم الفهرس",
+    "tabs": {
+      "specialties": "الاختصاصات",
+      "conditions": "الحالات",
+      "countries": "البلدان"
+    },
+    "retired": "متوقف",
+    "lookupForm": {
+      "code": "الرمز",
+      "codeHint": "أحرف لاتينية صغيرة وأرقام و_، ويبدأ بحرف. تستخدمه الروابط وعوامل التصفية.",
+      "codeFormat": "استخدم من 2 إلى 50 حرفًا لاتينيًا صغيرًا أو رقمًا أو _، بدءًا بحرف",
+      "codeTaken": "هذا الرمز مستخدم بالفعل",
+      "name": "الاسم",
+      "nameHint": "للفريق؛ يرى الجمهور التسميات.",
+      "labels": "ما يراه الجمهور",
+      "labelsHint": "الإنجليزية مطلوبة. إن لم توجد تسمية فرنسية أو عربية، تظهر الإنجليزية.",
+      "label": "التسمية بالإنجليزية",
+      "labelFr": "التسمية بالفرنسية",
+      "labelAr": "التسمية بالعربية",
+      "description": "الوصف",
+      "descriptionPlaceholder": "ملاحظة قصيرة عما يشمله",
+      "active": "قيد الاستخدام",
+      "cancel": "إلغاء",
+      "create": "إضافة",
+      "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ…"
+    },
+    "specialties": {
+      "metaTitle": "الاختصاصات",
+      "add": "اختصاص جديد",
+      "list": "الاختصاصات",
+      "searchLabel": "البحث في الاختصاصات",
+      "searchPlaceholder": "ابحث بالاسم أو الرمز",
+      "empty": "لا توجد اختصاصات بعد",
+      "noMatch": "لا يوجد اختصاص يطابق «{search}»",
+      "createTitle": "اختصاص جديد",
+      "editTitle": "تعديل الاختصاص",
+      "formDescription": "تُنشأ النقابات ويُسجَّل الأخصائيون ضمن اختصاص.",
+      "codePlaceholder": "speech_therapy",
+      "namePlaceholder": "Speech therapy",
+      "labelPlaceholder": "Speech therapist",
+      "labelFrPlaceholder": "Orthophoniste",
+      "labelArPlaceholder": "معالج نطق",
+      "activeHint": "لا يُحذف الاختصاص أبدًا. ألغِ التحديد لإيقافه: لن تتمكن نقابة أو أخصائي جديد من اختياره."
+    },
+    "conditions": {
+      "metaTitle": "الحالات",
+      "add": "حالة جديدة",
+      "list": "الحالات",
+      "searchLabel": "البحث في الحالات",
+      "searchPlaceholder": "ابحث بالاسم أو الرمز",
+      "empty": "لا توجد حالات بعد",
+      "noMatch": "لا توجد حالة تطابق «{search}»",
+      "createTitle": "حالة جديدة",
+      "editTitle": "تعديل الحالة",
+      "formDescription": "يذكر الأخصائيون الحالات التي يعالجونها، ويبحث المرضى بها.",
+      "codePlaceholder": "stuttering",
+      "namePlaceholder": "Stuttering",
+      "labelPlaceholder": "Stuttering",
+      "labelFrPlaceholder": "Bégaiement",
+      "labelArPlaceholder": "التأتأة",
+      "activeHint": "ألغِ التحديد كي لا يضيفها الأخصائيون بعد الآن. من يعالجها يحتفظ بها.",
+      "deleteTitle": "حذف {name}؟",
+      "deleteDescription": "ستُحذف نهائيًا. لا يمكن حذف حالة يعالجها أخصائيون: أوقفها بدلًا من ذلك.",
+      "inUse": "يعالج أخصائيون هذه الحالة، لذا لا يمكن حذفها. أوقفها بدلًا من ذلك."
+    },
+    "countries": {
+      "metaTitle": "البلدان",
+      "add": "بلد جديد",
+      "list": "البلدان",
+      "searchLabel": "البحث في البلدان",
+      "searchPlaceholder": "ابحث بالاسم أو رمز ISO أو رمز الهاتف",
+      "empty": "لا توجد بلدان بعد",
+      "noMatch": "لا يوجد بلد يطابق «{search}»",
+      "createTitle": "بلد جديد",
+      "editTitle": "تعديل البلد",
+      "formDescription": "الحسابات والنقابات وأماكن العمل تقع في بلد.",
+      "name": "الاسم بالإنجليزية",
+      "namePlaceholder": "Lebanon",
+      "nameHint": "تعرض الصفحات الاسم بلغتها، انطلاقًا من رمز ISO.",
+      "iso": "رمز ISO",
+      "isoPlaceholder": "LB",
+      "isoFormat": "استخدم رمز ISO المكوّن من حرفين",
+      "isoTaken": "بلد آخر يحمل رمز ISO هذا",
+      "currency": "العملة",
+      "currencyPlaceholder": "LBP",
+      "currencyFormat": "استخدم رمز العملة المكوّن من 3 أحرف",
+      "phoneCode": "رمز الهاتف",
+      "phoneCodePlaceholder": "+961",
+      "phoneCodeFormat": "استخدم + ثم من 1 إلى 4 أرقام",
+      "region": "المنطقة",
+      "regionPlaceholder": "Middle East",
+      "activeHint": "ألغِ التحديد لإيقافه: لن يتمكن أحد جديد من اختياره.",
+      "deleteTitle": "حذف {name}؟",
+      "deleteDescription": "سيُحذف نهائيًا. لا يمكن حذف بلد تستخدمه حسابات أو نقابات: أوقفه بدلًا من ذلك.",
+      "inUse": "تستخدم حسابات أو نقابات هذا البلد، لذا لا يمكن حذفه. أوقفه بدلًا من ذلك."
     }
   }
 }

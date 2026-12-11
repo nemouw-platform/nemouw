@@ -60,8 +60,10 @@ export type CredentialFields = Schemas["CredentialUpdateRequest"]
 export type DocumentAccessResponse = Schemas["DocumentAccessResponse"]
 
 export type Country = Schemas["Country"]
+export type CountryWriteRequest = Schemas["CountryWriteRequest"]
 /** A condition specialists can treat, named in each locale (label, label_fr, label_ar) */
 export type Condition = Schemas["Condition"]
+export type ConditionWriteRequest = Schemas["ConditionWriteRequest"]
 export type SpecialistLocation = Schemas["SpecialistLocation"]
 export type SpecialistLocationWriteRequest =
   Schemas["SpecialistLocationWriteRequest"]
@@ -73,6 +75,7 @@ export type SpecialistAvailabilityWriteRequest =
 
 /** A specialty (speech therapy, ...), named in each locale like a condition */
 export type Specialty = Schemas["Specialty"]
+export type SpecialtyWriteRequest = Schemas["SpecialtyWriteRequest"]
 /** What anyone sees of a verified specialist, in the locale asked for */
 export type SpecialistPublicProfile = Schemas["SpecialistPublicProfile"]
 /** A verified, unexpired credential, with the syndicate that verified it */
