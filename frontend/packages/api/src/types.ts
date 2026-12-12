@@ -81,6 +81,13 @@ export type SpecialistPublicProfile = Schemas["SpecialistPublicProfile"]
 /** What a visitor did on a public profile: opened it, or tapped WhatsApp */
 export type AnalyticsEventType = Schemas["AnalyticsEventType"]
 export type AnalyticsEventRequest = Schemas["AnalyticsEventRequest"]
+/** A specialist's figures over a span of days (views, unique visitors, WhatsApp clicks) */
+export type AnalyticsPeriod = Schemas["AnalyticsPeriod"]
+/** One Beirut calendar day of those figures */
+export type AnalyticsDailyRow = Schemas["AnalyticsDailyRow"]
+export type AnalyticsSummaryResponse = Schemas["AnalyticsSummaryResponse"]
+/** The specialist dashboard's summary: who, verification, last 7 and 30 days */
+export type DashboardResponse = Schemas["DashboardResponse"]
 /** A verified, unexpired credential, with the syndicate that verified it */
 export type PublicCredential = Schemas["PublicCredential"]
 /** One specialist in search results, with the one location that matched */

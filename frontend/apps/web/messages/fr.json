@@ -170,6 +170,7 @@
     "nav": {
       "label": "Tableau de bord",
       "overview": "Aperçu",
+      "statistics": "Statistiques",
       "profile": "Profil",
       "credentials": "Diplômes",
       "locations": "Lieux et horaires",
@@ -624,6 +625,54 @@
       "previous": "Page précédente",
       "next": "Page suivante",
       "page": "Page {page}"
+    }
+  },
+  "Stats": {
+    "metaTitle": "Statistiques",
+    "title": "Statistiques",
+    "description": "Combien de fois les patients ouvrent votre profil et touchent WhatsApp pour vous joindre.",
+    "notPublic": "Les patients pourront trouver votre profil dès que votre syndicat l’aura vérifié. Vos chiffres commencent alors.",
+    "rangeLabel": "Période",
+    "range": "{days} derniers jours",
+    "figures": {
+      "views": {
+        "label": "Vues du profil",
+        "hint": "Nombre d’ouvertures de votre profil"
+      },
+      "visitors": {
+        "label": "Visiteurs uniques",
+        "hint": "Navigateurs différents qui l’ont ouvert"
+      },
+      "clicks": {
+        "label": "Clics WhatsApp",
+        "hint": "Appuis sur votre bouton WhatsApp"
+      },
+      "rate": {
+        "label": "Taux de clic",
+        "hint": "Vues suivies d’un appui sur WhatsApp",
+        "none": "Pas encore de vues"
+      },
+      "recent": "7 derniers jours : {value}"
+    },
+    "charts": {
+      "views": "Vues du profil par jour",
+      "viewsValue": "{count, plural, one {# vue} other {# vues}}",
+      "clicks": "Clics WhatsApp par jour",
+      "clicksValue": "{count, plural, one {# clic} other {# clics}}"
+    },
+    "table": {
+      "show": "Afficher les chiffres de chaque jour",
+      "date": "Jour",
+      "views": "Vues",
+      "visitors": "Visiteurs uniques",
+      "clicks": "Clics WhatsApp"
+    },
+    "estimates": "Ces chiffres sont des estimations tirées de l’activité des navigateurs, pas un nombre de personnes : une personne sur deux appareils compte deux fois. Un appui sur WhatsApp montre un intérêt ; il ne confirme pas que le patient vous a écrit.",
+    "overview": {
+      "title": "30 derniers jours",
+      "description": "Combien de fois les patients ont ouvert votre profil et touché WhatsApp.",
+      "notPublic": "Les patients pourront trouver votre profil dès que votre syndicat l’aura vérifié. Vos chiffres commencent alors.",
+      "open": "Voir les statistiques par jour"
     }
   }
 }
