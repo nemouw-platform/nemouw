@@ -132,13 +132,34 @@ function ColumnsCard<T>({
   columns: readonly DataListColumn<T>[]
 }) {
   return (
+    <FactsCard
+      facts={columns.map((column) => ({
+        id: column.id,
+        label: column.header,
+        value: column.cell(item),
+      }))}
+    />
+  )
+}
+
+/** A card of short facts, each a label over its value, in two columns */
+function FactsCard({
+  facts,
+}: {
+  facts: readonly {
+    id: string
+    label: React.ReactNode
+    value: React.ReactNode
+  }[]
+}) {
+  return (
     <Card>
       <CardContent>
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-          {columns.map((column) => (
-            <div key={column.id} className="flex flex-col gap-0.5">
-              <dt className="text-xs text-muted-foreground">{column.header}</dt>
-              <dd className="text-sm">{column.cell(item)}</dd>
+          {facts.map((fact) => (
+            <div key={fact.id} className="flex flex-col gap-0.5">
+              <dt className="text-xs text-muted-foreground">{fact.label}</dt>
+              <dd className="text-sm">{fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -200,4 +221,4 @@ function EmptyState({
   )
 }
 
-export { DataList, EmptyState }
+export { DataList, EmptyState, FactsCard }

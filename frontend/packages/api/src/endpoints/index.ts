@@ -3,6 +3,7 @@ export {
   createAdminApi,
   type AdminApi,
   type AdminSpecialistListParams,
+  type UserListParams,
 } from "./admin"
 export { createAuthApi, type AuthApi } from "./auth"
 export { createConditionsApi, type ConditionsApi } from "./conditions"

@@ -43,6 +43,10 @@ export type SyndicateUpdateRequest = Schemas["SyndicateUpdateRequest"]
 export type SyndicateStaffResponse = Schemas["SyndicateStaffResponse"]
 export type SyndicateStaffInviteRequest = Schemas["SyndicateStaffInviteRequest"]
 export type UserSummary = Schemas["UserSummary"]
+export type UserDetail = Schemas["UserDetail"]
+export type UserPage = Schemas["UserPage"]
+export type UserUpdateRequest = Schemas["UserUpdateRequest"]
+export type AdminInviteRequest = Schemas["AdminInviteRequest"]
 
 /** A stored public image: its URL changes on every upload */
 export type ImageResponse = Schemas["ImageResponse"]
