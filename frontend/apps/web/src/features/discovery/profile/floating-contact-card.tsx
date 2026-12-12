@@ -5,15 +5,11 @@ import { PhoneIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { PillLink } from "@/components/public/blocks"
 import { SpecialistPhoto } from "@/components/public/specialist-photo"
 import { WhatsappIcon } from "@/components/public/whatsapp-icon"
 import type { Contact } from "@/features/discovery/profile/contact-actions"
-import {
-  HERO_CONTACT_ID,
-  telLink,
-  whatsappLink,
-} from "@/features/discovery/profile/profile"
+import { HERO_CONTACT_ID, telLink } from "@/features/discovery/profile/profile"
+import { WhatsappLink } from "@/features/discovery/profile/whatsapp-link"
 
 interface FloatingContactCardProps {
   contact: Contact
@@ -69,10 +65,8 @@ export function FloatingContactCard({
         </a>
       )}
       {contact.whatsapp && (
-        <PillLink
-          href={whatsappLink(contact.whatsapp)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <WhatsappLink
+          phone={contact.whatsapp}
           tone="whatsapp"
           // Narrow phones: the green logo alone, leaving room for the name
           className="size-10 shrink-0 px-0 min-[400px]:w-auto min-[400px]:px-4 sm:h-11 sm:px-5"
@@ -81,7 +75,7 @@ export function FloatingContactCard({
           <span className="sr-only min-[400px]:not-sr-only">
             {t("whatsappShort")}
           </span>
-        </PillLink>
+        </WhatsappLink>
       )}
     </aside>
   )
