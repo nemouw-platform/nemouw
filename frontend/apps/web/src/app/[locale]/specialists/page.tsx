@@ -3,8 +3,7 @@ import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 
-import { Navbar } from "@/components/navbar"
-import { SiteHeader } from "@workspace/dashboard/shell"
+import { PublicPage } from "@/components/public/public-page"
 import { readFilters } from "@/features/discovery/search/search-params"
 import { SearchSkeleton } from "@/features/discovery/search/search-skeleton"
 import { SearchView } from "@/features/discovery/search/search-view"
@@ -19,16 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
 /** /specialists: find a verified specialist */
 export default function SearchPage({ params, searchParams }: Props) {
   return (
-    <>
-      <Suspense fallback={<SiteHeader>{null}</SiteHeader>}>
-        <Navbar />
+    <PublicPage>
+      <Suspense fallback={<SearchSkeleton />}>
+        <Search params={params} searchParams={searchParams} />
       </Suspense>
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-        <Suspense fallback={<SearchSkeleton />}>
-          <Search params={params} searchParams={searchParams} />
-        </Suspense>
-      </main>
-    </>
+    </PublicPage>
   )
 }
 

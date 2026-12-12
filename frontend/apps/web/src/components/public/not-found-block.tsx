@@ -1,8 +1,5 @@
-import { Suspense } from "react"
-
-import { Navbar } from "@/components/navbar"
 import { Block, Display } from "@/components/public/blocks"
-import { SiteHeader } from "@workspace/dashboard/shell"
+import { PublicPage } from "@/components/public/public-page"
 import { Link } from "@/i18n/navigation"
 
 interface NotFoundTexts {
@@ -13,20 +10,14 @@ interface NotFoundTexts {
 }
 
 /**
- * A whole not-found page: the site's bar, then the block. Next shows a
- * not-found file instead of the page, bar included, so each brings its own.
+ * A whole not-found page: the site's bar, the block, the footer. Next shows
+ * a not-found file instead of the page, frame included, so each brings its own.
  */
 export function NotFoundPage(texts: NotFoundTexts) {
   return (
-    <>
-      {/* The bar reads the path, which is only known per request here */}
-      <Suspense fallback={<SiteHeader>{null}</SiteHeader>}>
-        <Navbar />
-      </Suspense>
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-        <NotFoundBlock {...texts} />
-      </main>
-    </>
+    <PublicPage>
+      <NotFoundBlock {...texts} />
+    </PublicPage>
   )
 }
 
