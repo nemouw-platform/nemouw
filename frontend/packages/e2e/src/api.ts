@@ -11,7 +11,7 @@ type Body = { data?: unknown; multipart?: Record<string, unknown> }
  */
 export async function callApi<T = unknown>(
   page: Page,
-  method: "GET" | "POST" | "PUT" | "PATCH",
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   body: Body = {}
 ): Promise<T> {

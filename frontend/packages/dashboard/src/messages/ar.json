@@ -180,5 +180,10 @@
     "previous": "السابقة",
     "next": "التالية",
     "pageOf": "الصفحة {page} من {pages}"
+  },
+  "Crud": {
+    "edit": "تعديل",
+    "delete": "حذف",
+    "cancel": "إلغاء"
   }
 }

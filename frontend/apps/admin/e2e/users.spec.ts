@@ -2,10 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 import { callApi } from "@workspace/e2e/api"
 import { acceptInvite, uniqueEmail } from "@workspace/e2e/auth"
 
-import { ADMIN_EMAIL, logInAsAdmin } from "./support/admin"
-
-/** The page's content (pages visited before stay mounted, hidden) */
-const main = (page: Page) => page.locator("main > div:visible")
+import { ADMIN_EMAIL, logInAsAdmin, main } from "./support/admin"
 
 /**
  * A fresh account to change: a syndicate's staff member, invited through the

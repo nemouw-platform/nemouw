@@ -10,8 +10,11 @@ export function regionName(code: string, locale: string): string | undefined {
     names = new Intl.DisplayNames([locale], { type: "region" })
     byLocale.set(locale, names)
   }
+  const upper = code.toUpperCase()
   try {
-    return names.of(code.toUpperCase())
+    const name = names.of(upper)
+    // An unknown code comes back as itself
+    return name === upper ? undefined : name
   } catch {
     // Not a valid region code
     return undefined

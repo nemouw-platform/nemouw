@@ -2,6 +2,7 @@ import {
   createAdminApi,
   createApiClient,
   createAuthApi,
+  createConditionsApi,
   createCountriesApi,
   createReviewsApi,
   createSpecialtiesApi,
@@ -41,3 +42,5 @@ export const syndicatesApi = createSyndicatesApi(apiClient)
 export const specialtiesApi = createSpecialtiesApi(apiClient)
 
 export const countriesApi = createCountriesApi(apiClient)
+
+export const conditionsApi = createConditionsApi(apiClient)
