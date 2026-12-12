@@ -1,7 +1,7 @@
 import type { Condition } from "@workspace/api"
 
-import { localizedLabel } from "@/lib/localized-label"
-import { includesFolded } from "@/lib/search"
+import { localizedLabel } from "@workspace/i18n"
+import { includesFolded } from "@workspace/ui/lib/search"
 
 /** A condition's name in the page's language, else in English */
 export function conditionLabel(condition: Condition, locale: string): string {

@@ -3,11 +3,6 @@
     "title": "Nemouw",
     "description": "Trouvez des spécialistes paramédicaux vérifiés au Liban."
   },
-  "PhoneInput": {
-    "country": "Pays : {country} (+{code})",
-    "search": "Rechercher un pays",
-    "noResults": "Aucun pays trouvé"
-  },
   "Upload": {
     "choosePhoto": "Ajouter une photo",
     "changePhoto": "Changer la photo",
@@ -506,58 +501,12 @@
       "metaTitle": "Équipe",
       "title": "Équipe",
       "description": "Toutes les personnes qui vérifient les spécialistes pour votre syndicat. Seul le responsable peut inviter ou retirer des membres.",
-      "ownerDescription": "Toutes les personnes qui vérifient les spécialistes pour votre syndicat. Invitez des collègues, changez leur fonction ou retirez-les.",
-      "invite": "Inviter",
-      "you": "(vous)",
-      "owner": "Responsable",
-      "invited": "Invitation envoyée",
-      "edit": "Modifier",
-      "remove": {
-        "action": "Retirer",
-        "title": "Retirer ce membre ?",
-        "description": "{name} perd l'accès immédiatement et son compte est supprimé.",
-        "confirm": "Retirer",
-        "cancel": "Le garder"
-      },
-      "form": {
-        "inviteTitle": "Inviter un membre",
-        "inviteDescription": "Nous lui enverrons un lien pour choisir son mot de passe. Il est valable 24 heures.",
-        "firstName": "Prénom",
-        "firstNamePlaceholder": "Rana",
-        "lastName": "Nom",
-        "lastNamePlaceholder": "Haddad",
-        "email": "E-mail",
-        "emailPlaceholder": "rana@syndicate.org.lb",
-        "emailHint": "L'invitation est envoyée à cette adresse",
-        "emailTaken": "Cette adresse a déjà un compte Nemouw.",
-        "title": "Fonction",
-        "titlePlaceholder": "Secrétaire",
-        "invite": "Envoyer l'invitation",
-        "sending": "Envoi…",
-        "cancel": "Annuler",
-        "editTitle": "Modifier la fonction",
-        "editDescription": "La fonction de {name} dans votre syndicat.",
-        "save": "Enregistrer",
-        "saving": "Enregistrement…"
-      }
+      "ownerDescription": "Toutes les personnes qui vérifient les spécialistes pour votre syndicat. Invitez des collègues, changez leur fonction ou retirez-les."
     },
     "settings": {
       "metaTitle": "Infos du syndicat",
       "title": "Infos du syndicat",
-      "description": "Le nom de votre syndicat et comment le joindre.",
-      "detailsTitle": "Nom et contact",
-      "detailsDescription": "Les spécialistes les voient quand ils choisissent leur syndicat.",
-      "readOnly": "Seul le responsable de votre syndicat peut les modifier.",
-      "name": "Nom",
-      "namePlaceholder": "Syndicat libanais des orthophonistes",
-      "email": "E-mail de contact",
-      "emailPlaceholder": "contact@syndicate.org.lb",
-      "phone": "Téléphone de contact",
-      "phoneFormat": "Saisissez un numéro de téléphone valide",
-      "keepHint": "Laissez vide pour garder l'actuel",
-      "save": "Enregistrer",
-      "saving": "Enregistrement…",
-      "saved": "Enregistré"
+      "description": "Le nom de votre syndicat et comment le joindre."
     }
   },
   "PublicProfile": {

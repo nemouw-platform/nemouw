@@ -1,7 +1,7 @@
 import { getCookieSession } from "@workspace/auth/session/server"
 
 import { SyndicateProvider } from "@/features/syndicate/me/syndicate-provider"
-import { SyndicateReviewConfig } from "@/features/syndicate/review/syndicate-review-config"
+import { SyndicateConfig } from "@/features/syndicate/me/syndicate-config"
 
 /**
  * The syndicate area's data: who is signed in (from the session cookie, on
@@ -19,7 +19,7 @@ export async function SyndicateArea({
   const userId = session?.kind === "session" ? session.userId : null
   return (
     <SyndicateProvider userId={userId} fallback={fallback}>
-      <SyndicateReviewConfig>{children}</SyndicateReviewConfig>
+      <SyndicateConfig>{children}</SyndicateConfig>
     </SyndicateProvider>
   )
 }

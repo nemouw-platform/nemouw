@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test"
 
 import { signUp, uniqueEmail } from "./auth"
-import { callApi } from "./api"
+import { callApi } from "@workspace/e2e/api"
 import { pdfFile } from "./files"
 import { onboard } from "./onboarding"
 import { logInAsOwner } from "./syndicate"

@@ -25,7 +25,7 @@ import * as React from "react"
 
 import { ConfirmButton } from "@workspace/dashboard/components"
 import { FormAlert } from "@workspace/ui/components/form/form-alert"
-import { formatPhone } from "@/components/form/phone-input/phone"
+import { formatPhone } from "@workspace/dashboard/phone"
 import { CardHeading } from "@workspace/ui/components/card-heading"
 import {
   byDay,

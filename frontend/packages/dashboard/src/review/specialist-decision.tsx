@@ -17,7 +17,7 @@ import * as React from "react"
 import { ActionButton } from "../components/action-button"
 import { ConfirmButton } from "../components/confirm-button"
 import { RejectButton } from "./reason-form"
-import { useReviewConfig } from "./review-config"
+import { useDashboardConfig } from "../config"
 import { SpecialistIdentity } from "./specialist-identity"
 import { isReviewable } from "./use-specialist-review"
 
@@ -37,7 +37,7 @@ export function SpecialistDecision({
 }) {
   const t = useTranslations("Review.specialist")
   const tStatus = useTranslations("Review.status")
-  const { reviews } = useReviewConfig()
+  const { reviews } = useDashboardConfig()
   const format = useFormatter()
   const [error, setError] = React.useState<string | null>(null)
   const id = specialist.id ?? ""

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-import { letRateLimitRefill } from "./support/api"
+import { letRateLimitRefill } from "@workspace/e2e/api"
 import { requireSyndicates } from "./support/onboarding"
 import { verifiedSpecialist } from "./support/public-profile"
 

@@ -1,16 +1,29 @@
-import { HomeIcon, UserRoundCheckIcon } from "lucide-react"
+import { Building2Icon, HomeIcon, UserRoundCheckIcon } from "lucide-react"
 
 /** The admin's sections, in menu order. Paths have no locale */
 export const ADMIN_SECTIONS = {
   home: { href: "/", icon: HomeIcon },
+  syndicates: { href: "/syndicates", icon: Building2Icon },
   specialists: { href: "/specialists", icon: UserRoundCheckIcon },
 } as const
 
 export type AdminSection = keyof typeof ADMIN_SECTIONS
 
-/**
- * A specialist's review page. The id rides in the query: a dynamic segment
- * would keep the shell (its nav reads the path) from prerendering
+/*
+ * A record's page carries its id in the query: a dynamic segment would keep
+ * the shell (its nav reads the path) from prerendering
  */
+const withId = (path: string, id: string) =>
+  `${path}?id=${encodeURIComponent(id)}`
+
+/** A specialist's review page */
 export const specialistReviewPath = (specialistId: string) =>
-  `${ADMIN_SECTIONS.specialists.href}/review?id=${encodeURIComponent(specialistId)}`
+  withId(`${ADMIN_SECTIONS.specialists.href}/review`, specialistId)
+
+/** A syndicate's page: its details and staff */
+export const syndicatePath = (syndicateId: string) =>
+  withId(`${ADMIN_SECTIONS.syndicates.href}/view`, syndicateId)
+
+/** Every specialist of one syndicate */
+export const syndicateSpecialistsPath = (syndicateId: string) =>
+  `${ADMIN_SECTIONS.specialists.href}?syndicate=${encodeURIComponent(syndicateId)}`

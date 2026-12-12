@@ -32,6 +32,7 @@
   "Nav": {
     "label": "Admin",
     "home": "Overview",
+    "syndicates": "Syndicates",
     "specialists": "Specialists"
   },
   "Home": {
@@ -42,6 +43,52 @@
       "title": "Specialists to review",
       "count": "{count, plural, =0 {No one is waiting for a decision.} one {# specialist is waiting for a decision.} other {# specialists are waiting for a decision.}}",
       "open": "Open specialists"
+    }
+  },
+  "Syndicates": {
+    "metaTitle": "Syndicates",
+    "title": "Syndicates",
+    "description": "The professional syndicates that verify specialists, one per specialty and country.",
+    "new": "New syndicate",
+    "list": "Syndicates",
+    "searchLabel": "Search syndicates",
+    "searchPlaceholder": "Name, specialty or country",
+    "empty": "No syndicates yet. Set up the first one and its owner.",
+    "noMatch": "No syndicate matches “{search}”.",
+    "create": {
+      "title": "New syndicate",
+      "description": "Set up the syndicate, then its owner. The owner gets an email to choose a password, and can invite the rest of the staff.",
+      "name": "Name",
+      "namePlaceholder": "Lebanese Syndicate of Speech Therapists",
+      "specialty": "Specialty",
+      "specialtyPlaceholder": "Choose a specialty",
+      "country": "Country",
+      "countryPlaceholder": "Choose a country",
+      "contactEmail": "Contact email",
+      "contactEmailPlaceholder": "contact@syndicate.org.lb",
+      "contactPhone": "Contact phone",
+      "phoneFormat": "Enter a valid phone number",
+      "owner": "Owner",
+      "ownerHint": "The person who runs the syndicate on Nemouw. You can hand ownership to another staff member later.",
+      "ownerFirstName": "First name",
+      "ownerFirstNamePlaceholder": "Rana",
+      "ownerLastName": "Last name",
+      "ownerLastNamePlaceholder": "Haddad",
+      "ownerEmail": "Email",
+      "ownerEmailPlaceholder": "rana@syndicate.org.lb",
+      "exists": "This specialty already has a syndicate in this country.",
+      "emailTaken": "This email already has a Nemouw account.",
+      "submit": "Create syndicate",
+      "creating": "Creating…",
+      "cancel": "Cancel"
+    },
+    "view": {
+      "metaTitle": "Syndicate",
+      "back": "All syndicates",
+      "notFound": "We couldn't find this syndicate. Go back to the list and open it from there.",
+      "specialists": "Specialists",
+      "staffTitle": "Staff",
+      "staffDescription": "Who reviews specialists for this syndicate. Fix an invite's email, or hand ownership to someone else."
     }
   },
   "Specialists": {
@@ -82,5 +129,10 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist.",
     "backHome": "Back to home"
+  },
+  "Staff": {
+    "form": {
+      "editDescription": "{name}'s role in the syndicate."
+    }
   }
 }

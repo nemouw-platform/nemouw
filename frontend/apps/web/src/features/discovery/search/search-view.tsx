@@ -21,7 +21,7 @@ import {
   SearchProvider,
 } from "@/features/discovery/search/search-state"
 import { Link } from "@/i18n/navigation"
-import { localizedLabel } from "@/lib/localized-label"
+import { localizedLabel } from "@workspace/i18n"
 
 /** /specialists: the search box, the filters, and a page of results */
 export async function SearchView({

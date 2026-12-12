@@ -4,6 +4,7 @@ import type {
   CredentialStatus,
   SpecialistManagementPage,
   SpecialistVerificationStatus,
+  SyndicateCreateRequest,
   SyndicateResponse,
   SyndicateStaffInviteRequest,
   SyndicateStaffResponse,
@@ -39,6 +40,14 @@ export function createSyndicatesApi(client: ApiClient) {
     /** Public. The list specialists pick from during onboarding. */
     list: (options?: CallOptions) =>
       client.get<SyndicateSummary[]>("/syndicates", options),
+
+    /**
+     * Creates a syndicate and its pending owner, who gets an email with a
+     * link to set a password. Admins. 409 SYNDICATE_EXISTS (one per
+     * specialty and country) or EMAIL_TAKEN (the owner's email).
+     */
+    create: (body: SyndicateCreateRequest, options?: CallOptions) =>
+      client.post<SyndicateResponse>("/syndicates", body, options),
 
     /** Contact details and owner. Staff of this syndicate and admins */
     get: (id: string, options?: CallOptions) =>
@@ -93,6 +102,21 @@ export function createSyndicatesApi(client: ApiClient) {
       client.put<SyndicateStaffResponse>(
         `${staffPath(syndicateId, staffId)}/email`,
         { email },
+        options
+      ),
+
+    /**
+     * Hands ownership to another staff member; the previous owner stays as
+     * staff. Admins. 409 ALREADY_OWNER. Returns the new owner.
+     */
+    changeOwner: (
+      syndicateId: string,
+      staffId: string,
+      options?: CallOptions
+    ) =>
+      client.put<SyndicateStaffResponse>(
+        `/syndicates/${syndicateId}/owner`,
+        { staff_id: staffId },
         options
       ),
 
