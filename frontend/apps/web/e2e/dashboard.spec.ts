@@ -121,11 +121,14 @@ test.describe("specialist dashboard", () => {
     // Ready to type the number
     await expect(page.getByLabel("WhatsApp number")).toBeFocused()
     await expect(country.locator("img")).toHaveAttribute("src", "/flags/LB.svg")
-    expect(
-      await country
-        .locator("img")
-        .evaluate((img: HTMLImageElement) => img.naturalWidth)
-    ).toBeGreaterThan(0)
+    // Loaded, not just requested (the file can take a moment)
+    await expect
+      .poll(() =>
+        country
+          .locator("img")
+          .evaluate((img: HTMLImageElement) => img.naturalWidth)
+      )
+      .toBeGreaterThan(0)
 
     // A pasted international number picks its own country
     await page.getByLabel("WhatsApp number").fill("+33 6 12 34 56 78")
