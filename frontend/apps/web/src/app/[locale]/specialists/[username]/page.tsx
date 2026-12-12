@@ -3,8 +3,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
-import { Navbar } from "@/components/navbar"
-import { SiteHeader } from "@workspace/dashboard/shell"
+import { PublicPage } from "@/components/public/public-page"
 import { readUsername } from "@/features/discovery/profile/profile"
 import { ProfileSkeleton } from "@/features/discovery/profile/profile-skeleton"
 import {
@@ -35,17 +34,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** /specialists/[username]: a verified specialist's public page */
 export default function SpecialistPage({ params }: Props) {
   return (
-    <>
-      {/* The bar reads the path, which is only known per request here */}
-      <Suspense fallback={<SiteHeader>{null}</SiteHeader>}>
-        <Navbar />
+    <PublicPage>
+      <Suspense fallback={<ProfileSkeleton />}>
+        <Profile params={params} />
       </Suspense>
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-        <Suspense fallback={<ProfileSkeleton />}>
-          <Profile params={params} />
-        </Suspense>
-      </main>
-    </>
+    </PublicPage>
   )
 }
 

@@ -35,7 +35,13 @@ export default async function LocaleLayout({
       lang={locale}
       dir={localeDirection(locale)}
       suppressHydrationWarning
-      className={cn("font-sans antialiased", fontClassNames(locale))}
+      // In-page links (a legal page's sections) glide, unless the visitor
+      // asks for less motion; the attribute keeps page changes instant
+      data-scroll-behavior="smooth"
+      className={cn(
+        "font-sans antialiased motion-safe:scroll-smooth",
+        fontClassNames(locale)
+      )}
     >
       <body>
         {/* A thin bar across the top while a link's page loads; the
