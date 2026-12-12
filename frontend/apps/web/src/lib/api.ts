@@ -4,6 +4,7 @@ import {
   createConditionsApi,
   createCountriesApi,
   createCredentialsApi,
+  createDiscoveryApi,
   createLocationsApi,
   createReviewsApi,
   createSpecialistsApi,
@@ -40,6 +41,8 @@ export const conditionsApi = createConditionsApi(apiClient)
 export const countriesApi = createCountriesApi(apiClient)
 
 export const credentialsApi = createCredentialsApi(apiClient)
+
+export const discoveryApi = createDiscoveryApi(apiClient)
 
 export const locationsApi = createLocationsApi(apiClient)
 

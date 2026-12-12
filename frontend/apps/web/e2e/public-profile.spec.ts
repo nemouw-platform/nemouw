@@ -1,8 +1,14 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Request } from "@playwright/test"
 
 import { letRateLimitRefill } from "@workspace/e2e/api"
 import { requireSyndicates } from "./support/onboarding"
 import { verifiedSpecialist } from "./support/public-profile"
+
+/** The analytics event of this kind, sent for this specialist */
+const isEvent = (username: string, type: string) => (request: Request) =>
+  request.method() === "POST" &&
+  request.url().endsWith(`/specialists/${username}/events`) &&
+  request.postDataJSON()?.event_type === type
 
 test.describe("public profile", () => {
   test.beforeEach(async ({ page }) => requireSyndicates(page))
@@ -14,7 +20,13 @@ test.describe("public profile", () => {
     // Anyone can see it: no session needed
     await page.context().clearCookies()
     await letRateLimitRefill(page)
+    // Opening the page counts a view for the specialist's statistics
+    const viewed = page.waitForRequest(isEvent(username, "profile_view"))
     await page.goto(`/en/specialists/${username}`)
+    const view = await viewed
+    const visitor = view.postDataJSON().visitor_id
+    expect(visitor).toMatch(/^[0-9a-f]{32}$/)
+    expect((await view.response())?.status()).toBe(202)
 
     await expect(page).toHaveTitle(
       "Rana Haddad, Speech and language therapist · Nemouw"
@@ -81,6 +93,19 @@ test.describe("public profile", () => {
       "href",
       "tel:+9611345678"
     )
+
+    // A tap on WhatsApp counts too, from the same visitor (the chat itself
+    // is not opened here)
+    await page
+      .context()
+      .route("https://wa.me/**", (route) => route.fulfill({ body: "" }))
+    const tapped = page.waitForRequest(isEvent(username, "whatsapp_click"))
+    const chat = page.waitForEvent("popup")
+    await card.getByRole("link", { name: "WhatsApp", exact: true }).click()
+    const tap = await tapped
+    expect(tap.postDataJSON().visitor_id).toBe(visitor)
+    expect((await tap.response())?.status()).toBe(202)
+    await (await chat).close()
   })
 
   test("an unknown username shows not found, kept out of search engines", async ({
