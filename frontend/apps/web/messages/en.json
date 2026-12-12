@@ -170,6 +170,7 @@
     "nav": {
       "label": "Dashboard",
       "overview": "Overview",
+      "statistics": "Statistics",
       "profile": "Profile",
       "credentials": "Credentials",
       "locations": "Locations & hours",
@@ -624,6 +625,54 @@
       "previous": "Previous page",
       "next": "Next page",
       "page": "Page {page}"
+    }
+  },
+  "Stats": {
+    "metaTitle": "Statistics",
+    "title": "Statistics",
+    "description": "How often patients open your profile and tap WhatsApp to reach you.",
+    "notPublic": "Patients can find your profile once your syndicate verifies it. Your figures start then.",
+    "rangeLabel": "Time span",
+    "range": "Last {days} days",
+    "figures": {
+      "views": {
+        "label": "Profile views",
+        "hint": "Times your profile was opened"
+      },
+      "visitors": {
+        "label": "Unique visitors",
+        "hint": "Different browsers that opened it"
+      },
+      "clicks": {
+        "label": "WhatsApp clicks",
+        "hint": "Taps on your WhatsApp button"
+      },
+      "rate": {
+        "label": "Click rate",
+        "hint": "Views that led to a WhatsApp tap",
+        "none": "No views yet"
+      },
+      "recent": "Last 7 days: {value}"
+    },
+    "charts": {
+      "views": "Profile views per day",
+      "viewsValue": "{count, plural, one {# view} other {# views}}",
+      "clicks": "WhatsApp clicks per day",
+      "clicksValue": "{count, plural, one {# click} other {# clicks}}"
+    },
+    "table": {
+      "show": "Show the figures for each day",
+      "date": "Day",
+      "views": "Views",
+      "visitors": "Unique visitors",
+      "clicks": "WhatsApp clicks"
+    },
+    "estimates": "Figures are estimates from browser activity, not a count of people: one person on two devices counts twice. A WhatsApp tap shows interest; it doesn't confirm the patient wrote to you.",
+    "overview": {
+      "title": "Last 30 days",
+      "description": "How often patients opened your profile and tapped WhatsApp.",
+      "notPublic": "Patients can find your profile once your syndicate verifies it. Your figures start then.",
+      "open": "See daily statistics"
     }
   }
 }
