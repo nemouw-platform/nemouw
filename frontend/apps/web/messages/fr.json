@@ -38,6 +38,19 @@
     "description": "La page que vous recherchez n'existe pas.",
     "backHome": "Retour à l'accueil"
   },
+  "Footer": {
+    "home": "Accueil Nemouw",
+    "tagline": "Trouvez des spécialistes paramédicaux vérifiés au Liban, et contactez-les directement.",
+    "explore": "Explorer",
+    "legal": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "rights": "© Nemouw. Tous droits réservés."
+  },
+  "Legal": {
+    "updated": "Dernière mise à jour : {date}",
+    "contents": "Sur cette page"
+  },
   "Auth": {
     "brand": {
       "headline": "Faites-vous <em>trouver par les patients</em> partout au Liban.",

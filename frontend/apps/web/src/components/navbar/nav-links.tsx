@@ -3,13 +3,7 @@
 import { useTranslations } from "next-intl"
 
 import { NavList } from "@workspace/dashboard/components"
-
-/** The site's main sections, in menu order. Paths have no locale */
-const NAV_ITEMS = [
-  { label: "findSpecialist", href: "/specialists" },
-  { label: "howItWorks", href: "/#how-it-works" },
-  { label: "forSpecialists", href: "/#for-specialists" },
-] as const
+import { NAV_ITEMS } from "@/components/navbar/nav-items"
 
 interface NavLinksProps {
   variant: "bar" | "menu"
