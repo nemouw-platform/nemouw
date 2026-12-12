@@ -74,6 +74,22 @@ export function applyFieldErrors<TValues extends FieldValues>(
   return found.length > 0
 }
 
+/**
+ * Puts the message for a known error code (a 409 such as EMAIL_TAKEN) on
+ * its field, focused, and returns true; false for any other error.
+ * `codes` maps each code the form explains to its field and message.
+ */
+export function applyCodeErrors<TValues extends FieldValues>(
+  form: Pick<UseFormReturn<TValues>, "setError">,
+  error: unknown,
+  codes: Partial<Record<string, { field: Path<TValues>; message: string }>>
+): boolean {
+  const known = isApiError(error) ? codes[error.code] : undefined
+  if (!known) return false
+  form.setError(known.field, { message: known.message }, { shouldFocus: true })
+  return true
+}
+
 /** Message for failures no screen handles itself: offline, throttled, or unexpected */
 export function generalErrorMessage(
   error: unknown,

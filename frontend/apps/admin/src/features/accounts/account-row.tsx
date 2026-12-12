@@ -17,11 +17,14 @@ export function AccountRow({
   href,
   account,
   showRole = true,
+  isYou = false,
 }: {
   href: string
   account: UserSummary
   /** Off where every row has the same role (the admins) */
   showRole?: boolean
+  /** The signed-in admin's own row */
+  isYou?: boolean
 }) {
   const t = useTranslations("Accounts")
   const status = account.user_status ?? "active"
@@ -30,7 +33,14 @@ export function AccountRow({
     <LinkRow href={href}>
       <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="truncate font-medium">{accountName(account)}</span>
+          <span className="truncate font-medium">
+            {accountName(account)}
+            {isYou && (
+              <span className="ms-2 text-xs font-normal text-muted-foreground">
+                {t("you")}
+              </span>
+            )}
+          </span>
           <span className="truncate text-sm text-muted-foreground" dir="ltr">
             {account.email}
           </span>

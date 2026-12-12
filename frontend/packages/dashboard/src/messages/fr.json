@@ -110,6 +110,16 @@
     "search": "Rechercher un pays",
     "noResults": "Aucun pays trouvé"
   },
+  "Invite": {
+    "firstName": "Prénom",
+    "firstNamePlaceholder": "Rana",
+    "lastName": "Nom",
+    "lastNamePlaceholder": "Haddad",
+    "email": "E-mail",
+    "emailPlaceholder": "rana@syndicate.org.lb",
+    "emailHint": "L'invitation est envoyée à cette adresse",
+    "emailTaken": "Cette adresse a déjà un compte Nemouw."
+  },
   "Staff": {
     "invite": "Inviter",
     "you": "(vous)",
@@ -126,14 +136,6 @@
     "form": {
       "inviteTitle": "Inviter un membre",
       "inviteDescription": "Nous lui enverrons un lien pour choisir son mot de passe. Il est valable 24 heures.",
-      "firstName": "Prénom",
-      "firstNamePlaceholder": "Rana",
-      "lastName": "Nom",
-      "lastNamePlaceholder": "Haddad",
-      "email": "E-mail",
-      "emailPlaceholder": "rana@syndicate.org.lb",
-      "emailHint": "L'invitation est envoyée à cette adresse",
-      "emailTaken": "Cette adresse a déjà un compte Nemouw.",
       "title": "Fonction",
       "titlePlaceholder": "Secrétaire",
       "invite": "Envoyer l'invitation",

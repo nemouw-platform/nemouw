@@ -1,17 +1,22 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { isApiError, type SyndicateStaffResponse } from "@workspace/api"
+import type { SyndicateStaffResponse } from "@workspace/api"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 
-import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
+import {
+  applyCodeErrors,
+  applyFieldErrors,
+  useFormRequest,
+} from "@workspace/auth/forms"
 import { FormCard } from "@workspace/ui/components/form/form-card"
 import { FormTextField } from "@workspace/ui/components/form/form-field"
 import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 
 import { useDashboardConfig } from "../config"
+import { InviteeFields, useInviteeLabels } from "../invite/invitee-fields"
 import {
   createEmailSchema,
   createInviteSchema,
@@ -34,19 +39,13 @@ interface StaffFormProps {
  */
 export function InviteForm({ syndicateId, onSaved, onCancel }: StaffFormProps) {
   const t = useTranslations("Staff.form")
+  const tInvite = useTranslations("Invite")
   const tFormErrors = useTranslations("Form.errors")
+  const inviteeLabels = useInviteeLabels()
   const schema = React.useMemo(
     () =>
-      createInviteSchema(
-        {
-          first_name: t("firstName"),
-          last_name: t("lastName"),
-          email: t("email"),
-          title: t("title"),
-        },
-        tFormErrors
-      ),
-    [t, tFormErrors]
+      createInviteSchema({ ...inviteeLabels, title: t("title") }, tFormErrors),
+    [inviteeLabels, t, tFormErrors]
   )
   const form = useForm<InviteValues>({
     resolver: zodResolver(schema),
@@ -62,14 +61,12 @@ export function InviteForm({ syndicateId, onSaved, onCancel }: StaffFormProps) {
     {
       onSuccess: onSaved,
       onError: (error) => {
-        if (isApiError(error) && error.code === "EMAIL_TAKEN") {
-          form.setError(
-            "email",
-            { message: t("emailTaken") },
-            { shouldFocus: true }
-          )
+        if (
+          applyCodeErrors(form, error, {
+            EMAIL_TAKEN: { field: "email", message: tInvite("emailTaken") },
+          })
+        )
           return true
-        }
         return applyFieldErrors(form, error, STAFF_FIELDS, tFormErrors)
       },
     }
@@ -94,36 +91,7 @@ export function InviteForm({ syndicateId, onSaved, onCancel }: StaffFormProps) {
       }
     >
       <div className="grid gap-5 sm:grid-cols-2">
-        <FormTextField
-          id="first_name"
-          required
-          autoComplete="off"
-          label={t("firstName")}
-          placeholder={t("firstNamePlaceholder")}
-          error={errors.first_name}
-          {...form.register("first_name")}
-        />
-        <FormTextField
-          id="last_name"
-          required
-          autoComplete="off"
-          label={t("lastName")}
-          placeholder={t("lastNamePlaceholder")}
-          error={errors.last_name}
-          {...form.register("last_name")}
-        />
-        <FormTextField
-          id="email"
-          type="email"
-          dir="ltr"
-          required
-          autoComplete="off"
-          label={t("email")}
-          placeholder={t("emailPlaceholder")}
-          description={t("emailHint")}
-          error={errors.email}
-          {...form.register("email")}
-        />
+        <InviteeFields form={form} />
         <FormTextField
           id="title"
           required
@@ -212,9 +180,10 @@ export function EmailForm({
   onCancel,
 }: StaffFormProps & { member: SyndicateStaffResponse }) {
   const t = useTranslations("Staff.form")
+  const tInvite = useTranslations("Invite")
   const tFormErrors = useTranslations("Form.errors")
   const schema = React.useMemo(
-    () => createEmailSchema(t("email"), tFormErrors),
+    () => createEmailSchema(tInvite("email"), tFormErrors),
     [t, tFormErrors]
   )
   const form = useForm<{ email: string }>({
@@ -231,22 +200,16 @@ export function EmailForm({
     {
       onSuccess: onSaved,
       onError: (error) => {
-        if (isApiError(error) && error.code === "EMAIL_TAKEN") {
-          form.setError(
-            "email",
-            { message: t("emailTaken") },
-            { shouldFocus: true }
-          )
+        if (
+          applyCodeErrors(form, error, {
+            EMAIL_TAKEN: { field: "email", message: tInvite("emailTaken") },
+            ACCOUNT_ALREADY_ACTIVE: {
+              field: "email",
+              message: t("alreadyActive"),
+            },
+          })
+        )
           return true
-        }
-        if (isApiError(error) && error.code === "ACCOUNT_ALREADY_ACTIVE") {
-          form.setError(
-            "email",
-            { message: t("alreadyActive") },
-            { shouldFocus: true }
-          )
-          return true
-        }
         return applyFieldErrors(form, error, ["email"], tFormErrors)
       },
     }
@@ -275,8 +238,8 @@ export function EmailForm({
         dir="ltr"
         required
         autoComplete="off"
-        label={t("email")}
-        placeholder={t("emailPlaceholder")}
+        label={tInvite("email")}
+        placeholder={tInvite("emailPlaceholder")}
         error={form.formState.errors.email}
         {...form.register("email")}
       />

@@ -2,6 +2,7 @@ import { CLIENT_ERROR_CODES } from "@workspace/api"
 import { describe, expect, it, vi } from "vitest"
 
 import {
+  applyCodeErrors,
   applyFieldErrors,
   generalErrorMessage,
   pickFieldErrors,
@@ -79,5 +80,28 @@ describe("generalErrorMessage", () => {
     [new Error("boom"), "unexpected"],
   ])("maps %s to %s", (error, message) => {
     expect(generalErrorMessage(error, t)).toBe(message)
+  })
+})
+
+describe("applyCodeErrors", () => {
+  const codes = { EMAIL_TAKEN: { field: "email", message: "taken" } } as const
+
+  it("puts a known code's message on its field, focused", () => {
+    const form = { setError: vi.fn() }
+    expect(applyCodeErrors(form, apiError(409, "EMAIL_TAKEN"), codes)).toBe(
+      true
+    )
+    expect(form.setError).toHaveBeenCalledExactlyOnceWith(
+      "email",
+      { message: "taken" },
+      { shouldFocus: true }
+    )
+  })
+
+  it("leaves other errors alone", () => {
+    const form = { setError: vi.fn() }
+    expect(applyCodeErrors(form, apiError(409, "OTHER"), codes)).toBe(false)
+    expect(applyCodeErrors(form, new Error("offline"), codes)).toBe(false)
+    expect(form.setError).not.toHaveBeenCalled()
   })
 })
