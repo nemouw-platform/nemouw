@@ -1,6 +1,8 @@
 import type { ApiClient } from "../client"
 import type {
+  AnalyticsSummaryResponse,
   ApiLocale,
+  DashboardResponse,
   ImageResponse,
   SpecialistOnboardingRequest,
   SpecialistProfileResponse,
@@ -110,6 +112,28 @@ export function createSpecialistsApi(client: ApiClient) {
     /** 204, also when there is none */
     removeCoverImage: (options?: CallOptions) =>
       client.delete<void>("/specialists/me/cover-image", options),
+
+    /** The dashboard's summary: the last 7 and the last 30 days, ending today */
+    dashboard: (options?: CallOptions) =>
+      client.get<DashboardResponse>("/specialists/me/dashboard", options),
+
+    /**
+     * One row per Beirut day from `start_date` (YYYY-MM-DD) to `end_date`,
+     * both included, plus the totals. Defaults: the 30 days ending today, or
+     * from `start_date` until today. At most 366 days, else 422.
+     */
+    analytics: (
+      range: { start_date?: string; end_date?: string } = {},
+      options?: CallOptions
+    ) => {
+      const query = new URLSearchParams(
+        Object.entries(range).filter(([, value]) => value) as [string, string][]
+      ).toString()
+      return client.get<AnalyticsSummaryResponse>(
+        `/specialists/me/analytics${query && `?${query}`}`,
+        options
+      )
+    },
   }
 }
 
