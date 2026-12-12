@@ -1,5 +1,6 @@
 import type { ApiClient } from "../client"
 import type {
+  AnalyticsEventRequest,
   ApiLocale,
   SpecialistPublicProfile,
   SpecialistSearchPage,
@@ -105,6 +106,22 @@ export function createDiscoveryApi(client: ApiClient) {
     profile: (username: string, locale: ApiLocale, options?: CallOptions) =>
       client.get<SpecialistPublicProfile>(
         `/specialists/${encodeURIComponent(username)}?locale=${locale}`,
+        options
+      ),
+
+    /**
+     * Counts a profile view or WhatsApp click (public, 202). The backend
+     * counts one per visitor, kind and day; without `visitor_id` every event
+     * counts and none is a unique visitor. 404 when not discoverable.
+     */
+    recordEvent: (
+      username: string,
+      event: AnalyticsEventRequest,
+      options?: CallOptions
+    ) =>
+      client.post<void>(
+        `/specialists/${encodeURIComponent(username)}/events`,
+        event,
         options
       ),
   }

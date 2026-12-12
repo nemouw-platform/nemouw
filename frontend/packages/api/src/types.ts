@@ -78,6 +78,9 @@ export type Specialty = Schemas["Specialty"]
 export type SpecialtyWriteRequest = Schemas["SpecialtyWriteRequest"]
 /** What anyone sees of a verified specialist, in the locale asked for */
 export type SpecialistPublicProfile = Schemas["SpecialistPublicProfile"]
+/** What a visitor did on a public profile: opened it, or tapped WhatsApp */
+export type AnalyticsEventType = Schemas["AnalyticsEventType"]
+export type AnalyticsEventRequest = Schemas["AnalyticsEventRequest"]
 /** A verified, unexpired credential, with the syndicate that verified it */
 export type PublicCredential = Schemas["PublicCredential"]
 /** One specialist in search results, with the one location that matched */

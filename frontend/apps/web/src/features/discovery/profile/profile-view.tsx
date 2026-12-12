@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import type { Contact } from "@/features/discovery/profile/contact-actions"
 import { loadLookups } from "@/features/discovery/load-lookups"
+import { ProfileEvents } from "@/features/discovery/profile/events/profile-events"
 import { loadPublicProfile } from "@/features/discovery/profile/load-profile"
 import {
   ProfileAbout,
@@ -59,28 +60,33 @@ export async function ProfileView({
   }
 
   return (
-    // Room at the bottom for the floating contact card
-    <div className="flex flex-col gap-4 pb-28 sm:gap-5">
-      <ProfileHero
-        profile={profile}
-        specialty={specialty && localizedLabel(specialty, locale)}
-        contact={contact}
-      />
-      <ProfileFacts profile={profile} />
-      <ProfileAbout profile={profile} conditions={conditions} />
-      <ProfilePlaces
-        locations={locations}
-        availabilities={profile.availabilities ?? []}
-        countries={lookups.countries}
-      />
-      <ProfileCredentials credentials={profile.credentials ?? []} />
-      <FloatingContactCard
-        contact={contact}
-        name={fullName(profile)}
-        photo={profile.profile_picture_url ?? null}
-        price={sessionPrice && t("contact.perSession", { price: sessionPrice })}
-      />
-    </div>
+    // Counts the view and WhatsApp taps for the specialist's statistics
+    <ProfileEvents username={username}>
+      {/* Room at the bottom for the floating contact card */}
+      <div className="flex flex-col gap-4 pb-28 sm:gap-5">
+        <ProfileHero
+          profile={profile}
+          specialty={specialty && localizedLabel(specialty, locale)}
+          contact={contact}
+        />
+        <ProfileFacts profile={profile} />
+        <ProfileAbout profile={profile} conditions={conditions} />
+        <ProfilePlaces
+          locations={locations}
+          availabilities={profile.availabilities ?? []}
+          countries={lookups.countries}
+        />
+        <ProfileCredentials credentials={profile.credentials ?? []} />
+        <FloatingContactCard
+          contact={contact}
+          name={fullName(profile)}
+          photo={profile.profile_picture_url ?? null}
+          price={
+            sessionPrice && t("contact.perSession", { price: sessionPrice })
+          }
+        />
+      </div>
+    </ProfileEvents>
   )
 }
 
