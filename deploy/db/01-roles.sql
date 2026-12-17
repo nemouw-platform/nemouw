@@ -1,0 +1,24 @@
+\set ON_ERROR_STOP on
+\set owner_password `cat /run/secrets/DB_OWNER_PASSWORD`
+\set app_password `cat /run/secrets/DB_PASSWORD`
+
+CREATE ROLE nemouw_owner LOGIN PASSWORD :'owner_password'
+    NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION CONNECTION LIMIT 3;
+CREATE ROLE nemouw_app LOGIN PASSWORD :'app_password'
+    NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION CONNECTION LIMIT 15;
+
+ALTER DATABASE :"DBNAME" OWNER TO nemouw_owner;
+ALTER SCHEMA public OWNER TO nemouw_owner;
+
+REVOKE ALL ON DATABASE :"DBNAME" FROM PUBLIC;
+GRANT CONNECT ON DATABASE :"DBNAME" TO nemouw_app;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO nemouw_app;
+
+ALTER DEFAULT PRIVILEGES FOR ROLE nemouw_owner IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO nemouw_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE nemouw_owner IN SCHEMA public
+    GRANT USAGE, SELECT ON SEQUENCES TO nemouw_app;
+
+ALTER ROLE nemouw_app SET statement_timeout = '60s';
+ALTER ROLE nemouw_app SET idle_in_transaction_session_timeout = '60s';

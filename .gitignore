@@ -1,3 +1,8 @@
+# Production secrets and certificates
+secrets/
+*.pem
+*.key
+
 # Env files
 .env
 .env.*
