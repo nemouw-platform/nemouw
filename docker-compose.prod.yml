@@ -75,7 +75,7 @@ services:
       - >-
         FLYWAY_PASSWORD="$$(cat /run/secrets/DB_OWNER_PASSWORD)"
         flyway -url=jdbc:postgresql://db:5432/nemouw
-        -user=nemouw_owner -connectRetries=10 -skipCheckForUpdate=true migrate
+        -user=nemouw_owner -connectRetries=10 migrate
     secrets:
       - DB_OWNER_PASSWORD
     networks: [data]
