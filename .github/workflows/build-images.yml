@@ -3,6 +3,16 @@ name: Build images
 on:
   push:
     branches: [main]
+    # Only changes that affect what runs in production trigger a build + deploy.
+    # Docs, READMEs and the dev-only docker-compose.yml do not.
+    paths:
+      - backend/**
+      - frontend/**
+      - deploy/**
+      - docker-compose.prod.yml
+      - .github/workflows/build-images.yml
+      - .github/workflows/deploy.yml
+  # Manual run always builds and deploys, regardless of paths
   workflow_dispatch:
 
 permissions:
@@ -11,6 +21,8 @@ permissions:
 
 jobs:
   build:
+    # These images are tagged :latest and go to production, so only build from main
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
