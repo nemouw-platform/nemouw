@@ -3,42 +3,6 @@
     "title": "Nemouw",
     "description": "Find verified allied health specialists in Lebanon."
   },
-  "Common": {
-    "toggleTheme": "Toggle theme",
-    "language": "Language",
-    "retry": "Try again",
-    "signOut": "Log out",
-    "close": "Close"
-  },
-  "Form": {
-    "errors": {
-      "network": "We can't reach Nemouw right now. Check your connection and try again.",
-      "unexpected": "Something went wrong on our side. Please try again.",
-      "tooManyRequests": "Too many attempts. Try again in {seconds, plural, one {# second} other {# seconds}}.",
-      "required": "{field} is required",
-      "tooShort": "Use at least {min} characters",
-      "tooLong": "Use {max} characters or fewer",
-      "incompleteCode": "Enter all {length} digits",
-      "field": {
-        "REQUIRED": "This field is required",
-        "MUST_BE_EMAIL": "Enter an email address like name@example.com",
-        "TOO_SHORT": "This is too short",
-        "TOO_LONG": "This is too long",
-        "TOO_COMMON": "This password is too common",
-        "CONTAINS_PERSONAL_INFO": "Don't include “nemouw” or the part of your email before @",
-        "INVALID_ROLE": "Only specialists can create an account",
-        "INVALID_FORMAT": "Check the format and try again"
-      },
-      "wholeNumber": "Enter a whole number, like 5",
-      "tooLarge": "Enter {max} or less",
-      "amount": "Enter an amount like 40 or 40.50"
-    }
-  },
-  "PhoneInput": {
-    "country": "Country: {country} (+{code})",
-    "search": "Search countries",
-    "noResults": "No country found"
-  },
   "Upload": {
     "choosePhoto": "Upload a photo",
     "changePhoto": "Change photo",
@@ -64,10 +28,7 @@
     "forSpecialists": "For specialists",
     "logIn": "Log in",
     "join": "Join as a specialist",
-    "dashboard": "Dashboard",
-    "menu": "Menu",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "dashboard": "Dashboard"
   },
   "HomePage": {
     "tagline": "Public site for patients and specialists."
@@ -77,13 +38,24 @@
     "description": "The page you are looking for does not exist.",
     "backHome": "Back to home"
   },
+  "Footer": {
+    "home": "Nemouw home",
+    "tagline": "Find verified allied health specialists in Lebanon, and contact them directly.",
+    "explore": "Explore",
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "rights": "© Nemouw. All rights reserved."
+  },
+  "Legal": {
+    "updated": "Last updated {date}",
+    "contents": "On this page"
+  },
   "Auth": {
     "brand": {
       "headline": "Let patients across Lebanon <em>find you</em>.",
       "description": "Nemouw helps patients find verified speech, occupational and psychomotor therapists, special educators and other allied health specialists."
     },
-    "step": "Step {current} of {total}.",
-    "copyright": "© {year} Nemouw",
     "phone": {
       "search": "Speech therapy in Beirut",
       "filterLanguage": "Arabic",
@@ -115,25 +87,7 @@
           "slot": "Thu, 2:00 PM"
         }
       }
-    },
-    "password": {
-      "show": "Show password",
-      "hide": "Hide password",
-      "requirements": "Password requirements",
-      "length": "8 to 64 characters",
-      "personal": "Doesn't include “nemouw” or the part of your email before @",
-      "common": "Not a common password like “password123”",
-      "met": "Done",
-      "notMet": "Not yet"
-    },
-    "fields": {
-      "email": "Email address",
-      "emailPlaceholder": "john.doe@example.com",
-      "password": "Password",
-      "passwordPlaceholder": "Enter your password",
-      "newPasswordPlaceholder": "Create a password"
-    },
-    "spamHint": "Can't find it? Check your spam folder."
+    }
   },
   "Signup": {
     "metaTitle": "Create your specialist account",
@@ -187,48 +141,14 @@
     "metaTitle": "Log in",
     "title": "Log in to Nemouw",
     "description": "Welcome back. Use the email and password you signed up with.",
-    "forgotPassword": "Forgot password?",
-    "submit": "Log in",
-    "submitting": "Logging in…",
     "noAccount": "New to Nemouw?",
-    "createAccount": "Create a specialist account",
-    "errors": {
-      "invalidCredentials": "Invalid email or password.",
-      "resetPassword": "Reset your password",
-      "suspended": "This account has been suspended. If you think this is a mistake, contact Nemouw support.",
-      "notVerified": "Confirm your email to finish creating your account.",
-      "verifyEmail": "Get a code"
-    }
+    "createAccount": "Create a specialist account"
   },
   "ForgotPassword": {
-    "metaTitle": "Reset your password",
-    "title": "Reset your password",
-    "description": "Enter the email you signed up with. We'll send you a link to choose a new password.",
-    "submit": "Send reset link",
-    "submitting": "Sending link…",
-    "sentTitle": "Check your email",
-    "sentDescription": "If an account exists for <strong>{email}</strong>, we sent it a link to reset your password. The link expires in 60 minutes.",
-    "resendPrompt": "Didn't get the email?",
-    "resend": "Send it again",
-    "resending": "Sending…",
-    "resendIn": "Send it again in {time}",
-    "resent": "We sent another link to <strong>{email}</strong>.",
-    "rememberPassword": "Remember your password?",
-    "logIn": "Log in"
+    "metaTitle": "Reset your password"
   },
   "ResetPassword": {
-    "metaTitle": "Choose a new password",
-    "title": "Choose a new password",
-    "description": "You'll use it to log in to Nemouw from now on.",
-    "submit": "Save new password",
-    "submitting": "Saving…",
-    "doneTitle": "Password changed",
-    "doneDescription": "Your new password is set. Log in to continue.",
-    "logIn": "Log in",
-    "errors": {
-      "invalidLink": "This link has expired or was already used.",
-      "requestNewLink": "Request a new link"
-    }
+    "metaTitle": "Choose a new password"
   },
   "Onboarding": {
     "metaTitle": "Set up your profile",
@@ -255,13 +175,15 @@
       "usernameTaken": "This username is taken. Try another.",
       "usernameUnavailable": "This username isn't available. Try another.",
       "memberNumberTaken": "This member number is already registered with this syndicate.",
-      "syndicateLocked": "Your syndicate verified your profile, so your syndicate can't change any more. Contact Nemouw support if it is wrong."
+      "syndicateLocked": "Your syndicate verified your profile, so your syndicate can't change any more. Contact Nemouw support if it is wrong.",
+      "memberNumberLocked": "Your syndicate verified your profile, so your member number can't change any more. Contact Nemouw support if it is wrong."
     }
   },
   "Dashboard": {
     "nav": {
       "label": "Dashboard",
       "overview": "Overview",
+      "statistics": "Statistics",
       "profile": "Profile",
       "credentials": "Credentials",
       "locations": "Locations & hours",
@@ -285,8 +207,8 @@
       },
       "rejected": {
         "label": "Not verified",
-        "description": "Your syndicate couldn't verify your profile, so patients can't find you yet. Check your details and contact your syndicate.",
-        "descriptionWithReason": "Your syndicate couldn't verify your profile: {reason}. Patients can't find you yet. Update your credentials, or contact your syndicate."
+        "description": "Your syndicate couldn't verify your profile, so patients can't find you yet. Check your details and contact your syndicate. Correcting your syndicate or member number in Settings sends your profile for review again.",
+        "descriptionWithReason": "Your syndicate couldn't verify your profile: {reason}. Patients can't find you yet. Update your credentials, or contact your syndicate. Correcting your syndicate or member number in Settings sends your profile for review again."
       }
     },
     "setup": {
@@ -380,7 +302,7 @@
       "languages": "Languages",
       "written": "Has a bio",
       "formTitle": "In {language}",
-      "formDescription": "Shown to patients browsing Nemouw in {language}.",
+      "formDescription": "Shown to patients browsing Nemouw in {language}. Leave every field empty and save to remove this language.",
       "titleLabel": "Professional title",
       "titlePlaceholder": "Speech and language therapist",
       "titleHint": "Shown under your name",
@@ -392,7 +314,8 @@
       "bioCount": "{count} / {max} characters",
       "save": "Save {language} text",
       "saving": "Saving…",
-      "saved": "Saved"
+      "saved": "Saved",
+      "removed": "Removed"
     }
   },
   "Credentials": {
@@ -400,29 +323,13 @@
     "title": "Credentials",
     "description": "Add your degrees, licences and memberships. Your syndicate reviews each one; once they verify you, patients can find you.",
     "add": "Add a credential",
-    "types": {
-      "degree": "Degree",
-      "license": "Licence",
-      "certification": "Certification",
-      "membership": "Membership"
-    },
-    "status": {
-      "pending": "In review",
-      "verified": "Verified",
-      "rejected": "Rejected"
-    },
     "empty": {
       "title": "No credentials yet",
       "description": "Add your degree or licence to send it to your syndicate for review."
     },
     "card": {
-      "number": "No. {number}",
-      "issued": "Issued {date}",
-      "expires": "Expires {date}",
       "rejected": "Your syndicate couldn't verify this credential. Edit it or replace its document to send it for review again.",
       "rejectedBecause": "Your syndicate couldn't verify this credential: {reason}. Edit it or replace its document to send it for review again.",
-      "view": "View document",
-      "viewFailed": "We couldn't open the document. Try again.",
       "edit": "Edit"
     },
     "withdraw": {
@@ -535,7 +442,13 @@
       "cancel": "Cancel",
       "add": "Add location",
       "save": "Save",
-      "saving": "Saving…"
+      "saving": "Saving…",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "latitudePlaceholder": "33.8938",
+      "longitudePlaceholder": "35.5018",
+      "coordinatesHint": "Optional, so patients nearby find you. In Google Maps, right-click your clinic and click the numbers at the top to copy them, then paste here.",
+      "coordinatesPair": "Fill in both latitude and longitude, or neither"
     }
   },
   "Conditions": {
@@ -569,10 +482,210 @@
     "membership": {
       "title": "Syndicate membership",
       "description": "Your syndicate uses these to verify your credentials.",
+      "lockedDescription": "Your syndicate verified you with these details, so they can't change any more. Contact Nemouw support if something is wrong.",
       "locked": "Locked: your syndicate has verified your profile.",
       "save": "Save membership",
       "saving": "Saving…",
       "saved": "Saved"
+    }
+  },
+  "Syndicate": {
+    "nav": {
+      "label": "Syndicate",
+      "review": "Reviews",
+      "staff": "Staff",
+      "settings": "Syndicate details"
+    },
+    "noSyndicate": {
+      "title": "You're not on a syndicate's staff",
+      "description": "This account isn't on any syndicate's staff, so there is nothing to review. Ask your syndicate's owner to invite you again."
+    },
+    "queue": {
+      "metaTitle": "Reviews",
+      "title": "Reviews",
+      "description": "Specialists who chose {syndicate}. Open one to check their details and credentials against your register."
+    },
+    "specialist": {
+      "metaTitle": "Review a specialist",
+      "back": "All reviews",
+      "title": "Review a specialist",
+      "description": "Check their credentials first, then decide on the specialist. Verifying credentials doesn't verify the specialist."
+    },
+    "staff": {
+      "metaTitle": "Staff",
+      "title": "Staff",
+      "description": "Everyone who reviews specialists for your syndicate. Only the owner can invite or remove staff.",
+      "ownerDescription": "Everyone who reviews specialists for your syndicate. Invite colleagues, change their titles, or remove them."
+    },
+    "settings": {
+      "metaTitle": "Syndicate details",
+      "title": "Syndicate details",
+      "description": "Your syndicate's name and how to reach it."
+    }
+  },
+  "PublicProfile": {
+    "metaDescription": "{name}, {specialty}. Verified by their syndicate on Nemouw.",
+    "verified": "Verified specialist",
+    "contact": {
+      "whatsapp": "Message on WhatsApp",
+      "call": "Call",
+      "whatsappShort": "WhatsApp",
+      "perSession": "{price} / session",
+      "cardLabel": "Contact {name}"
+    },
+    "facts": {
+      "experience": "{count, plural, one {Year of experience} other {Years of experience}}",
+      "ages": "Ages treated",
+      "price": "Per session",
+      "language": "Speaks",
+      "from": "From {value}",
+      "upTo": "Up to {value}"
+    },
+    "about": "About {name}",
+    "conditions": "Conditions treated",
+    "credentials": {
+      "title": "Verified credentials",
+      "verifiedBy": "Verified by {syndicate}"
+    },
+    "places": {
+      "title": "Where and when",
+      "main": "Main",
+      "hours": "Opening hours",
+      "closed": "Closed",
+      "directions": "Directions",
+      "elsewhere": "Other hours"
+    },
+    "notFound": {
+      "title": "We couldn't find this specialist",
+      "description": "The link may be mistyped, or this profile isn't public any more.",
+      "backHome": "Back to home"
+    },
+    "share": {
+      "action": "Share",
+      "copied": "Link copied"
+    }
+  },
+  "Search": {
+    "metaTitle": "Find a specialist",
+    "title": "Find a specialist",
+    "description": "Speech, occupational and psychomotor therapists, special educators and more, all verified by their syndicate.",
+    "bar": {
+      "query": "What are you looking for?",
+      "queryPlaceholder": "Condition, name or specialty",
+      "location": "Where?",
+      "locationPlaceholder": "City or area",
+      "submit": "Search",
+      "nearMe": "Near me",
+      "nearYou": "Near you",
+      "clearNear": "Stop searching near you",
+      "locateUnavailable": "This browser can't tell where you are. Type a city instead.",
+      "locateDenied": "We couldn't get your location. Allow it in your browser, or type a city."
+    },
+    "filters": {
+      "label": "Filters",
+      "all": "All filters",
+      "allCount": "All filters ({count})",
+      "allTitle": "All filters",
+      "clear": "Clear",
+      "clearAll": "Clear all",
+      "show": "Show results",
+      "conditions": "Condition",
+      "specialty": "Specialty",
+      "availability": "Availability",
+      "age": "Age",
+      "price": "Price",
+      "language": "Language",
+      "gender": "Gender",
+      "experience": "Experience",
+      "conditionsSearch": "Find a condition",
+      "conditionsNone": "No condition matches.",
+      "days": "Days",
+      "from": "From",
+      "to": "Until",
+      "ageHint": "Only specialists who treat this age.",
+      "agePlaceholder": "e.g. 6",
+      "agePill": "Age {age}",
+      "upTo": "Up to {price}",
+      "female": "Female",
+      "male": "Male",
+      "atLeastYears": "{count, plural, one {# year +} other {# years +}}",
+      "andMore": "{first} +{count}"
+    },
+    "sort": {
+      "label": "Sort by",
+      "recommended": "Recommended",
+      "distance": "Nearest",
+      "experience": "Most experienced",
+      "price": "Lowest price"
+    },
+    "results": {
+      "count": "{count, plural, =0 {No specialists} one {# specialist} other {# specialists}}",
+      "emptyTitle": "No one matches yet",
+      "emptyDescription": "Try fewer filters, another city, or different words.",
+      "startOver": "Start a new search"
+    },
+    "result": {
+      "verified": "Verified specialist",
+      "distance": "{km} km away",
+      "years": "{count, plural, one {# year of experience} other {# years of experience}}",
+      "ages": "Ages {ages}",
+      "moreConditions": "+{count} more",
+      "perSession": "per session",
+      "viewProfile": "View profile"
+    },
+    "pagination": {
+      "label": "Pages of results",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}"
+    }
+  },
+  "Stats": {
+    "metaTitle": "Statistics",
+    "title": "Statistics",
+    "description": "How often patients open your profile and tap WhatsApp to reach you.",
+    "notPublic": "Patients can find your profile once your syndicate verifies it. Your figures start then.",
+    "rangeLabel": "Time span",
+    "range": "Last {days} days",
+    "figures": {
+      "views": {
+        "label": "Profile views",
+        "hint": "Times your profile was opened"
+      },
+      "visitors": {
+        "label": "Unique visitors",
+        "hint": "Different browsers that opened it"
+      },
+      "clicks": {
+        "label": "WhatsApp clicks",
+        "hint": "Taps on your WhatsApp button"
+      },
+      "rate": {
+        "label": "Click rate",
+        "hint": "Views that led to a WhatsApp tap",
+        "none": "No views yet"
+      },
+      "recent": "Last 7 days: {value}"
+    },
+    "charts": {
+      "views": "Profile views per day",
+      "viewsValue": "{count, plural, one {# view} other {# views}}",
+      "clicks": "WhatsApp clicks per day",
+      "clicksValue": "{count, plural, one {# click} other {# clicks}}"
+    },
+    "table": {
+      "show": "Show the figures for each day",
+      "date": "Day",
+      "views": "Views",
+      "visitors": "Unique visitors",
+      "clicks": "WhatsApp clicks"
+    },
+    "estimates": "Figures are estimates from browser activity, not a count of people: one person on two devices counts twice. A WhatsApp tap shows interest; it doesn't confirm the patient wrote to you.",
+    "overview": {
+      "title": "Last 30 days",
+      "description": "How often patients opened your profile and tapped WhatsApp.",
+      "notPublic": "Patients can find your profile once your syndicate verifies it. Your figures start then.",
+      "open": "See daily statistics"
     }
   }
 }

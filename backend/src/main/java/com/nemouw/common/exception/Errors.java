@@ -35,8 +35,29 @@ public final class Errors {
         return new ApiException(ErrorCode.ACCOUNT_DELETED);
     }
 
+    public static ApiException accountNotReviewable() {
+        return new ApiException(ErrorCode.ACCOUNT_NOT_REVIEWABLE);
+    }
+
     public static ApiException invalidRefreshToken() {
         return new ApiException(ErrorCode.INVALID_TOKEN, "Invalid or expired refresh token");
+    }
+
+    // ---- Account management ----
+    public static ApiException cannotSuspendTarget() {
+        return new ApiException(ErrorCode.INVALID_TARGET, "Target account cannot be suspended through this endpoint");
+    }
+
+    public static ApiException cannotUnsuspendTarget() {
+        return new ApiException(ErrorCode.INVALID_TARGET, "Target account cannot be unsuspended through this endpoint");
+    }
+
+    public static ApiException cannotSuspendPending() {
+        return new ApiException(ErrorCode.INVALID_TARGET, "A pending account cannot be suspended");
+    }
+
+    public static ApiException cannotSuspendSelf() {
+        return new ApiException(ErrorCode.INVALID_TARGET, "You cannot suspend your own account");
     }
 
     // ---- Request ----
@@ -46,6 +67,10 @@ public final class Errors {
 
     public static TooManyRequestsException tooManyRequests(int retryAfterSeconds) {
         return new TooManyRequestsException(retryAfterSeconds);
+    }
+
+    public static ApiException payloadTooLarge() {
+        return new ApiException(ErrorCode.PAYLOAD_TOO_LARGE);
     }
 
     // ---- Security / middleware ----

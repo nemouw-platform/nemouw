@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 
-import { AuthStepHeader } from "@/features/auth/components/auth-step-header"
+import { AuthStepHeader } from "@workspace/auth/components"
 import { OnboardingForm } from "@/features/auth/onboarding/onboarding-form"
 
 export async function generateMetadata(): Promise<Metadata> {

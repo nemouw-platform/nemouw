@@ -3,42 +3,6 @@
     "title": "Nemouw",
     "description": "Trouvez des spécialistes paramédicaux vérifiés au Liban."
   },
-  "Common": {
-    "toggleTheme": "Changer de thème",
-    "language": "Langue",
-    "retry": "Réessayer",
-    "signOut": "Se déconnecter",
-    "close": "Fermer"
-  },
-  "Form": {
-    "errors": {
-      "network": "Impossible de joindre Nemouw pour le moment. Vérifiez votre connexion et réessayez.",
-      "unexpected": "Un problème est survenu de notre côté. Veuillez réessayer.",
-      "tooManyRequests": "Trop de tentatives. Réessayez dans {seconds, plural, one {# seconde} other {# secondes}}.",
-      "required": "{field} est obligatoire",
-      "tooShort": "{min} caractères minimum",
-      "tooLong": "{max} caractères maximum",
-      "incompleteCode": "Saisissez les {length} chiffres",
-      "field": {
-        "REQUIRED": "Ce champ est obligatoire",
-        "MUST_BE_EMAIL": "Saisissez une adresse e-mail valide, par exemple nom@exemple.com",
-        "TOO_SHORT": "C'est trop court",
-        "TOO_LONG": "C'est trop long",
-        "TOO_COMMON": "Ce mot de passe est trop courant",
-        "CONTAINS_PERSONAL_INFO": "N'incluez ni « nemouw » ni la partie de votre e-mail avant @",
-        "INVALID_ROLE": "Seuls les spécialistes peuvent créer un compte",
-        "INVALID_FORMAT": "Vérifiez le format et réessayez"
-      },
-      "wholeNumber": "Saisissez un nombre entier, par exemple 5",
-      "tooLarge": "Saisissez {max} ou moins",
-      "amount": "Saisissez un montant comme 40 ou 40,50"
-    }
-  },
-  "PhoneInput": {
-    "country": "Pays : {country} (+{code})",
-    "search": "Rechercher un pays",
-    "noResults": "Aucun pays trouvé"
-  },
   "Upload": {
     "choosePhoto": "Ajouter une photo",
     "changePhoto": "Changer la photo",
@@ -64,10 +28,7 @@
     "forSpecialists": "Pour les spécialistes",
     "logIn": "Se connecter",
     "join": "Inscription spécialiste",
-    "dashboard": "Tableau de bord",
-    "menu": "Menu",
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "dashboard": "Tableau de bord"
   },
   "HomePage": {
     "tagline": "Site public pour les patients et les spécialistes."
@@ -77,13 +38,24 @@
     "description": "La page que vous recherchez n'existe pas.",
     "backHome": "Retour à l'accueil"
   },
+  "Footer": {
+    "home": "Accueil Nemouw",
+    "tagline": "Trouvez des spécialistes paramédicaux vérifiés au Liban, et contactez-les directement.",
+    "explore": "Explorer",
+    "legal": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "rights": "© Nemouw. Tous droits réservés."
+  },
+  "Legal": {
+    "updated": "Dernière mise à jour : {date}",
+    "contents": "Sur cette page"
+  },
   "Auth": {
     "brand": {
       "headline": "Faites-vous <em>trouver par les patients</em> partout au Liban.",
       "description": "Nemouw aide les patients à trouver des orthophonistes, ergothérapeutes, psychomotriciens, éducateurs spécialisés et autres spécialistes paramédicaux vérifiés."
     },
-    "step": "Étape {current} sur {total}.",
-    "copyright": "© {year} Nemouw",
     "phone": {
       "search": "Orthophonie à Beyrouth",
       "filterLanguage": "Arabe",
@@ -115,25 +87,7 @@
           "slot": "jeu. 14h00"
         }
       }
-    },
-    "password": {
-      "show": "Afficher le mot de passe",
-      "hide": "Masquer le mot de passe",
-      "requirements": "Exigences du mot de passe",
-      "length": "8 à 64 caractères",
-      "personal": "Ne contient ni « nemouw » ni la partie de votre e-mail avant @",
-      "common": "Pas un mot de passe courant comme « password123 »",
-      "met": "Fait",
-      "notMet": "Pas encore"
-    },
-    "fields": {
-      "email": "Adresse e-mail",
-      "emailPlaceholder": "jean.dupont@exemple.com",
-      "password": "Mot de passe",
-      "passwordPlaceholder": "Saisissez votre mot de passe",
-      "newPasswordPlaceholder": "Créez un mot de passe"
-    },
-    "spamHint": "Vous ne le trouvez pas ? Vérifiez vos courriers indésirables."
+    }
   },
   "Signup": {
     "metaTitle": "Créez votre compte spécialiste",
@@ -187,48 +141,14 @@
     "metaTitle": "Connexion",
     "title": "Connectez-vous à Nemouw",
     "description": "Bon retour. Utilisez l'adresse e-mail et le mot de passe de votre inscription.",
-    "forgotPassword": "Mot de passe oublié ?",
-    "submit": "Se connecter",
-    "submitting": "Connexion…",
     "noAccount": "Nouveau sur Nemouw ?",
-    "createAccount": "Créer un compte spécialiste",
-    "errors": {
-      "invalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
-      "resetPassword": "Réinitialiser le mot de passe",
-      "suspended": "Ce compte a été suspendu. Si vous pensez qu'il s'agit d'une erreur, contactez le support Nemouw.",
-      "notVerified": "Confirmez votre adresse e-mail pour terminer la création de votre compte.",
-      "verifyEmail": "Recevoir un code"
-    }
+    "createAccount": "Créer un compte spécialiste"
   },
   "ForgotPassword": {
-    "metaTitle": "Réinitialisez votre mot de passe",
-    "title": "Réinitialisez votre mot de passe",
-    "description": "Saisissez l'adresse e-mail de votre inscription. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
-    "submit": "Envoyer le lien",
-    "submitting": "Envoi du lien…",
-    "sentTitle": "Consultez vos e-mails",
-    "sentDescription": "Si un compte existe pour <strong>{email}</strong>, nous lui avons envoyé un lien pour réinitialiser votre mot de passe. Le lien expire dans 60 minutes.",
-    "resendPrompt": "Vous n'avez pas reçu l'e-mail ?",
-    "resend": "Le renvoyer",
-    "resending": "Envoi…",
-    "resendIn": "Le renvoyer dans {time}",
-    "resent": "Nous avons envoyé un nouveau lien à <strong>{email}</strong>.",
-    "rememberPassword": "Vous vous souvenez de votre mot de passe ?",
-    "logIn": "Se connecter"
+    "metaTitle": "Réinitialisez votre mot de passe"
   },
   "ResetPassword": {
-    "metaTitle": "Choisissez un nouveau mot de passe",
-    "title": "Choisissez un nouveau mot de passe",
-    "description": "Vous l'utiliserez désormais pour vous connecter à Nemouw.",
-    "submit": "Enregistrer le mot de passe",
-    "submitting": "Enregistrement…",
-    "doneTitle": "Mot de passe modifié",
-    "doneDescription": "Votre nouveau mot de passe est enregistré. Connectez-vous pour continuer.",
-    "logIn": "Se connecter",
-    "errors": {
-      "invalidLink": "Ce lien a expiré ou a déjà été utilisé.",
-      "requestNewLink": "Demander un nouveau lien"
-    }
+    "metaTitle": "Choisissez un nouveau mot de passe"
   },
   "Onboarding": {
     "metaTitle": "Configurez votre profil",
@@ -255,13 +175,15 @@
       "usernameTaken": "Ce nom d'utilisateur est déjà pris. Essayez-en un autre.",
       "usernameUnavailable": "Ce nom d'utilisateur n'est pas disponible. Essayez-en un autre.",
       "memberNumberTaken": "Ce numéro d'adhérent est déjà enregistré auprès de ce syndicat.",
-      "syndicateLocked": "Votre syndicat a vérifié votre profil : votre syndicat ne peut plus changer. Contactez le support Nemouw s'il est erroné."
+      "syndicateLocked": "Votre syndicat a vérifié votre profil : votre syndicat ne peut plus changer. Contactez le support Nemouw s'il est erroné.",
+      "memberNumberLocked": "Votre syndicat a vérifié votre profil : votre numéro de membre ne peut plus changer. Contactez le support Nemouw s'il est erroné."
     }
   },
   "Dashboard": {
     "nav": {
       "label": "Tableau de bord",
       "overview": "Aperçu",
+      "statistics": "Statistiques",
       "profile": "Profil",
       "credentials": "Diplômes",
       "locations": "Lieux et horaires",
@@ -285,8 +207,8 @@
       },
       "rejected": {
         "label": "Non vérifié",
-        "description": "Votre syndicat n'a pas pu vérifier votre profil : les patients ne peuvent pas encore vous trouver. Vérifiez vos informations et contactez votre syndicat.",
-        "descriptionWithReason": "Votre syndicat n'a pas pu vérifier votre profil : {reason}. Les patients ne peuvent pas encore vous trouver. Mettez vos titres à jour ou contactez votre syndicat."
+        "description": "Votre syndicat n'a pas pu vérifier votre profil : les patients ne peuvent pas encore vous trouver. Vérifiez vos informations et contactez votre syndicat. Corriger votre syndicat ou votre numéro de membre dans Paramètres renvoie votre profil en vérification.",
+        "descriptionWithReason": "Votre syndicat n'a pas pu vérifier votre profil : {reason}. Les patients ne peuvent pas encore vous trouver. Mettez vos titres à jour ou contactez votre syndicat. Corriger votre syndicat ou votre numéro de membre dans Paramètres renvoie votre profil en vérification."
       }
     },
     "setup": {
@@ -380,7 +302,7 @@
       "languages": "Langues",
       "written": "Biographie rédigée",
       "formTitle": "En {language}",
-      "formDescription": "Affiché aux patients qui consultent Nemouw en {language}.",
+      "formDescription": "Affiché aux patients qui consultent Nemouw en {language}. Videz tous les champs et enregistrez pour retirer cette langue.",
       "titleLabel": "Titre professionnel",
       "titlePlaceholder": "Orthophoniste",
       "titleHint": "Affiché sous votre nom",
@@ -392,7 +314,8 @@
       "bioCount": "{count} / {max} caractères",
       "save": "Enregistrer le texte en {language}",
       "saving": "Enregistrement…",
-      "saved": "Enregistré"
+      "saved": "Enregistré",
+      "removed": "Supprimé"
     }
   },
   "Credentials": {
@@ -400,29 +323,13 @@
     "title": "Diplômes et titres",
     "description": "Ajoutez vos diplômes, licences et adhésions. Votre syndicat examine chacun d'eux ; une fois vérifié, les patients peuvent vous trouver.",
     "add": "Ajouter un titre",
-    "types": {
-      "degree": "Diplôme",
-      "license": "Licence d'exercice",
-      "certification": "Certification",
-      "membership": "Adhésion"
-    },
-    "status": {
-      "pending": "En cours d'examen",
-      "verified": "Vérifié",
-      "rejected": "Refusé"
-    },
     "empty": {
       "title": "Aucun titre pour l'instant",
       "description": "Ajoutez votre diplôme ou votre licence pour l'envoyer à votre syndicat."
     },
     "card": {
-      "number": "N° {number}",
-      "issued": "Délivré le {date}",
-      "expires": "Expire le {date}",
       "rejected": "Votre syndicat n'a pas pu vérifier ce titre. Modifiez-le ou remplacez son document pour le renvoyer à l'examen.",
       "rejectedBecause": "Votre syndicat n'a pas pu vérifier ce titre : {reason}. Modifiez-le ou remplacez son document pour le renvoyer à l'examen.",
-      "view": "Voir le document",
-      "viewFailed": "Impossible d'ouvrir le document. Réessayez.",
       "edit": "Modifier"
     },
     "withdraw": {
@@ -535,7 +442,13 @@
       "cancel": "Annuler",
       "add": "Ajouter le lieu",
       "save": "Enregistrer",
-      "saving": "Enregistrement…"
+      "saving": "Enregistrement…",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "latitudePlaceholder": "33.8938",
+      "longitudePlaceholder": "35.5018",
+      "coordinatesHint": "Facultatif, pour que les patients proches vous trouvent. Dans Google Maps, faites un clic droit sur votre cabinet, cliquez sur les chiffres en haut pour les copier, puis collez-les ici.",
+      "coordinatesPair": "Remplissez la latitude et la longitude, ou aucune des deux"
     }
   },
   "Conditions": {
@@ -569,10 +482,210 @@
     "membership": {
       "title": "Adhésion au syndicat",
       "description": "Votre syndicat s'en sert pour vérifier vos titres.",
+      "lockedDescription": "Votre syndicat vous a vérifié avec ces informations : elles ne peuvent plus changer. Contactez le support Nemouw en cas d'erreur.",
       "locked": "Verrouillé : votre syndicat a vérifié votre profil.",
       "save": "Enregistrer l'adhésion",
       "saving": "Enregistrement…",
       "saved": "Enregistré"
+    }
+  },
+  "Syndicate": {
+    "nav": {
+      "label": "Syndicat",
+      "review": "Vérifications",
+      "staff": "Équipe",
+      "settings": "Infos du syndicat"
+    },
+    "noSyndicate": {
+      "title": "Vous ne faites partie d'aucun syndicat",
+      "description": "Ce compte ne fait partie de l'équipe d'aucun syndicat : il n'y a rien à vérifier. Demandez au responsable de votre syndicat de vous inviter à nouveau."
+    },
+    "queue": {
+      "metaTitle": "Vérifications",
+      "title": "Vérifications",
+      "description": "Les spécialistes qui ont choisi {syndicate}. Ouvrez-en un pour comparer ses informations et ses justificatifs avec votre registre."
+    },
+    "specialist": {
+      "metaTitle": "Vérifier un spécialiste",
+      "back": "Toutes les vérifications",
+      "title": "Vérifier un spécialiste",
+      "description": "Vérifiez d'abord ses justificatifs, puis décidez pour le spécialiste. Vérifier les justificatifs ne vérifie pas le spécialiste."
+    },
+    "staff": {
+      "metaTitle": "Équipe",
+      "title": "Équipe",
+      "description": "Toutes les personnes qui vérifient les spécialistes pour votre syndicat. Seul le responsable peut inviter ou retirer des membres.",
+      "ownerDescription": "Toutes les personnes qui vérifient les spécialistes pour votre syndicat. Invitez des collègues, changez leur fonction ou retirez-les."
+    },
+    "settings": {
+      "metaTitle": "Infos du syndicat",
+      "title": "Infos du syndicat",
+      "description": "Le nom de votre syndicat et comment le joindre."
+    }
+  },
+  "PublicProfile": {
+    "metaDescription": "{name}, {specialty}. Profil vérifié par son syndicat sur Nemouw.",
+    "verified": "Profil vérifié",
+    "contact": {
+      "whatsapp": "Écrire sur WhatsApp",
+      "call": "Appeler",
+      "whatsappShort": "WhatsApp",
+      "perSession": "{price} / séance",
+      "cardLabel": "Contacter {name}"
+    },
+    "facts": {
+      "experience": "{count, plural, one {An d'expérience} other {Ans d'expérience}}",
+      "ages": "Âges pris en charge",
+      "price": "Par séance",
+      "language": "Parle",
+      "from": "Dès {value}",
+      "upTo": "Jusqu'à {value}"
+    },
+    "about": "À propos de {name}",
+    "conditions": "Troubles pris en charge",
+    "credentials": {
+      "title": "Justificatifs vérifiés",
+      "verifiedBy": "Vérifié par {syndicate}"
+    },
+    "places": {
+      "title": "Où et quand",
+      "main": "Principal",
+      "hours": "Horaires",
+      "closed": "Fermé",
+      "directions": "Itinéraire",
+      "elsewhere": "Autres horaires"
+    },
+    "notFound": {
+      "title": "Ce spécialiste est introuvable",
+      "description": "Le lien est peut-être mal saisi, ou ce profil n'est plus public.",
+      "backHome": "Retour à l'accueil"
+    },
+    "share": {
+      "action": "Partager",
+      "copied": "Lien copié"
+    }
+  },
+  "Search": {
+    "metaTitle": "Trouver un spécialiste",
+    "title": "Trouver un spécialiste",
+    "description": "Orthophonistes, ergothérapeutes, psychomotriciens, éducateurs spécialisés et plus, tous vérifiés par leur syndicat.",
+    "bar": {
+      "query": "Que cherchez-vous ?",
+      "queryPlaceholder": "Trouble, nom ou spécialité",
+      "location": "Où ?",
+      "locationPlaceholder": "Ville ou quartier",
+      "submit": "Rechercher",
+      "nearMe": "Près de moi",
+      "nearYou": "Près de vous",
+      "clearNear": "Ne plus chercher près de vous",
+      "locateUnavailable": "Ce navigateur ne peut pas vous localiser. Saisissez plutôt une ville.",
+      "locateDenied": "Impossible d'obtenir votre position. Autorisez-la dans votre navigateur ou saisissez une ville."
+    },
+    "filters": {
+      "label": "Filtres",
+      "all": "Tous les filtres",
+      "allCount": "Tous les filtres ({count})",
+      "allTitle": "Tous les filtres",
+      "clear": "Effacer",
+      "clearAll": "Tout effacer",
+      "show": "Voir les résultats",
+      "conditions": "Trouble",
+      "specialty": "Spécialité",
+      "availability": "Disponibilité",
+      "age": "Âge",
+      "price": "Prix",
+      "language": "Langue",
+      "gender": "Genre",
+      "experience": "Expérience",
+      "conditionsSearch": "Chercher un trouble",
+      "conditionsNone": "Aucun trouble ne correspond.",
+      "days": "Jours",
+      "from": "De",
+      "to": "Jusqu'à",
+      "ageHint": "Seulement les spécialistes qui prennent en charge cet âge.",
+      "agePlaceholder": "ex. 6",
+      "agePill": "{age} ans",
+      "upTo": "Jusqu'à {price}",
+      "female": "Femme",
+      "male": "Homme",
+      "atLeastYears": "{count, plural, one {# an et +} other {# ans et +}}",
+      "andMore": "{first} +{count}"
+    },
+    "sort": {
+      "label": "Trier par",
+      "recommended": "Recommandés",
+      "distance": "Les plus proches",
+      "experience": "Les plus expérimentés",
+      "price": "Prix le plus bas"
+    },
+    "results": {
+      "count": "{count, plural, =0 {Aucun spécialiste} one {# spécialiste} other {# spécialistes}}",
+      "emptyTitle": "Personne ne correspond pour l'instant",
+      "emptyDescription": "Essayez moins de filtres, une autre ville ou d'autres mots.",
+      "startOver": "Nouvelle recherche"
+    },
+    "result": {
+      "verified": "Profil vérifié",
+      "distance": "à {km} km",
+      "years": "{count, plural, one {# an d'expérience} other {# ans d'expérience}}",
+      "ages": "{ages} ans",
+      "moreConditions": "+{count}",
+      "perSession": "par séance",
+      "viewProfile": "Voir le profil"
+    },
+    "pagination": {
+      "label": "Pages de résultats",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {page}"
+    }
+  },
+  "Stats": {
+    "metaTitle": "Statistiques",
+    "title": "Statistiques",
+    "description": "Combien de fois les patients ouvrent votre profil et touchent WhatsApp pour vous joindre.",
+    "notPublic": "Les patients pourront trouver votre profil dès que votre syndicat l’aura vérifié. Vos chiffres commencent alors.",
+    "rangeLabel": "Période",
+    "range": "{days} derniers jours",
+    "figures": {
+      "views": {
+        "label": "Vues du profil",
+        "hint": "Nombre d’ouvertures de votre profil"
+      },
+      "visitors": {
+        "label": "Visiteurs uniques",
+        "hint": "Navigateurs différents qui l’ont ouvert"
+      },
+      "clicks": {
+        "label": "Clics WhatsApp",
+        "hint": "Appuis sur votre bouton WhatsApp"
+      },
+      "rate": {
+        "label": "Taux de clic",
+        "hint": "Vues suivies d’un appui sur WhatsApp",
+        "none": "Pas encore de vues"
+      },
+      "recent": "7 derniers jours : {value}"
+    },
+    "charts": {
+      "views": "Vues du profil par jour",
+      "viewsValue": "{count, plural, one {# vue} other {# vues}}",
+      "clicks": "Clics WhatsApp par jour",
+      "clicksValue": "{count, plural, one {# clic} other {# clics}}"
+    },
+    "table": {
+      "show": "Afficher les chiffres de chaque jour",
+      "date": "Jour",
+      "views": "Vues",
+      "visitors": "Visiteurs uniques",
+      "clicks": "Clics WhatsApp"
+    },
+    "estimates": "Ces chiffres sont des estimations tirées de l’activité des navigateurs, pas un nombre de personnes : une personne sur deux appareils compte deux fois. Un appui sur WhatsApp montre un intérêt ; il ne confirme pas que le patient vous a écrit.",
+    "overview": {
+      "title": "30 derniers jours",
+      "description": "Combien de fois les patients ont ouvert votre profil et touché WhatsApp.",
+      "notPublic": "Les patients pourront trouver votre profil dès que votre syndicat l’aura vérifié. Vos chiffres commencent alors.",
+      "open": "Voir les statistiques par jour"
     }
   }
 }

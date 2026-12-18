@@ -1,15 +1,12 @@
 package com.nemouw.common.config;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.validation.annotation.Validated;
 
+import java.time.Duration;
 import java.util.List;
 
 /**
@@ -27,6 +24,7 @@ public record AppProperties(
     public record Security(
             @NotBlank @Size(min = 32) String jwtSecret,
             @NotBlank @Size(min = 32) String otpHashSecret,
+            @NotBlank @Size(min = 32) String analyticsHashSecret,
             boolean cookieSecure,
             boolean trustProxy,
             @Min(1) @DefaultValue("900") int accessTtlSeconds,
@@ -39,7 +37,20 @@ public record AppProperties(
             boolean allowLocalhostOrigins) {
     }
 
-    public record RateLimit(@Min(1) int requestsPerSecond) {
+    public record RateLimit(
+            @Min(1) int requestsPerSecond,
+            @Valid @NotNull Store store,
+            @Valid @NotNull Budget login,
+            @Valid @NotNull Budget codeVerify,
+            @Valid @NotNull Budget codeSend,
+            @Valid @NotNull Budget search,
+            @Valid @NotNull Budget events) {
+
+        public record Store(@Min(1) long maximumSize, @NotNull Duration expireAfterAccess) {
+        }
+
+        public record Budget(@Min(1) int requests, @NotNull Duration per) {
+        }
     }
 
     public record Mail(

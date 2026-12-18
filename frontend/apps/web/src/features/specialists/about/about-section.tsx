@@ -10,11 +10,11 @@ import {
 } from "@workspace/ui/components/tabs"
 import { useLocale, useTranslations } from "next-intl"
 
-import { LoadError } from "@/components/load-error"
+import { LoadError } from "@workspace/dashboard/components"
 import { AboutForm } from "@/features/specialists/about/about-form"
 import { hasBio } from "@/features/specialists/about/about-schema"
 import { useProfileContent } from "@/features/specialists/about/use-profile-content"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
+import { generalErrorMessage } from "@workspace/auth/forms"
 
 /**
  * The public text, one tab per site language. Patients read the version in
@@ -24,7 +24,7 @@ export function AboutSection() {
   const t = useTranslations("Profile.about")
   const tFormErrors = useTranslations("Form.errors")
   const pageLocale = useLocale() as Locale
-  const { content, isLoading, failed, error, retry, replace } =
+  const { content, isLoading, failed, error, retry, replace, remove } =
     useProfileContent()
 
   return (
@@ -72,6 +72,7 @@ export function AboutSection() {
                 locale={locale}
                 content={content[locale]}
                 onSaved={replace}
+                onRemoved={remove}
               />
             </TabsContent>
           ))}

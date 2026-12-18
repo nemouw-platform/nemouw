@@ -1,6 +1,6 @@
 import { isApiError } from "@workspace/api"
 
-import { pickFieldErrors } from "@/lib/forms/api-errors"
+import { pickFieldErrors } from "@workspace/auth/forms"
 
 /**
  * "invalidCode" for anything wrong with the code: the backend answers every

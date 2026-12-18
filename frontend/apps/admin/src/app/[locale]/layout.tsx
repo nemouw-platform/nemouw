@@ -6,7 +6,9 @@ import "@workspace/ui/globals.css"
 import { localeDirection } from "@workspace/i18n"
 import { cn } from "@workspace/ui/lib/utils"
 
-import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeProvider } from "@workspace/ui/components/theme-provider"
+
+import { AdminAuthConfig } from "@/features/auth/auth-config"
 import { routing } from "@/i18n/routing"
 import { fontClassNames } from "@/lib/fonts"
 
@@ -16,7 +18,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata")
-  return { title: t("title"), description: t("description") }
+  return {
+    // Pages set their own title; the brand follows it ("Log in · Nemouw Admin")
+    title: { default: t("title"), template: `%s · ${t("title")}` },
+    description: t("description"),
+  }
 }
 
 export default async function LocaleLayout({
@@ -29,11 +35,13 @@ export default async function LocaleLayout({
       lang={locale}
       dir={localeDirection(locale)}
       suppressHydrationWarning
-      className={cn("antialiased font-sans", fontClassNames(locale))}
+      className={cn("font-sans antialiased", fontClassNames(locale))}
     >
       <body>
         <NextIntlClientProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <AdminAuthConfig>{children}</AdminAuthConfig>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

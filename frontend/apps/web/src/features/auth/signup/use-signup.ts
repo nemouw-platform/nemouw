@@ -7,8 +7,7 @@ import { authApi } from "@/lib/api"
 import { useLocale, useTranslations } from "next-intl"
 import type { UseFormReturn } from "react-hook-form"
 
-import { fieldErrorMessage } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { fieldErrorMessage, useFormRequest } from "@workspace/auth/forms"
 
 /** Error type the form marks on the email field when the address has an account */
 export const EMAIL_TAKEN = "EMAIL_TAKEN"

@@ -10,19 +10,10 @@ export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"] as const
 /** Credential documents: a photo or scan, or a PDF */
 export const DOCUMENT_TYPES = [...IMAGE_TYPES, "application/pdf"] as const
 
-export type FileKind =
-  "image" | "pdf" | "document" | "spreadsheet" | "archive" | "other"
-
-/** The kind of file a MIME type stands for, to pick its icon */
-export function fileKind(mimeType: string): FileKind {
-  const type = mimeType.toLowerCase()
-  if (type.startsWith("image/")) return "image"
-  if (type === "application/pdf") return "pdf"
-  if (/spreadsheet|excel|csv/.test(type)) return "spreadsheet"
-  if (/word|opendocument\.text|rtf|^text\//.test(type)) return "document"
-  if (/zip|rar|7z|tar|gzip/.test(type)) return "archive"
-  return "other"
-}
+export {
+  fileKind,
+  type FileKind,
+} from "@workspace/ui/components/file-type-icon"
 
 /** Why a file cannot be uploaded */
 export type FileProblem =

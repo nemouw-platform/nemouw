@@ -1,18 +1,343 @@
 {
   "Metadata": {
     "title": "Nemouw Admin",
-    "description": "Staff dashboard for credential review and moderation."
+    "description": "The staff dashboard for Nemouw: syndicates, specialists, accounts and the lists patients search by."
   },
-  "Common": {
-    "toggleTheme": "Toggle theme",
-    "language": "Language"
+  "Auth": {
+    "brand": {
+      "headline": "Keep Nemouw <em>trustworthy</em>.",
+      "description": "The admin dashboard is where Nemouw staff look after the platform patients rely on.",
+      "duties": {
+        "verify": "Set up syndicates and their owners, so only verified specialists reach patients.",
+        "accounts": "Invite admins, manage user accounts, and suspend those that break the rules.",
+        "lists": "Keep specialties, conditions and countries up to date."
+      }
+    }
   },
-  "Dashboard": {
-    "tagline": "Staff dashboard: credential review and moderation."
+  "Login": {
+    "metaTitle": "Log in",
+    "title": "Log in to Nemouw Admin",
+    "description": "For Nemouw staff. Use the email you were invited with.",
+    "errors": {
+      "notAllowed": "Only Nemouw admins can sign in here. Specialists and syndicate staff log in on the main site."
+    }
+  },
+  "ForgotPassword": {
+    "metaTitle": "Reset your password",
+    "description": "Enter the email you were invited with. We'll send you a link to choose a new password."
+  },
+  "ResetPassword": {
+    "metaTitle": "Choose a new password"
+  },
+  "Nav": {
+    "label": "Admin",
+    "home": "Overview",
+    "syndicates": "Syndicates",
+    "specialists": "Specialists",
+    "users": "Users",
+    "admins": "Admins",
+    "catalog": "Catalog"
+  },
+  "Home": {
+    "metaTitle": "Overview",
+    "title": "Overview",
+    "description": "What waits for you across Nemouw.",
+    "review": {
+      "title": "Specialists to review",
+      "count": "{count, plural, =0 {No one is waiting for a decision.} one {# specialist is waiting for a decision.} other {# specialists are waiting for a decision.}}",
+      "open": "Open specialists"
+    }
+  },
+  "Syndicates": {
+    "metaTitle": "Syndicates",
+    "title": "Syndicates",
+    "description": "The professional syndicates that verify specialists, one per specialty and country.",
+    "new": "New syndicate",
+    "list": "Syndicates",
+    "searchLabel": "Search syndicates",
+    "searchPlaceholder": "Name, specialty or country",
+    "empty": "No syndicates yet. Set up the first one and its owner.",
+    "noMatch": "No syndicate matches “{search}”.",
+    "create": {
+      "title": "New syndicate",
+      "description": "Set up the syndicate, then its owner. The owner gets an email to choose a password, and can invite the rest of the staff.",
+      "name": "Name",
+      "namePlaceholder": "Lebanese Syndicate of Speech Therapists",
+      "specialty": "Specialty",
+      "specialtyPlaceholder": "Choose a specialty",
+      "country": "Country",
+      "countryPlaceholder": "Choose a country",
+      "contactEmail": "Contact email",
+      "contactEmailPlaceholder": "contact@syndicate.org.lb",
+      "contactPhone": "Contact phone",
+      "phoneFormat": "Enter a valid phone number",
+      "owner": "Owner",
+      "ownerHint": "The person who runs the syndicate on Nemouw. You can hand ownership to another staff member later.",
+      "ownerFirstName": "First name",
+      "ownerFirstNamePlaceholder": "Rana",
+      "ownerLastName": "Last name",
+      "ownerLastNamePlaceholder": "Haddad",
+      "ownerEmail": "Email",
+      "ownerEmailPlaceholder": "rana@syndicate.org.lb",
+      "exists": "This specialty already has a syndicate in this country.",
+      "emailTaken": "This email already has a Nemouw account.",
+      "submit": "Create syndicate",
+      "creating": "Creating…",
+      "cancel": "Cancel"
+    },
+    "view": {
+      "metaTitle": "Syndicate",
+      "back": "All syndicates",
+      "notFound": "We couldn't find this syndicate. Go back to the list and open it from there.",
+      "specialists": "Specialists",
+      "staffTitle": "Staff",
+      "staffDescription": "Who reviews specialists for this syndicate. Fix an invite's email, or hand ownership to someone else."
+    }
+  },
+  "Specialists": {
+    "metaTitle": "Specialists",
+    "title": "Specialists",
+    "description": "Every specialist on Nemouw, across syndicates. Open one to check their details and credentials.",
+    "syndicateFilter": "Syndicate",
+    "allSyndicates": "All syndicates",
+    "review": {
+      "metaTitle": "Review a specialist",
+      "back": "All specialists",
+      "title": "Review a specialist",
+      "description": "Check their credentials first, then decide on the specialist. Verifying credentials doesn't verify the specialist."
+    }
+  },
+  "Review": {
+    "reason": {
+      "placeholder": "The licence number doesn't match the syndicate's register."
+    },
+    "queue": {
+      "empty": {
+        "toReview": "Nothing to review. New specialists show here as soon as they choose a syndicate.",
+        "verified": "No verified specialists here.",
+        "rejected": "No rejected specialists here.",
+        "all": "No specialists here yet."
+      }
+    },
+    "specialist": {
+      "explain": {
+        "pending": "Not reviewed yet. Patients can't find them until they're verified."
+      },
+      "rejectedBecause": "Rejected: {reason}",
+      "credentialsDescription": "Open each document and compare it with the syndicate's register.",
+      "notFound": "We couldn't find this specialist. Go back to the list and open them from there."
+    }
+  },
+  "Accounts": {
+    "role": {
+      "admin": "Admin",
+      "syndicate_staff": "Syndicate staff",
+      "specialist": "Specialist",
+      "patient": "Patient"
+    },
+    "status": {
+      "pending": "Invited",
+      "active": "Active",
+      "suspended": "Suspended",
+      "deleted": "Deleted"
+    },
+    "suspend": {
+      "action": "Suspend",
+      "title": "Suspend {name}?",
+      "description": "They're signed out and can't log in until you lift the suspension. Nothing else about the account changes.",
+      "confirm": "Suspend",
+      "cancel": "Cancel"
+    },
+    "unsuspend": {
+      "action": "Lift suspension",
+      "title": "Lift {name}'s suspension?",
+      "description": "They can log in again right away.",
+      "confirm": "Lift suspension",
+      "cancel": "Cancel"
+    },
+    "invalidTarget": "This account can't be changed here.",
+    "you": "(you)"
+  },
+  "Users": {
+    "metaTitle": "Users",
+    "title": "Users",
+    "description": "Every account on Nemouw, of any role, newest first. Open one to fix its details or suspend it.",
+    "tabsLabel": "Show",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "pending": "Invited",
+      "suspended": "Suspended"
+    },
+    "roleFilter": "Role",
+    "allRoles": "All roles",
+    "searchLabel": "Search by name or email",
+    "searchPlaceholder": "Name or email",
+    "empty": "No accounts here.",
+    "noMatch": "No account matches “{search}”.",
+    "view": {
+      "metaTitle": "Account",
+      "back": "All users",
+      "notFound": "We couldn't find this account. Go back to the list and open it from there.",
+      "role": "Role",
+      "status": "Status",
+      "joined": "Joined",
+      "lastLogin": "Last login",
+      "never": "Never",
+      "adminPage": "Admin access"
+    },
+    "form": {
+      "title": "Account details",
+      "description": "The name others see, and where they're based. Their email and password stay theirs to change.",
+      "firstName": "First name",
+      "firstNamePlaceholder": "Rana",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "Haddad",
+      "country": "Country",
+      "language": "Email language",
+      "languageHint": "The language of the emails Nemouw sends them",
+      "notSet": "Not set",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved"
+    }
+  },
+  "Admins": {
+    "metaTitle": "Admins",
+    "title": "Admins",
+    "description": "Everyone who runs Nemouw. Invite a colleague, or suspend an admin who should no longer sign in.",
+    "list": "Admins",
+    "searchLabel": "Search admins",
+    "searchPlaceholder": "Name or email",
+    "noMatch": "No admin matches “{search}”.",
+    "invite": {
+      "action": "Invite admin",
+      "title": "Invite an admin",
+      "description": "We'll email them a link to set their password. Once they have, they can sign in here.",
+      "submit": "Send invite",
+      "sending": "Sending…",
+      "cancel": "Cancel"
+    },
+    "view": {
+      "metaTitle": "Admin",
+      "back": "All admins",
+      "notFound": "We couldn't find this admin. Go back to the list and open them from there.",
+      "status": "Status",
+      "joined": "Joined",
+      "editAccount": "Edit account",
+      "isYou": "This is you. Another admin can suspend your access; you can't.",
+      "pendingHint": "They haven't accepted the invite yet, so their access can't be suspended. It works for 24 hours."
+    }
   },
   "NotFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist.",
     "backHome": "Back to home"
+  },
+  "Staff": {
+    "form": {
+      "editDescription": "{name}'s role in the syndicate."
+    }
+  },
+  "Catalog": {
+    "title": "Catalog",
+    "description": "The specialties, conditions and countries people choose from across Nemouw.",
+    "navLabel": "Catalog lists",
+    "tabs": {
+      "specialties": "Specialties",
+      "conditions": "Conditions",
+      "countries": "Countries"
+    },
+    "retired": "Retired",
+    "lookupForm": {
+      "code": "Code",
+      "codeHint": "Lowercase letters, digits and _, starting with a letter. Links and filters use it.",
+      "codeFormat": "Use 2 to 50 lowercase letters, digits or _, starting with a letter",
+      "codeTaken": "Another one already has this code",
+      "name": "Name",
+      "nameHint": "For staff; the public sees the labels.",
+      "labels": "What people see",
+      "labelsHint": "English is required. Without a French or Arabic label, the English one is shown.",
+      "label": "Label in English",
+      "labelFr": "Label in French",
+      "labelAr": "Label in Arabic",
+      "description": "Description",
+      "descriptionPlaceholder": "A short note on what it covers",
+      "active": "In use",
+      "cancel": "Cancel",
+      "create": "Add",
+      "save": "Save changes",
+      "saving": "Saving…"
+    },
+    "specialties": {
+      "metaTitle": "Specialties",
+      "add": "New specialty",
+      "list": "Specialties",
+      "searchLabel": "Search specialties",
+      "searchPlaceholder": "Search by name or code",
+      "empty": "No specialties yet",
+      "noMatch": "No specialty matches “{search}”",
+      "createTitle": "New specialty",
+      "editTitle": "Edit specialty",
+      "formDescription": "Syndicates and specialists are set up under a specialty.",
+      "codePlaceholder": "speech_therapy",
+      "namePlaceholder": "Speech therapy",
+      "labelPlaceholder": "Speech therapist",
+      "labelFrPlaceholder": "Orthophoniste",
+      "labelArPlaceholder": "معالج نطق",
+      "activeHint": "A specialty is never deleted. Turn this off to retire it: no new syndicate or specialist can pick it."
+    },
+    "conditions": {
+      "metaTitle": "Conditions",
+      "add": "New condition",
+      "list": "Conditions",
+      "searchLabel": "Search conditions",
+      "searchPlaceholder": "Search by name or code",
+      "empty": "No conditions yet",
+      "noMatch": "No condition matches “{search}”",
+      "createTitle": "New condition",
+      "editTitle": "Edit condition",
+      "formDescription": "Specialists list the conditions they treat; patients search by them.",
+      "codePlaceholder": "stuttering",
+      "namePlaceholder": "Stuttering",
+      "labelPlaceholder": "Stuttering",
+      "labelFrPlaceholder": "Bégaiement",
+      "labelArPlaceholder": "التأتأة",
+      "activeHint": "Turn this off to stop specialists from adding it. Those who treat it keep it.",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "It is removed for good. A condition specialists treat can't be deleted: turn it off instead.",
+      "inUse": "Specialists treat this condition, so it can't be deleted. Turn it off instead."
+    },
+    "countries": {
+      "metaTitle": "Countries",
+      "add": "New country",
+      "list": "Countries",
+      "searchLabel": "Search countries",
+      "searchPlaceholder": "Search by name, ISO or phone code",
+      "empty": "No countries yet",
+      "noMatch": "No country matches “{search}”",
+      "createTitle": "New country",
+      "editTitle": "Edit country",
+      "formDescription": "Accounts, syndicates and practice locations are in a country.",
+      "name": "Name in English",
+      "namePlaceholder": "Lebanon",
+      "nameHint": "Pages show the name in their own language, from the ISO code.",
+      "iso": "ISO code",
+      "isoPlaceholder": "LB",
+      "isoFormat": "Use the 2-letter ISO code",
+      "isoTaken": "Another country has this ISO code",
+      "currency": "Currency",
+      "currencyPlaceholder": "LBP",
+      "currencyFormat": "Use the 3-letter currency code",
+      "phoneCode": "Phone code",
+      "phoneCodePlaceholder": "+961",
+      "phoneCodeFormat": "Use + then 1 to 4 digits",
+      "region": "Region",
+      "regionPlaceholder": "Middle East",
+      "activeHint": "Turn this off to take it out of service: no one new can pick it.",
+      "deleteTitle": "Delete {name}?",
+      "deleteDescription": "It is removed for good. A country accounts or syndicates use can't be deleted: turn it off instead.",
+      "inUse": "Accounts or syndicates use this country, so it can't be deleted. Turn it off instead."
+    }
   }
 }

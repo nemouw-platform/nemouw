@@ -6,9 +6,12 @@ import type {
 } from "@workspace/api"
 import { z } from "zod"
 
-import { isPhoneNumber } from "@/components/form/phone-input/phone"
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules, parseAmount } from "@/lib/forms/validation"
+import { optionalPhone } from "@workspace/dashboard/phone"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+  parseAmount,
+} from "@workspace/auth/forms"
 
 /** Named like the API body, so server field errors map 1:1 */
 export const DETAILS_FIELDS = [
@@ -31,9 +34,9 @@ export const PRIMARY_LANGUAGES = [
   "fr",
 ] as const satisfies readonly ApiLocale[]
 
-// Sanity caps (the backend only asks for 0 or more)
-const MAX_YEARS_OF_EXPERIENCE = 70
-const MAX_AGE = 120
+/** The backend's limit on years of experience and on ages treated */
+const MAX_YEARS_OF_EXPERIENCE = 100
+const MAX_AGE = 100
 /** The backend's PriceRangeUpdate.MAX_PRICE */
 const MAX_PRICE = 99_999_999.99
 interface DetailsMessages {
@@ -57,11 +60,7 @@ export function createDetailsSchema(
       gender: z.enum(["", ...GENDERS]),
       primary_language: z.enum(["", ...PRIMARY_LANGUAGES]),
       // International ("+96170123456"), as PhoneInput gives it
-      whatsapp_number: z
-        .string()
-        .refine((value) => value === "" || isPhoneNumber(value), {
-          message: messages.phoneFormat,
-        }),
+      whatsapp_number: optionalPhone(messages.phoneFormat),
       min_age_treated: rules.optionalCount(MAX_AGE),
       max_age_treated: rules.optionalCount(MAX_AGE),
       // A "from" price alone is fine; "up to" needs it

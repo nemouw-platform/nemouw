@@ -76,6 +76,25 @@ test.describe("specialist dashboard", () => {
     await expect(page.getByText("2 of 6 done")).toBeVisible()
   })
 
+  test("emptying a language removes its text", async ({ page }) => {
+    await page.getByRole("link", { name: "Profile" }).first().click()
+    await page.getByRole("tab", { name: "Français" }).click()
+    const french = page.getByRole("tabpanel", { name: "Français" })
+    const bio = french.getByRole("textbox", { name: "Bio" })
+    await bio.fill("J'aide les enfants à trouver leurs mots.")
+    await french.getByRole("button", { name: "Save French text" }).click()
+    await expect(french.getByRole("status")).toHaveText("Saved")
+
+    // Every field empty: the French text goes, so patients reading in French
+    // get another language rather than an empty profile
+    await bio.fill("")
+    await french.getByRole("button", { name: "Save French text" }).click()
+    await expect(french.getByRole("status")).toHaveText("Removed")
+    await page.reload()
+    await page.getByRole("tab", { name: "Français" }).click()
+    await expect(bio).toHaveValue("")
+  })
+
   test("the phone field starts on the visitor's country, found on the server", async ({
     page,
   }) => {
@@ -102,11 +121,14 @@ test.describe("specialist dashboard", () => {
     // Ready to type the number
     await expect(page.getByLabel("WhatsApp number")).toBeFocused()
     await expect(country.locator("img")).toHaveAttribute("src", "/flags/LB.svg")
-    expect(
-      await country
-        .locator("img")
-        .evaluate((img: HTMLImageElement) => img.naturalWidth)
-    ).toBeGreaterThan(0)
+    // Loaded, not just requested (the file can take a moment)
+    await expect
+      .poll(() =>
+        country
+          .locator("img")
+          .evaluate((img: HTMLImageElement) => img.naturalWidth)
+      )
+      .toBeGreaterThan(0)
 
     // A pasted international number picks its own country
     await page.getByLabel("WhatsApp number").fill("+33 6 12 34 56 78")

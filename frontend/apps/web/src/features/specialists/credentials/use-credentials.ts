@@ -31,34 +31,3 @@ export function useCredentials() {
 
   return { credentials, isLoading, failed, error, retry, saved, removed }
 }
-
-/**
- * Opens a credential's private document in a new tab, through a link that
- * lasts a few minutes. The tab opens on the click itself (so pop-up blockers
- * allow it) and is pointed at the link once it arrives.
- */
-export function useDocumentLink(credentialId: string | undefined) {
-  const [opening, setOpening] = React.useState(false)
-  const [failed, setFailed] = React.useState(false)
-
-  const open = React.useCallback(async () => {
-    if (!credentialId) return
-    const tab = window.open("", "_blank")
-    setOpening(true)
-    setFailed(false)
-    try {
-      const { url } = await credentialsApi.documentLink(credentialId)
-      if (tab && url) {
-        tab.opener = null
-        tab.location.href = url
-      }
-    } catch {
-      tab?.close()
-      setFailed(true)
-    } finally {
-      setOpening(false)
-    }
-  }, [credentialId])
-
-  return { open, opening, failed }
-}

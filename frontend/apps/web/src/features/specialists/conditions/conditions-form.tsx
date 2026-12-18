@@ -11,8 +11,8 @@ import { SearchIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import { SubmitButton } from "@/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   conditionLabel,
   matchesCondition,
@@ -20,7 +20,7 @@ import {
   sortConditions,
 } from "@/features/specialists/conditions/conditions"
 import { specialistsApi } from "@/lib/api"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { useFormRequest } from "@workspace/auth/forms"
 
 interface ConditionsFormProps {
   /** Every condition there is to pick */

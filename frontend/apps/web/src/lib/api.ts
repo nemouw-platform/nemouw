@@ -4,12 +4,16 @@ import {
   createConditionsApi,
   createCountriesApi,
   createCredentialsApi,
+  createDiscoveryApi,
   createLocationsApi,
+  createReviewsApi,
   createSpecialistsApi,
   createSyndicatesApi,
 } from "@workspace/api"
 
-import { endSession } from "@/features/auth/session/end-session"
+import { endSession } from "@workspace/auth/session"
+
+import { isGuestPath } from "@/features/auth/session/routes"
 
 // Inlined into the browser bundle at build time (see .env.example)
 const baseUrl = process.env.NEXT_PUBLIC_API_URL
@@ -27,7 +31,7 @@ if (!baseUrl) {
  */
 export const apiClient = createApiClient({
   baseUrl,
-  onSessionExpired: () => endSession(() => authApi.logout()),
+  onSessionExpired: () => endSession(() => authApi.logout(), isGuestPath),
 })
 
 export const authApi = createAuthApi(apiClient)
@@ -38,7 +42,11 @@ export const countriesApi = createCountriesApi(apiClient)
 
 export const credentialsApi = createCredentialsApi(apiClient)
 
+export const discoveryApi = createDiscoveryApi(apiClient)
+
 export const locationsApi = createLocationsApi(apiClient)
+
+export const reviewsApi = createReviewsApi(apiClient)
 
 export const specialistsApi = createSpecialistsApi(apiClient)
 

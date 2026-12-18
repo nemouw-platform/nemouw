@@ -10,8 +10,8 @@ import {
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import type { ControlProps } from "@/components/form/form-field"
-import { FileTypeIcon } from "@/components/upload/file-icon"
+import type { ControlProps } from "@workspace/ui/components/form/form-field"
+import { FileTypeIcon } from "@workspace/ui/components/file-type-icon"
 import {
   DropZone,
   useFilePicker,

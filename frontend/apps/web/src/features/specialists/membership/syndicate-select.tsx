@@ -3,8 +3,8 @@
 import type { SyndicateSummary } from "@workspace/api"
 import { useTranslations } from "next-intl"
 
-import type { ControlProps } from "@/components/form/form-field"
-import { SelectControl } from "@/components/form/select-control"
+import type { ControlProps } from "@workspace/ui/components/form/form-field"
+import { SelectControl } from "@workspace/ui/components/form/select-control"
 
 interface SyndicateSelectProps extends ControlProps {
   syndicates: SyndicateSummary[]

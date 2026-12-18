@@ -34,3 +34,6 @@ export function isLocale(value: unknown): value is Locale {
 export function localeDirection(locale: Locale): "ltr" | "rtl" {
   return rtlLocales.has(locale) ? "rtl" : "ltr"
 }
+
+export { regionName } from "./region-names"
+export { localizedLabel, type LocalizedLabels } from "./localized-label"

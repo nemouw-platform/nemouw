@@ -20,14 +20,14 @@ public enum SpecialistVerificationStatus {
         return code;
     }
 
-    static Optional<SpecialistVerificationStatus> tryFrom(String code) {
+    public static Optional<SpecialistVerificationStatus> tryFrom(String code) {
         for (SpecialistVerificationStatus v : values()) {
             if (v.code.equals(code)) return Optional.of(v);
         }
         return Optional.empty();
     }
 
-    static SpecialistVerificationStatus fromCode(String code) {
+    public static SpecialistVerificationStatus fromCode(String code) {
         return tryFrom(code).orElseThrow(() ->
                 new IllegalArgumentException("Unknown SpecialistVerificationStatus code: " + code));
     }

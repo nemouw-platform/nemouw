@@ -1,8 +1,8 @@
 "use client"
 
-import { FormAlert } from "@/components/form/form-alert"
-import { FormField } from "@/components/form/form-field"
-import { SubmitButton } from "@/components/form/submit-button"
+import { FormAlert } from "@workspace/ui/components/form/form-alert"
+import { FormField } from "@workspace/ui/components/form/form-field"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { FieldGroup } from "@workspace/ui/components/field"
 import { useTranslations } from "next-intl"
@@ -12,11 +12,11 @@ import { Controller, useForm } from "react-hook-form"
 import {
   AuthPrompt,
   AuthPromptLink,
-} from "@/features/auth/components/auth-prompt"
+  ResendPrompt,
+  richText,
+} from "@workspace/auth/components"
 import { CodeInput } from "@/features/auth/components/code-input"
-import { ResendPrompt } from "@/features/auth/components/resend-prompt"
 import { OTP_LENGTH } from "@/features/auth/lib/constants"
-import { richText } from "@/features/auth/lib/rich-text"
 import { useResendCode } from "@/features/auth/verify/use-resend-code"
 import { useVerifyCode } from "@/features/auth/verify/use-verify-code"
 import {

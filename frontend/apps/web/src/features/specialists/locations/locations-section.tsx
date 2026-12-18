@@ -2,14 +2,13 @@
 
 import { Button } from "@workspace/ui/components/button"
 import { Card, CardContent } from "@workspace/ui/components/card"
-import { Skeleton } from "@workspace/ui/components/skeleton"
+import { DataList, EmptyState } from "@workspace/ui/components/data-list"
 import { MapPinIcon, PlusIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { LoadError } from "@/components/load-error"
-import { PageHeader } from "@/components/page-header"
-import { FormDialog } from "@/features/dashboard/form-dialog"
+import { FormDialog, LoadError } from "@workspace/dashboard/components"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import { HoursEditor } from "@/features/specialists/hours/hours-editor"
 import { toWindows } from "@/features/specialists/hours/hours"
 import {
@@ -18,8 +17,8 @@ import {
 } from "@/features/specialists/locations/location-card"
 import { LocationForm } from "@/features/specialists/locations/location-form"
 import { useLocations } from "@/features/specialists/locations/use-locations"
-import { generalErrorMessage } from "@/lib/forms/api-errors"
-import { CardHeading } from "@/features/dashboard/card-heading"
+import { generalErrorMessage } from "@workspace/auth/forms"
+import { CardHeading } from "@workspace/ui/components/card-heading"
 
 /**
  * The popup's content: a location's details (a new one without id), or the
@@ -55,49 +54,43 @@ export function LocationsSection() {
     </Button>
   )
 
-  let body: React.ReactNode
-  if (data.failure) {
-    body = (
-      <LoadError
-        message={generalErrorMessage(data.failure.error, tFormErrors)}
-        onRetry={data.failure.retry}
-      />
-    )
-  } else if (data.isLoading) {
-    body = <Skeleton className="h-48 w-full rounded-xl" />
-  } else if (sorted.length === 0) {
-    body = (
-      <Card>
-        <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-          <MapPinIcon aria-hidden className="size-8 text-muted-foreground" />
-          <div className="flex flex-col gap-1">
-            <p className="font-medium">{t("empty.title")}</p>
-            <p className="max-w-sm text-sm text-pretty text-muted-foreground">
-              {t("empty.description")}
-            </p>
-          </div>
-          {addButton}
-        </CardContent>
-      </Card>
-    )
-  } else {
-    body = sorted.map((location) => {
-      const id = location.id ?? ""
-      return (
-        <LocationCard
-          key={id}
-          location={location}
-          countryName={data.countryName(location.country_id)}
-          hours={toWindows(data.hours, id)}
-          hasOthers={sorted.length > 1}
-          onEdit={() => setEditing({ kind: "location", id })}
-          onEditHours={() => setEditing({ kind: "hours", id })}
-          onSaved={data.savedLocation}
-          onRemoved={data.removedLocation}
+  const body = data.failure ? (
+    <LoadError
+      message={generalErrorMessage(data.failure.error, tFormErrors)}
+      onRetry={data.failure.retry}
+    />
+  ) : (
+    <DataList
+      label={t("title")}
+      loading={data.isLoading}
+      items={sorted}
+      getKey={(location) => location.id ?? ""}
+      className="gap-6"
+      empty={
+        <EmptyState
+          icon={MapPinIcon}
+          title={t("empty.title")}
+          description={t("empty.description")}
+          action={addButton}
         />
-      )
-    })
-  }
+      }
+      renderCard={(location) => {
+        const id = location.id ?? ""
+        return (
+          <LocationCard
+            location={location}
+            countryName={data.countryName(location.country_id)}
+            hours={toWindows(data.hours, id)}
+            hasOthers={sorted.length > 1}
+            onEdit={() => setEditing({ kind: "location", id })}
+            onEditHours={() => setEditing({ kind: "hours", id })}
+            onSaved={data.savedLocation}
+            onRemoved={data.removedLocation}
+          />
+        )
+      }}
+    />
+  )
 
   /** The popup's form for what is being edited */
   let form: React.ReactNode = null

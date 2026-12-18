@@ -18,9 +18,10 @@ function Logo({ locale = "en", className, ...props }: LogoProps) {
       width={200}
       height={100}
       alt="Nemouw"
-      className={cn("h-10 w-auto dark:brightness-0 dark:invert", className)}
+      className={cn("h-10 w-auto", className)}
       {...props}
     />
+    //  dark:brightness-0 dark:invert
   )
 }
 

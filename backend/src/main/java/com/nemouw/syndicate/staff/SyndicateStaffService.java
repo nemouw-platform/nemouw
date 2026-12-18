@@ -1,17 +1,18 @@
 package com.nemouw.syndicate.staff;
 
-import com.nemouw.user.api.AccountService;
-import com.nemouw.user.api.InviteService;
-import com.nemouw.user.api.InviteService.Invite;
 import com.nemouw.common.enums.LocaleCode;
 import com.nemouw.common.enums.UserRole;
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
 import com.nemouw.common.util.Validator;
+import com.nemouw.syndicate.SyndicateLookup;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffEmailRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffInviteRequest;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffResponse;
 import com.nemouw.syndicate.staff.SyndicateStaffDtos.SyndicateStaffUpdateRequest;
+import com.nemouw.user.api.AccountService;
+import com.nemouw.user.api.InviteService;
+import com.nemouw.user.api.InviteService.Invite;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -32,8 +33,9 @@ class SyndicateStaffService {
     private final InviteService invites;
     private final SyndicateStaffAssembler assembler;
     private final TransactionTemplate tx;
+    private final SyndicateLookup syndicates;
 
-    SyndicateStaffService(SyndicateStaffRepository staff,
+    SyndicateStaffService(SyndicateStaffRepository staff, SyndicateLookup syndicates,
                           AccountService accounts, InviteService invites,
                           SyndicateStaffAssembler assembler, TransactionTemplate tx) {
         this.staff = staff;
@@ -41,6 +43,7 @@ class SyndicateStaffService {
         this.invites = invites;
         this.assembler = assembler;
         this.tx = tx;
+        this.syndicates = syndicates;
     }
 
     @Transactional(readOnly = true)
@@ -54,6 +57,8 @@ class SyndicateStaffService {
     }
 
     public SyndicateStaffResponse invite(UUID syndicateId, SyndicateStaffInviteRequest req) {
+        requireSyndicate(syndicateId);
+
         new Validator()
                 .required("first_name", req.firstName())
                 .required("last_name", req.lastName())
@@ -64,8 +69,8 @@ class SyndicateStaffService {
                 .maxLength("title", req.title(), TEXT_MAX)
                 .throwIfInvalid();
 
-        Created created = tx.execute(status -> {
-            requireSyndicate(syndicateId);
+        Created created = tx.execute(_ -> {
+            requireSyndicate(syndicateId);   // re-check inside the tx in case it was deleted concurrently
             Invite invite = invites.createPendingAccount(
                     UserRole.SYNDICATE_STAFF, req.firstName(), req.lastName(), req.email());
             UUID memberId = staff.insertMember(syndicateId, invite.userId(), strip(req.title()));
@@ -77,12 +82,15 @@ class SyndicateStaffService {
 
     @Transactional
     SyndicateStaffResponse updateTitle(UUID syndicateId, UUID staffId, SyndicateStaffUpdateRequest req) {
+        findRow(syndicateId, staffId);
+
         new Validator()
                 .required("title", req.title())
                 .maxLength("title", req.title(), TEXT_MAX)
                 .throwIfInvalid();
+
         if (!staff.updateTitle(staffId, syndicateId, strip(req.title()))) {
-            throw new ApiException(ErrorCode.NOT_FOUND);
+            throw new ApiException(ErrorCode.NOT_FOUND);   // deleted concurrently
         }
         return assembler.toResponse(findRow(syndicateId, staffId));
     }
@@ -93,10 +101,9 @@ class SyndicateStaffService {
      */
     SyndicateStaffResponse changePendingEmail(UUID syndicateId, UUID staffId,
                                               SyndicateStaffEmailRequest req) {
-        new Validator().requiredEmail("email", req.email()).throwIfInvalid();
-
-        Created created = tx.execute(status -> {
+        Created created = tx.execute(_ -> {
             SyndicateStaffRow member = findRow(syndicateId, staffId);
+            new Validator().requiredEmail("email", req.email()).throwIfInvalid();
             Invite invite = invites.changePendingEmail(member.userId(), req.email());
             return new Created(assembler.toResponse(findRow(syndicateId, staffId)), invite);
         });
@@ -113,10 +120,12 @@ class SyndicateStaffService {
     }
 
     private void requireSyndicate(UUID syndicateId) {
-        if (!staff.syndicateExists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
+        if (!syndicates.exists(syndicateId)) throw new ApiException(ErrorCode.NOT_FOUND);
     }
 
-    /** Both ids must match: a staff id from another syndicate is a 404, never a cross-syndicate edit. */
+    /**
+     * Both ids must match: a staff id from another syndicate is a 404, never a cross-syndicate edit.
+     */
     private SyndicateStaffRow findRow(UUID syndicateId, UUID staffId) {
         return staff.findInSyndicate(staffId, syndicateId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND));

@@ -1,8 +1,8 @@
 package com.nemouw.user.token;
 
-import com.nemouw.user.token.VerificationTokenRepository.ClaimedToken;
 import com.nemouw.common.config.AppProperties;
 import com.nemouw.support.ShippedProperties;
+import com.nemouw.user.token.VerificationTokenRepository.ClaimedToken;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -66,6 +66,7 @@ class VerificationTokensTest {
         AppProperties.Security security = new AppProperties.Security(
                 base.security().jwtSecret(),
                 secret,
+                base.security().analyticsHashSecret(),
                 base.security().cookieSecure(),
                 base.security().trustProxy(),
                 base.security().accessTtlSeconds(),

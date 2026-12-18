@@ -1,0 +1,57 @@
+{
+  "name": "@workspace/dashboard",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.2",
+    "@workspace/api": "workspace:*",
+    "@workspace/auth": "workspace:*",
+    "@workspace/i18n": "workspace:*",
+    "@workspace/ui": "workspace:*",
+    "country-flag-icons": "^1.6.20",
+    "libphonenumber-js": "^1.13.16",
+    "lucide-react": "^1.68.0",
+    "next": "16.4.5",
+    "next-intl": "^4.14.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.91.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@workspace/eslint-config": "workspace:*",
+    "@workspace/typescript-config": "workspace:*",
+    "eslint": "^10",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  },
+  "exports": {
+    "./config": "./src/config.tsx",
+    "./components": "./src/components/index.ts",
+    "./credentials": "./src/credentials/index.ts",
+    "./review": "./src/review/index.ts",
+    "./shell": "./src/shell/index.ts",
+    "./queue": "./src/queue/index.ts",
+    "./i18n/messages": "./src/i18n/messages.ts",
+    "./messages/*": "./src/messages/*",
+    "./phone": "./src/phone/index.ts",
+    "./phone/flags-route": "./src/phone/flags-route.ts",
+    "./visitor-country": "./src/visitor-country/index.ts",
+    "./visitor-country/server": "./src/visitor-country/server.ts",
+    "./staff": "./src/staff/index.ts",
+    "./syndicate-details": "./src/syndicate-details/index.ts",
+    "./paged-list": "./src/paged-list/index.ts",
+    "./invite": "./src/invite/index.ts",
+    "./crud": "./src/crud/index.ts"
+  }
+}

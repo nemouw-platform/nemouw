@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import {
   hasBio,
   toAboutValues,
+  isEmpty,
   toWriteRequest,
 } from "@/features/specialists/about/about-schema"
 
@@ -26,5 +27,10 @@ describe("about values", () => {
     expect(hasBio(undefined)).toBe(false)
     expect(hasBio({ bio: "  ", title: "Orthophoniste" })).toBe(false)
     expect(hasBio({ bio: "Bonjour" })).toBe(true)
+  })
+
+  it("isEmpty only when every field is blank", () => {
+    expect(isEmpty({ title: " ", headline: "", bio: "" })).toBe(true)
+    expect(isEmpty({ title: "", headline: "", bio: "Bonjour" })).toBe(false)
   })
 })

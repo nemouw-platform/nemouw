@@ -1,18 +1,343 @@
 {
   "Metadata": {
     "title": "Administration Nemouw",
-    "description": "Tableau de bord du personnel pour la vérification des qualifications et la modération."
+    "description": "Le tableau de bord du personnel de Nemouw : syndicats, spécialistes, comptes et listes de recherche des patients."
   },
-  "Common": {
-    "toggleTheme": "Changer de thème",
-    "language": "Langue"
+  "Auth": {
+    "brand": {
+      "headline": "Gardez Nemouw <em>digne de confiance</em>.",
+      "description": "Le tableau de bord d'administration est l'endroit où l'équipe Nemouw veille sur la plateforme dont les patients dépendent.",
+      "duties": {
+        "verify": "Créez les syndicats et leurs responsables, pour que seuls des spécialistes vérifiés atteignent les patients.",
+        "accounts": "Invitez des administrateurs, gérez les comptes et suspendez ceux qui enfreignent les règles.",
+        "lists": "Tenez à jour les spécialités, les troubles et les pays."
+      }
+    }
   },
-  "Dashboard": {
-    "tagline": "Tableau de bord du personnel : vérification des qualifications et modération."
+  "Login": {
+    "metaTitle": "Connexion",
+    "title": "Connexion à l'administration Nemouw",
+    "description": "Réservé à l'équipe Nemouw. Utilisez l'e-mail avec lequel vous avez été invité.",
+    "errors": {
+      "notAllowed": "Seuls les administrateurs Nemouw peuvent se connecter ici. Les spécialistes et le personnel des syndicats se connectent sur le site principal."
+    }
+  },
+  "ForgotPassword": {
+    "metaTitle": "Réinitialiser votre mot de passe",
+    "description": "Saisissez l'e-mail avec lequel vous avez été invité. Nous vous enverrons un lien pour choisir un nouveau mot de passe."
+  },
+  "ResetPassword": {
+    "metaTitle": "Choisir un nouveau mot de passe"
+  },
+  "Nav": {
+    "label": "Administration",
+    "home": "Vue d'ensemble",
+    "syndicates": "Syndicats",
+    "specialists": "Spécialistes",
+    "users": "Utilisateurs",
+    "admins": "Admins",
+    "catalog": "Catalogue"
+  },
+  "Home": {
+    "metaTitle": "Vue d'ensemble",
+    "title": "Vue d'ensemble",
+    "description": "Ce qui vous attend sur Nemouw.",
+    "review": {
+      "title": "Spécialistes à examiner",
+      "count": "{count, plural, =0 {Personne n'attend de décision.} one {# spécialiste attend une décision.} other {# spécialistes attendent une décision.}}",
+      "open": "Voir les spécialistes"
+    }
+  },
+  "Syndicates": {
+    "metaTitle": "Syndicats",
+    "title": "Syndicats",
+    "description": "Les syndicats professionnels qui vérifient les spécialistes, un par spécialité et par pays.",
+    "new": "Nouveau syndicat",
+    "list": "Syndicats",
+    "searchLabel": "Rechercher un syndicat",
+    "searchPlaceholder": "Nom, spécialité ou pays",
+    "empty": "Aucun syndicat pour l'instant. Créez le premier et son responsable.",
+    "noMatch": "Aucun syndicat ne correspond à « {search} ».",
+    "create": {
+      "title": "Nouveau syndicat",
+      "description": "Créez le syndicat, puis son responsable. Le responsable reçoit un e-mail pour choisir un mot de passe et peut inviter le reste de l'équipe.",
+      "name": "Nom",
+      "namePlaceholder": "Syndicat libanais des orthophonistes",
+      "specialty": "Spécialité",
+      "specialtyPlaceholder": "Choisissez une spécialité",
+      "country": "Pays",
+      "countryPlaceholder": "Choisissez un pays",
+      "contactEmail": "E-mail de contact",
+      "contactEmailPlaceholder": "contact@syndicat.org.lb",
+      "contactPhone": "Téléphone de contact",
+      "phoneFormat": "Saisissez un numéro de téléphone valide",
+      "owner": "Responsable",
+      "ownerHint": "La personne qui gère le syndicat sur Nemouw. Vous pourrez confier ce rôle à un autre membre plus tard.",
+      "ownerFirstName": "Prénom",
+      "ownerFirstNamePlaceholder": "Rana",
+      "ownerLastName": "Nom",
+      "ownerLastNamePlaceholder": "Haddad",
+      "ownerEmail": "E-mail",
+      "ownerEmailPlaceholder": "rana@syndicat.org.lb",
+      "exists": "Cette spécialité a déjà un syndicat dans ce pays.",
+      "emailTaken": "Cet e-mail a déjà un compte Nemouw.",
+      "submit": "Créer le syndicat",
+      "creating": "Création…",
+      "cancel": "Annuler"
+    },
+    "view": {
+      "metaTitle": "Syndicat",
+      "back": "Tous les syndicats",
+      "notFound": "Ce syndicat est introuvable. Revenez à la liste et ouvrez-le depuis celle-ci.",
+      "specialists": "Spécialistes",
+      "staffTitle": "Équipe",
+      "staffDescription": "Les personnes qui examinent les spécialistes pour ce syndicat. Corrigez l'e-mail d'une invitation ou confiez la responsabilité à quelqu'un d'autre."
+    }
+  },
+  "Specialists": {
+    "metaTitle": "Spécialistes",
+    "title": "Spécialistes",
+    "description": "Tous les spécialistes de Nemouw, tous syndicats confondus. Ouvrez-en un pour vérifier ses informations et ses justificatifs.",
+    "syndicateFilter": "Syndicat",
+    "allSyndicates": "Tous les syndicats",
+    "review": {
+      "metaTitle": "Examiner un spécialiste",
+      "back": "Tous les spécialistes",
+      "title": "Examiner un spécialiste",
+      "description": "Vérifiez d'abord ses justificatifs, puis décidez pour le spécialiste. Vérifier les justificatifs ne vérifie pas le spécialiste."
+    }
+  },
+  "Review": {
+    "reason": {
+      "placeholder": "Le numéro de licence ne correspond pas au registre du syndicat."
+    },
+    "queue": {
+      "empty": {
+        "toReview": "Rien à examiner. Les nouveaux spécialistes apparaissent ici dès qu'ils choisissent un syndicat.",
+        "verified": "Aucun spécialiste vérifié ici.",
+        "rejected": "Aucun spécialiste refusé ici.",
+        "all": "Aucun spécialiste ici pour l'instant."
+      }
+    },
+    "specialist": {
+      "explain": {
+        "pending": "Pas encore examiné. Les patients ne peuvent pas le trouver tant qu'il n'est pas vérifié."
+      },
+      "rejectedBecause": "Refusé : {reason}",
+      "credentialsDescription": "Ouvrez chaque document et comparez-le au registre du syndicat.",
+      "notFound": "Nous n'avons pas trouvé ce spécialiste. Revenez à la liste et ouvrez-le depuis celle-ci."
+    }
+  },
+  "Accounts": {
+    "role": {
+      "admin": "Admin",
+      "syndicate_staff": "Équipe de syndicat",
+      "specialist": "Spécialiste",
+      "patient": "Patient"
+    },
+    "status": {
+      "pending": "Invité",
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "deleted": "Supprimé"
+    },
+    "suspend": {
+      "action": "Suspendre",
+      "title": "Suspendre {name} ?",
+      "description": "La personne est déconnectée et ne peut plus se connecter tant que vous ne levez pas la suspension. Rien d'autre ne change sur le compte.",
+      "confirm": "Suspendre",
+      "cancel": "Annuler"
+    },
+    "unsuspend": {
+      "action": "Lever la suspension",
+      "title": "Lever la suspension de {name} ?",
+      "description": "La personne peut se reconnecter tout de suite.",
+      "confirm": "Lever la suspension",
+      "cancel": "Annuler"
+    },
+    "invalidTarget": "Ce compte ne peut pas être modifié ici.",
+    "you": "(vous)"
+  },
+  "Users": {
+    "metaTitle": "Utilisateurs",
+    "title": "Utilisateurs",
+    "description": "Tous les comptes sur Nemouw, quel que soit leur rôle, du plus récent au plus ancien. Ouvrez-en un pour corriger ses informations ou le suspendre.",
+    "tabsLabel": "Afficher",
+    "tabs": {
+      "all": "Tous",
+      "active": "Actifs",
+      "pending": "Invités",
+      "suspended": "Suspendus"
+    },
+    "roleFilter": "Rôle",
+    "allRoles": "Tous les rôles",
+    "searchLabel": "Rechercher par nom ou e-mail",
+    "searchPlaceholder": "Nom ou e-mail",
+    "empty": "Aucun compte ici.",
+    "noMatch": "Aucun compte ne correspond à « {search} ».",
+    "view": {
+      "metaTitle": "Compte",
+      "back": "Tous les utilisateurs",
+      "notFound": "Ce compte est introuvable. Revenez à la liste et ouvrez-le depuis celle-ci.",
+      "role": "Rôle",
+      "status": "Statut",
+      "joined": "Inscription",
+      "lastLogin": "Dernière connexion",
+      "never": "Jamais",
+      "adminPage": "Accès admin"
+    },
+    "form": {
+      "title": "Informations du compte",
+      "description": "Le nom que les autres voient, et le pays de la personne. Son e-mail et son mot de passe restent les siens à modifier.",
+      "firstName": "Prénom",
+      "firstNamePlaceholder": "Rana",
+      "lastName": "Nom",
+      "lastNamePlaceholder": "Haddad",
+      "country": "Pays",
+      "language": "Langue des e-mails",
+      "languageHint": "La langue des e-mails que Nemouw lui envoie",
+      "notSet": "Non renseigné",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré"
+    }
+  },
+  "Admins": {
+    "metaTitle": "Admins",
+    "title": "Admins",
+    "description": "Les personnes qui font tourner Nemouw. Invitez un collègue, ou suspendez un admin qui ne doit plus se connecter.",
+    "list": "Admins",
+    "searchLabel": "Rechercher un admin",
+    "searchPlaceholder": "Nom ou e-mail",
+    "noMatch": "Aucun admin ne correspond à « {search} ».",
+    "invite": {
+      "action": "Inviter un admin",
+      "title": "Inviter un admin",
+      "description": "Nous lui enverrons un lien pour choisir son mot de passe. Ensuite, la personne pourra se connecter ici.",
+      "submit": "Envoyer l'invitation",
+      "sending": "Envoi…",
+      "cancel": "Annuler"
+    },
+    "view": {
+      "metaTitle": "Admin",
+      "back": "Tous les admins",
+      "notFound": "Cet admin est introuvable. Revenez à la liste et ouvrez-le depuis celle-ci.",
+      "status": "Statut",
+      "joined": "Inscription",
+      "editAccount": "Modifier le compte",
+      "isYou": "C'est vous. Un autre admin peut suspendre votre accès, vous non.",
+      "pendingHint": "La personne n'a pas encore accepté l'invitation, son accès ne peut donc pas être suspendu. Le lien est valable 24 heures."
+    }
   },
   "NotFound": {
     "title": "Page introuvable",
     "description": "La page que vous recherchez n'existe pas.",
     "backHome": "Retour à l'accueil"
+  },
+  "Staff": {
+    "form": {
+      "editDescription": "Le rôle de {name} dans le syndicat."
+    }
+  },
+  "Catalog": {
+    "title": "Catalogue",
+    "description": "Les spécialités, les troubles et les pays parmi lesquels on choisit sur Nemouw.",
+    "navLabel": "Listes du catalogue",
+    "tabs": {
+      "specialties": "Spécialités",
+      "conditions": "Troubles",
+      "countries": "Pays"
+    },
+    "retired": "Retiré",
+    "lookupForm": {
+      "code": "Code",
+      "codeHint": "Lettres minuscules, chiffres et _, en commençant par une lettre. Les liens et les filtres l’utilisent.",
+      "codeFormat": "Utilisez 2 à 50 lettres minuscules, chiffres ou _, en commençant par une lettre",
+      "codeTaken": "Ce code est déjà utilisé",
+      "name": "Nom",
+      "nameHint": "Pour l’équipe ; le public voit les libellés.",
+      "labels": "Ce que le public voit",
+      "labelsHint": "L’anglais est obligatoire. Sans libellé français ou arabe, l’anglais s’affiche.",
+      "label": "Libellé en anglais",
+      "labelFr": "Libellé en français",
+      "labelAr": "Libellé en arabe",
+      "description": "Description",
+      "descriptionPlaceholder": "Une courte note sur ce qu’il couvre",
+      "active": "En service",
+      "cancel": "Annuler",
+      "create": "Ajouter",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "specialties": {
+      "metaTitle": "Spécialités",
+      "add": "Nouvelle spécialité",
+      "list": "Spécialités",
+      "searchLabel": "Rechercher des spécialités",
+      "searchPlaceholder": "Rechercher par nom ou code",
+      "empty": "Aucune spécialité pour l’instant",
+      "noMatch": "Aucune spécialité ne correspond à « {search} »",
+      "createTitle": "Nouvelle spécialité",
+      "editTitle": "Modifier la spécialité",
+      "formDescription": "Les syndicats et les spécialistes sont rattachés à une spécialité.",
+      "codePlaceholder": "speech_therapy",
+      "namePlaceholder": "Speech therapy",
+      "labelPlaceholder": "Speech therapist",
+      "labelFrPlaceholder": "Orthophoniste",
+      "labelArPlaceholder": "معالج نطق",
+      "activeHint": "Une spécialité n’est jamais supprimée. Décochez pour la retirer : aucun nouveau syndicat ni spécialiste ne pourra la choisir."
+    },
+    "conditions": {
+      "metaTitle": "Troubles",
+      "add": "Nouveau trouble",
+      "list": "Troubles",
+      "searchLabel": "Rechercher des troubles",
+      "searchPlaceholder": "Rechercher par nom ou code",
+      "empty": "Aucun trouble pour l’instant",
+      "noMatch": "Aucun trouble ne correspond à « {search} »",
+      "createTitle": "Nouveau trouble",
+      "editTitle": "Modifier le trouble",
+      "formDescription": "Les spécialistes indiquent les troubles qu’ils traitent ; les patients les recherchent ainsi.",
+      "codePlaceholder": "stuttering",
+      "namePlaceholder": "Stuttering",
+      "labelPlaceholder": "Stuttering",
+      "labelFrPlaceholder": "Bégaiement",
+      "labelArPlaceholder": "التأتأة",
+      "activeHint": "Décochez pour que les spécialistes ne puissent plus l’ajouter. Ceux qui le traitent le gardent.",
+      "deleteTitle": "Supprimer {name} ?",
+      "deleteDescription": "Il est supprimé définitivement. Un trouble traité par des spécialistes ne peut pas être supprimé : décochez « En service » à la place.",
+      "inUse": "Des spécialistes traitent ce trouble, il ne peut donc pas être supprimé. Mettez-le hors service à la place."
+    },
+    "countries": {
+      "metaTitle": "Pays",
+      "add": "Nouveau pays",
+      "list": "Pays",
+      "searchLabel": "Rechercher des pays",
+      "searchPlaceholder": "Rechercher par nom, code ISO ou indicatif",
+      "empty": "Aucun pays pour l’instant",
+      "noMatch": "Aucun pays ne correspond à « {search} »",
+      "createTitle": "Nouveau pays",
+      "editTitle": "Modifier le pays",
+      "formDescription": "Les comptes, les syndicats et les lieux d’exercice sont situés dans un pays.",
+      "name": "Nom en anglais",
+      "namePlaceholder": "Lebanon",
+      "nameHint": "Les pages affichent le nom dans leur langue, d’après le code ISO.",
+      "iso": "Code ISO",
+      "isoPlaceholder": "LB",
+      "isoFormat": "Utilisez le code ISO à 2 lettres",
+      "isoTaken": "Un autre pays a ce code ISO",
+      "currency": "Devise",
+      "currencyPlaceholder": "LBP",
+      "currencyFormat": "Utilisez le code de devise à 3 lettres",
+      "phoneCode": "Indicatif",
+      "phoneCodePlaceholder": "+961",
+      "phoneCodeFormat": "Utilisez + puis 1 à 4 chiffres",
+      "region": "Région",
+      "regionPlaceholder": "Middle East",
+      "activeHint": "Décochez pour le mettre hors service : personne de nouveau ne pourra le choisir.",
+      "deleteTitle": "Supprimer {name} ?",
+      "deleteDescription": "Il est supprimé définitivement. Un pays utilisé par des comptes ou des syndicats ne peut pas être supprimé : mettez-le hors service à la place.",
+      "inUse": "Des comptes ou des syndicats utilisent ce pays, il ne peut donc pas être supprimé. Mettez-le hors service à la place."
+    }
   }
 }

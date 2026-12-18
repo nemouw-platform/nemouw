@@ -618,7 +618,7 @@ export interface paths {
         };
         /**
          * List a syndicate's specialists
-         * @description Every specialist of the syndicate in any verification or account status, unlike public discovery.
+         * @description Every specialist of the syndicate in any verification or account status, unlike public discovery. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
          */
         get: operations["listSyndicateSpecialists"];
         put?: never;
@@ -638,7 +638,7 @@ export interface paths {
         };
         /**
          * List all specialists
-         * @description Global counterpart of `listSyndicateSpecialists`.
+         * @description Global counterpart of `listSyndicateSpecialists`. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
          */
         get: operations["listAllSpecialists"];
         put?: never;
@@ -656,7 +656,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List a syndicate's credential review queue */
+        /**
+         * List a syndicate's credential review queue
+         * @description Pending credentials of suspended or deleted specialists are not listed; their verified and rejected credentials are.
+         */
         get: operations["listSyndicateCredentialQueue"];
         put?: never;
         post?: never;
@@ -848,7 +851,8 @@ export interface paths {
         head?: never;
         /**
          * Update the authenticated specialist's profile
-         * @description Partial update. syndicate_id is locked after verification and needs syndicate_member_number in the same request. min_age_treated must not exceed max_age_treated.
+         * @description Partial update. syndicate_id and syndicate_member_number are locked after verification; changing syndicate_id needs syndicate_member_number in the same request.
+         *     A rejected specialist who changes syndicate_id or syndicate_member_number returns to pending and is reviewed again by that syndicate.
          */
         patch: operations["updateMySpecialistProfile"];
         trace?: never;
@@ -1145,7 +1149,7 @@ export interface paths {
         };
         /**
          * Get daily analytics
-         * @description Daily rows for charts. For a summary, use `getMyDashboard`.
+         * @description One row per Beirut calendar day in the range, both ends inclusive, with days without activity returned as zeros, plus the totals for the whole range in `period`. Without dates: the last 30 days ending today. With only `end_date`: the 30 days ending then. With only `start_date`: from then until today. At most 366 days; dates outside the available data return zeros. Analytics are estimates of browser activity, not counts of individual people. For the home screen summary, use `getMyDashboard`.
          */
         get: operations["getMyAnalytics"];
         put?: never;
@@ -1165,7 +1169,7 @@ export interface paths {
         };
         /**
          * Get the dashboard summary
-         * @description Totals, trailing-window figures, verification status, and display fields for the home screen. For daily figures, use `getMyAnalytics`.
+         * @description Profile details and verification status, shown separately from performance figures, plus the last 7 and last 30 days. Both windows end today and include it (Beirut time). For another range, use `getMyAnalytics`.
          */
         get: operations["getMyDashboard"];
         put?: never;
@@ -1185,7 +1189,9 @@ export interface paths {
         };
         /**
          * Search specialists
-         * @description Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary. A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`. Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
+         * @description Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary.
+         *     A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`.
+         *     Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
          */
         get: operations["searchSpecialists"];
         put?: never;
@@ -1247,7 +1253,7 @@ export interface paths {
         put?: never;
         /**
          * Record a profile view or WhatsApp click
-         * @description Public. Events are deduplicated per specialist, visitor, and event type per day; duplicates still return `202`. Events without `visitor_id` count toward totals but not unique visitors. The username is resolved to the specialist id before storage.
+         * @description Public. Events are deduplicated per specialist, visitor, and event type per Beirut calendar day; duplicates still return `202`. Events without `visitor_id` are always counted, never deduplicated, and do not count toward unique visitors. `404` unless the specialist is discoverable. The body is limited to 1 KB. Excluding a specialist's own visits is up to the client.
          */
         post: operations["recordAnalyticsEvent"];
         delete?: never;
@@ -1279,6 +1285,7 @@ export interface components {
         /**
          * @description Verification status of a specialist profile, independent of `UserStatus`. Suspend and unsuspend change only `UserStatus`; verify and reject change only this field.
          *     Login requires `UserStatus = active`. Discovery requires `UserStatus = active` and verification `active`.
+         *     Verify and reject decisions are only possible while the account is active; a suspended or deleted account keeps its earlier decision.
          * @default pending
          * @enum {string}
          */
@@ -1472,6 +1479,8 @@ export interface components {
             /** Format: uuid */
             id?: string;
             username?: string;
+            first_name?: string;
+            last_name?: string;
             /** Format: uuid */
             syndicate_id?: string;
             syndicate_member_number?: string;
@@ -1479,6 +1488,9 @@ export interface components {
             specialty_id?: string;
             verification_status?: components["schemas"]["SpecialistVerificationStatus"];
             user_status?: components["schemas"]["UserStatus"];
+            /** @description True when the profile is visible in public discovery (verification active, account active, not deleted). */
+            is_discoverable?: boolean;
+            /** @description Credentials waiting for review. 0 for suspended or deleted accounts. */
             pending_credentials_count?: number;
             /** Format: date-time */
             created_at?: string;
@@ -1709,7 +1721,7 @@ export interface components {
              */
             document: string;
         };
-        /** @description Removes the profile from discovery and stores the reason, which the specialist sees in `rejection_reason`. Does not affect login. A later `verifySpecialist` reinstates it. */
+        /** @description The reason for a rejection, shown to the specialist in `rejection_reason`. Rejecting a specialist also removes the profile from discovery and does not affect login; a later `verifySpecialist` reinstates it. */
         RejectionRequest: {
             rejection_reason: string;
         };
@@ -1911,7 +1923,7 @@ export interface components {
         AnalyticsEventType: "profile_view" | "whatsapp_click";
         AnalyticsEventRequest: {
             event_type: components["schemas"]["AnalyticsEventType"];
-            /** @description Client-generated id used for deduplication and unique-visitor counts. */
+            /** @description Client-generated random id used for deduplication and unique-visitor counts. Stored only as a keyed hash. */
             visitor_id?: string;
         };
         AnalyticsDailyRow: {
@@ -1922,7 +1934,20 @@ export interface components {
             whatsapp_clicks?: number;
         };
         AnalyticsSummaryResponse: {
+            period?: components["schemas"]["AnalyticsPeriod"];
             data?: components["schemas"]["AnalyticsDailyRow"][];
+        };
+        /** @description Metrics for one inclusive range of Beirut calendar days. `unique_visitors` counts distinct visitors across the whole range, so daily values must not be added up. */
+        AnalyticsPeriod: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            profile_views: number;
+            unique_visitors: number;
+            whatsapp_clicks: number;
+            /** @description WhatsApp clicks divided by profile views, capped at 1 and rounded to 4 decimals. `null` when there are no profile views. An engagement indicator, not a confirmed contact. */
+            whatsapp_click_rate: number | null;
         };
         DashboardResponse: {
             first_name?: string;
@@ -1930,13 +1955,8 @@ export interface components {
             profile_picture_url?: string | null;
             verification_status?: components["schemas"]["SpecialistVerificationStatus"];
             pending_credentials_count?: number;
-            total_profile_views?: number;
-            total_unique_visitors?: number;
-            total_whatsapp_clicks?: number;
-            profile_views_last_7_days?: number;
-            profile_views_last_30_days?: number;
-            whatsapp_clicks_last_7_days?: number;
-            whatsapp_clicks_last_30_days?: number;
+            last_7_days?: components["schemas"]["AnalyticsPeriod"];
+            last_30_days?: components["schemas"]["AnalyticsPeriod"];
         };
         Error: {
             /** @description HTTP status code. */
@@ -2190,6 +2210,22 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The request body exceeds the allowed size */
+        PayloadTooLarge: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "status": 413,
+                 *       "code": "PAYLOAD_TOO_LARGE",
+                 *       "message": "The request body exceeds the allowed size"
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
         /** @description The file type is not allowed for this upload */
         UnsupportedFileType: {
             headers: {
@@ -2247,6 +2283,22 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The account is suspended or deleted, so it cannot be reviewed */
+        AccountNotReviewable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "status": 409,
+                 *       "code": "ACCOUNT_NOT_REVIEWABLE",
+                 *       "message": "The account is suspended or deleted, so it cannot be reviewed"
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
     };
     parameters: {
         RefreshTokenCookie: string;
@@ -2275,7 +2327,6 @@ export interface components {
         };
         /** @description Comma separated keys, `-` prefix for descending, max 3. Computed keys (for example `distance`) cannot be descending. */
         SortQuery: string;
-        ListPageSize: number;
     };
     requestBodies: never;
     headers: {
@@ -2722,6 +2773,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
         };
     };
     getUser: {
@@ -3509,7 +3561,7 @@ export interface operations {
             query?: {
                 verification_status?: components["schemas"]["SpecialistVerificationStatus"];
                 user_status?: components["schemas"]["UserStatus"];
-                /** @description Matches username. */
+                /** @description Matches username, full name or syndicate member number (case-insensitive). */
                 search?: string;
                 page?: components["parameters"]["Page"];
                 page_size?: components["parameters"]["PageSize"];
@@ -3533,6 +3585,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationError"];
         };
     };
     listAllSpecialists: {
@@ -3543,7 +3596,7 @@ export interface operations {
                 syndicate_id?: string;
                 specialty_id?: string;
                 country_id?: string;
-                /** @description Matches username. */
+                /** @description Matches username, full name or syndicate member number (case-insensitive). */
                 search?: string;
                 page?: components["parameters"]["Page"];
                 page_size?: components["parameters"]["PageSize"];
@@ -3564,6 +3617,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
         };
     };
     listSyndicateCredentialQueue: {
@@ -3613,6 +3667,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
         };
     };
     rejectCredential: {
@@ -3641,6 +3696,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
             422: components["responses"]["ValidationError"];
         };
     };
@@ -3714,6 +3770,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
         };
     };
     rejectSpecialist: {
@@ -3742,6 +3799,7 @@ export interface operations {
             };
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["AccountNotReviewable"];
             422: components["responses"]["ValidationError"];
         };
     };
@@ -3881,19 +3939,12 @@ export interface operations {
                 };
             };
             403: components["responses"]["OnboardingRequired"];
-            /** @description Username or member number taken, or syndicate locked after verification */
+            /** @description Username or member number taken, or syndicate or member number locked after verification */
             409: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "status": 409,
-                     *       "code": "SYNDICATE_LOCKED",
-                     *       "message": "The syndicate cannot be changed after verification"
-                     *     }
-                     */
                     "application/json": components["schemas"]["Error"];
                 };
             };
@@ -4620,7 +4671,9 @@ export interface operations {
     getMyAnalytics: {
         parameters: {
             query?: {
+                /** @description First day, `YYYY-MM-DD`. */
                 start_date?: string;
+                /** @description Last day, `YYYY-MM-DD`. */
                 end_date?: string;
             };
             header?: never;
@@ -4639,6 +4692,7 @@ export interface operations {
                 };
             };
             403: components["responses"]["OnboardingRequired"];
+            422: components["responses"]["ValidationError"];
         };
     };
     getMyDashboard: {
@@ -4711,6 +4765,7 @@ export interface operations {
                 };
             };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getSpecialistSearchFields: {
@@ -4782,7 +4837,9 @@ export interface operations {
                 };
                 content?: never;
             };
+            400: components["responses"]["MalformedJson"];
             404: components["responses"]["NotFound"];
+            413: components["responses"]["PayloadTooLarge"];
             422: components["responses"]["ValidationError"];
             429: components["responses"]["TooManyRequests"];
         };

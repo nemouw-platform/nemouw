@@ -2,30 +2,32 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import type { Country, SpecialistLocation } from "@workspace/api"
-import { Checkbox } from "@workspace/ui/components/checkbox"
-import { isSupportedCountry } from "libphonenumber-js"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import * as React from "react"
-import { Controller, useForm, useWatch } from "react-hook-form"
+import { useForm, useWatch } from "react-hook-form"
 
-import { FormControllerField } from "@/components/form/form-controller-field"
-import { FormTextField } from "@/components/form/form-field"
-import { CountryFlag, PhoneInput } from "@/components/form/phone-input"
-import { SelectControl } from "@/components/form/select-control"
-import { SubmitButton } from "@/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import { FormCheckboxField } from "@workspace/ui/components/form/form-checkbox-field"
+import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
+import { FormTextField } from "@workspace/ui/components/form/form-field"
+import {
+  PhoneInput,
+  phoneCountryOf,
+  useCountryOptions,
+} from "@workspace/dashboard/phone"
+import { SelectControl } from "@workspace/ui/components/form/select-control"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   createLocationSchema,
   LOCATION_FIELDS,
+  splitCoordinates,
   toLocationRequest,
   toLocationValues,
   type LocationValues,
 } from "@/features/specialists/locations/location-schema"
 import { locationsApi } from "@/lib/api"
-import { applyFieldErrors } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
-import { regionName } from "@/lib/region-names"
-import { useVisitorCountry } from "@/lib/visitor-country/visitor-country-context"
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
+import { useVisitorCountry } from "@workspace/dashboard/visitor-country"
 
 interface LocationFormProps {
   /** The location to edit; none to add one */
@@ -47,14 +49,16 @@ export function LocationForm({
 }: LocationFormProps) {
   const t = useTranslations("Locations.form")
   const tFormErrors = useTranslations("Form.errors")
-  const locale = useLocale()
   const visitorCountry = useVisitorCountry()
   const schema = React.useMemo(
     () =>
       createLocationSchema(
         { country: t("country"), city: t("city") },
         tFormErrors,
-        { phoneFormat: t("phoneFormat") }
+        {
+          phoneFormat: t("phoneFormat"),
+          coordinatesPair: t("coordinatesPair"),
+        }
       ),
     [t, tFormErrors]
   )
@@ -84,21 +88,19 @@ export function LocationForm({
 
   // The phone field starts on the location's country
   const countryId = useWatch({ control: form.control, name: "country_id" })
-  const isoCode = countries.find(
-    (country) => country.id === countryId
-  )?.iso_code
-  const phoneCountry =
-    isoCode && isSupportedCountry(isoCode) ? isoCode : undefined
-
-  const countryOptions = countries.map((country) => ({
-    value: country.id ?? "",
-    label: regionName(country.iso_code ?? "", locale) ?? country.name ?? "",
-    icon:
-      country.iso_code && isSupportedCountry(country.iso_code) ? (
-        <CountryFlag country={country.iso_code} />
-      ) : undefined,
-  }))
+  const phoneCountry = phoneCountryOf(countries, countryId)
+  const countryOptions = useCountryOptions(countries)
   const id = (name: string) => `${name}-${location?.id ?? "new"}`
+
+  /** "33.8938, 35.5018" pasted from Google Maps fills both fields */
+  const pasteCoordinates = (event: React.ClipboardEvent<HTMLInputElement>) => {
+    const pair = splitCoordinates(event.clipboardData.getData("text"))
+    if (!pair) return
+    event.preventDefault()
+    const options = { shouldDirty: true, shouldValidate: true }
+    form.setValue("latitude", pair.latitude, options)
+    form.setValue("longitude", pair.longitude, options)
+  }
   // The main location stays main until another one takes its place
   const canChoosePrimary = hasOthers && !location?.is_primary
 
@@ -176,20 +178,36 @@ export function LocationForm({
           error={errors.address_line2}
           {...form.register("address_line2")}
         />
+        <FormTextField
+          id={id("latitude")}
+          label={t("latitude")}
+          placeholder={t("latitudePlaceholder")}
+          inputMode="decimal"
+          dir="ltr"
+          error={errors.latitude}
+          onPaste={pasteCoordinates}
+          {...form.register("latitude")}
+        />
+        <FormTextField
+          id={id("longitude")}
+          label={t("longitude")}
+          placeholder={t("longitudePlaceholder")}
+          inputMode="decimal"
+          dir="ltr"
+          error={errors.longitude}
+          onPaste={pasteCoordinates}
+          {...form.register("longitude")}
+        />
+        {/* Under both fields: how to find the numbers */}
+        <p className="-mt-3 text-sm text-pretty text-muted-foreground sm:col-span-2">
+          {t("coordinatesHint")}
+        </p>
       </div>
       {canChoosePrimary && (
-        <Controller
+        <FormCheckboxField
           name="is_primary"
           control={form.control}
-          render={({ field }) => (
-            <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm">
-              <Checkbox
-                checked={field.value}
-                onCheckedChange={(checked) => field.onChange(checked === true)}
-              />
-              {t("makePrimary")}
-            </label>
-          )}
+          label={t("makePrimary")}
         />
       )}
     </FormCard>

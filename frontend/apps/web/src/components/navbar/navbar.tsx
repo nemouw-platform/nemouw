@@ -1,12 +1,11 @@
 import { SheetFooter } from "@workspace/ui/components/sheet"
-import { ThemeToggle } from "@workspace/ui/components/theme-toggle"
 import { useTranslations } from "next-intl"
 
-import { LocaleSwitcher } from "@/components/locale-switcher"
+import { LocaleSwitcher, ThemeButton } from "@workspace/auth/shell"
 import { AccountLinks } from "@/components/navbar/account-links"
-import { MobileMenu } from "@/components/navbar/mobile-menu"
+import { MobileMenu } from "@workspace/dashboard/shell"
 import { NavLinks } from "@/components/navbar/nav-links"
-import { SiteHeader } from "@/components/site-header"
+import { SiteHeader } from "@workspace/dashboard/shell"
 
 /**
  * The public site's top bar, pinned while the page scrolls. From the xl
@@ -25,8 +24,8 @@ export function Navbar() {
 
       <div className="ms-auto hidden items-center gap-1 xl:flex">
         <LocaleSwitcher compact />
-        <ThemeToggle label={t("Common.toggleTheme")} />
-        <AccountLinks className="ms-3 flex items-center gap-2" />
+        <ThemeButton />
+        <AccountLinks className="ms-1 flex items-center gap-1.5" />
       </div>
 
       <MobileMenu className="ms-auto xl:hidden">
@@ -37,7 +36,7 @@ export function Navbar() {
           <AccountLinks className="flex flex-col gap-2" size="lg" />
           <div className="flex items-center justify-between">
             <LocaleSwitcher />
-            <ThemeToggle label={t("Common.toggleTheme")} />
+            <ThemeButton />
           </div>
         </SheetFooter>
       </MobileMenu>

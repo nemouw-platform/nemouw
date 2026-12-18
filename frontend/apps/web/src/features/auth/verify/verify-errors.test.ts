@@ -1,7 +1,7 @@
 import { classifyVerifyError } from "@/features/auth/verify/verify-errors"
 import { describe, expect, it } from "vitest"
 
-import { apiError } from "@/lib/forms/testing"
+import { apiError } from "@workspace/auth/forms/testing"
 
 describe("classifyVerifyError", () => {
   it("treats the backend's single 400 as a rejected code", () => {

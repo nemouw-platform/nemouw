@@ -2,11 +2,9 @@ import { hasLocale } from "next-intl"
 import createMiddleware from "next-intl/middleware"
 import { NextResponse, type NextRequest } from "next/server"
 
-import { redirectFor } from "@/features/auth/session/route-access"
-import {
-  ACCESS_TOKEN_COOKIE,
-  readAccessToken,
-} from "@/features/auth/session/session-cookie"
+import { ACCESS_TOKEN_COOKIE, readAccessToken } from "@workspace/auth/session"
+
+import { redirectFor } from "@/features/auth/session/routes"
 
 import { routing } from "./i18n/routing"
 

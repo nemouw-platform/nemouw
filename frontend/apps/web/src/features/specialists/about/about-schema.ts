@@ -4,8 +4,10 @@ import type {
 } from "@workspace/api"
 import { z } from "zod"
 
-import type { FormErrorsTranslator } from "@/lib/forms/api-errors"
-import { createFieldRules } from "@/lib/forms/validation"
+import {
+  createFieldRules,
+  type FormErrorsTranslator,
+} from "@workspace/auth/forms"
 
 /** Named like the API body, so server field errors map 1:1 */
 export const ABOUT_FIELDS = ["title", "headline", "bio"] as const
@@ -46,6 +48,11 @@ export function toWriteRequest(
 ): SpecialistProfileWriteRequest {
   const filled = ABOUT_FIELDS.filter((field) => values[field] !== "")
   return Object.fromEntries(filled.map((field) => [field, values[field]]))
+}
+
+/** Every field empty: the language has nothing to show, so it is removed */
+export function isEmpty(values: AboutValues): boolean {
+  return ABOUT_FIELDS.every((field) => values[field].trim() === "")
 }
 
 /** True when this language has the text patients read most: the bio */

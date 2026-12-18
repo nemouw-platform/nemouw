@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 
-import { AuthStepHeader } from "@/features/auth/components/auth-step-header"
+import { AuthStepHeader } from "@workspace/auth/components"
 import { SIGNUP_STEPS } from "@/features/auth/lib/constants"
 import { PasswordStep } from "@/features/auth/password/password-step"
 

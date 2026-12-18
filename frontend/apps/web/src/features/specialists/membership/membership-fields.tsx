@@ -9,9 +9,9 @@ import type {
   UseFormRegisterReturn,
 } from "react-hook-form"
 
-import { FormControllerField } from "@/components/form/form-controller-field"
-import { FormTextField } from "@/components/form/form-field"
-import { AuthPromptButton } from "@/features/auth/components/auth-prompt"
+import { FormControllerField } from "@workspace/ui/components/form/form-controller-field"
+import { FormTextField } from "@workspace/ui/components/form/form-field"
+import { AuthPromptButton } from "@workspace/auth/components"
 import { SyndicateSelect } from "@/features/specialists/membership/syndicate-select"
 import { useSyndicates } from "@/features/specialists/membership/use-syndicates"
 
@@ -21,6 +21,10 @@ interface TextFieldProps {
   error?: FieldError
   autoFocus?: boolean
   disabled?: boolean
+  /** Shown and selectable, not editable (e.g. once verified) */
+  readOnly?: boolean
+  /** Replaces the field's usual hint, e.g. why it is locked */
+  description?: React.ReactNode
 }
 
 /** The public username: Latin, as it becomes the profile's link */

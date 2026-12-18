@@ -498,6 +498,8 @@ paths:
                 $ref: "#/components/schemas/UserPage"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
   "/admin/users/{userId}":
     get:
       operationId: getUser
@@ -1266,7 +1268,7 @@ paths:
       tags:
         - Specialist Management
       summary: List a syndicate's specialists
-      description: Every specialist of the syndicate in any verification or account status, unlike public discovery.
+      description: Every specialist of the syndicate in any verification or account status, unlike public discovery. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate"
@@ -1282,7 +1284,7 @@ paths:
             $ref: "#/components/schemas/UserStatus"
         - name: search
           in: query
-          description: Matches username.
+          description: Matches username, full name or syndicate member number (case-insensitive).
           schema:
             type: string
         - $ref: "#/components/parameters/Page"
@@ -1298,13 +1300,15 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
   /admin/specialists:
     get:
       operationId: listAllSpecialists
       tags:
         - Specialist Management
       summary: List all specialists
-      description: Global counterpart of `listSyndicateSpecialists`.
+      description: Global counterpart of `listSyndicateSpecialists`. Specialists awaiting review (pending verification, active account) come first, oldest first; everyone else follows, newest first.
       x-required-roles:
         - admin
       parameters:
@@ -1333,7 +1337,7 @@ paths:
             format: uuid
         - name: search
           in: query
-          description: Matches username.
+          description: Matches username, full name or syndicate member number (case-insensitive).
           schema:
             type: string
         - $ref: "#/components/parameters/Page"
@@ -1347,6 +1351,8 @@ paths:
                 $ref: "#/components/schemas/SpecialistManagementPage"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
   # ---------------------------------------------------------------------
   # Verification
   # ---------------------------------------------------------------------
@@ -1356,6 +1362,7 @@ paths:
       tags:
         - Verification
       summary: List a syndicate's credential review queue
+      description: Pending credentials of suspended or deleted specialists are not listed; their verified and rejected credentials are.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate"
@@ -1399,6 +1406,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/credentials/{credentialId}/reject":
     post:
       operationId: rejectCredential
@@ -1429,6 +1438,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/credentials/{credentialId}/document":
     get:
       operationId: getCredentialDocumentLink
@@ -1498,6 +1509,8 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/specialists/by-id/{specialistId}/reject":
     post:
       operationId: rejectSpecialist
@@ -1529,6 +1542,8 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "409":
+          $ref: "#/components/responses/AccountNotReviewable"
   "/specialists/by-id/{specialistId}/suspend":
     post:
       operationId: suspendSpecialist
@@ -1644,7 +1659,8 @@ paths:
         - Specialists
       summary: Update the authenticated specialist's profile
       description: |
-        Partial update. syndicate_id is locked after verification and needs syndicate_member_number in the same request. min_age_treated must not exceed max_age_treated.
+        Partial update. syndicate_id and syndicate_member_number are locked after verification; changing syndicate_id needs syndicate_member_number in the same request.
+        A rejected specialist who changes syndicate_id or syndicate_member_number returns to pending and is reviewed again by that syndicate.
       requestBody:
         required: true
         content:
@@ -1661,15 +1677,22 @@ paths:
         "403":
           $ref: "#/components/responses/OnboardingRequired"
         "409":
-          description: Username or member number taken, or syndicate locked after verification
+          description: Username or member number taken, or syndicate or member number locked after verification
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-              example:
-                status: 409
-                code: SYNDICATE_LOCKED
-                message: The syndicate cannot be changed after verification
+              examples:
+                syndicateLocked:
+                  value:
+                    status: 409
+                    code: SYNDICATE_LOCKED
+                    message: The syndicate cannot be changed after verification
+                memberNumberLocked:
+                  value:
+                    status: 409
+                    code: MEMBER_NUMBER_LOCKED
+                    message: The member number cannot be changed after verification
         "422":
           $ref: "#/components/responses/ValidationError"
   # ---------------------------------------------------------------------
@@ -2306,15 +2329,18 @@ paths:
       tags:
         - Specialist Analytics
       summary: Get daily analytics
-      description: Daily rows for charts. For a summary, use `getMyDashboard`.
+      description: |
+        One row per Beirut calendar day in the range, both ends inclusive, with days without activity returned as zeros, plus the totals for the whole range in `period`. Without dates: the last 30 days ending today. With only `end_date`: the 30 days ending then. With only `start_date`: from then until today. At most 366 days; dates outside the available data return zeros. Analytics are estimates of browser activity, not counts of individual people. For the home screen summary, use `getMyDashboard`.
       parameters:
         - name: start_date
           in: query
+          description: First day, `YYYY-MM-DD`.
           schema:
             type: string
             format: date
         - name: end_date
           in: query
+          description: Last day, `YYYY-MM-DD`.
           schema:
             type: string
             format: date
@@ -2327,13 +2353,15 @@ paths:
                 $ref: "#/components/schemas/AnalyticsSummaryResponse"
         "403":
           $ref: "#/components/responses/OnboardingRequired"
+        "422":
+          $ref: "#/components/responses/ValidationError"
   /specialists/me/dashboard:
     get:
       operationId: getMyDashboard
       tags:
         - Specialist Analytics
       summary: Get the dashboard summary
-      description: Totals, trailing-window figures, verification status, and display fields for the home screen. For daily figures, use `getMyAnalytics`.
+      description: Profile details and verification status, shown separately from performance figures, plus the last 7 and last 30 days. Both windows end today and include it (Beirut time). For another range, use `getMyAnalytics`.
       responses:
         "200":
           description: Dashboard summary
@@ -2353,7 +2381,9 @@ paths:
         - Discovery
       summary: Search specialists
       description: |
-        Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary. A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`. Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
+        Public. Returns only discoverable specialists (see `SpecialistVerificationStatus`). All filters combine with AND. Each result shows one location: the nearest one that matches every place and availability filter, otherwise the primary. 
+        A comma list inside one filter means any of (max 10 values). Max 20 filters and 3 sort keys. Default order is `recommended`. 
+        Every public specialist field is filterable and sortable through `filter` and `sort`; see `GET /specialists/search/fields`.
       security: []
       parameters:
         - name: search
@@ -2444,6 +2474,8 @@ paths:
                 $ref: "#/components/schemas/SpecialistSearchPage"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
   /specialists/search/fields:
     get:
       operationId: getSpecialistSearchFields
@@ -2489,7 +2521,7 @@ paths:
         - Analytics
       summary: Record a profile view or WhatsApp click
       description: |
-        Public. Events are deduplicated per specialist, visitor, and event type per day; duplicates still return `202`. Events without `visitor_id` count toward totals but not unique visitors. The username is resolved to the specialist id before storage.
+        Public. Events are deduplicated per specialist, visitor, and event type per Beirut calendar day; duplicates still return `202`. Events without `visitor_id` are always counted, never deduplicated, and do not count toward unique visitors. `404` unless the specialist is discoverable. The body is limited to 1 KB. Excluding a specialist's own visits is up to the client.
       security: [ ]
       parameters:
         - $ref: "#/components/parameters/Username"
@@ -2502,8 +2534,12 @@ paths:
       responses:
         "202":
           description: Event accepted
+        "400":
+          $ref: "#/components/responses/MalformedJson"
         "404":
           $ref: "#/components/responses/NotFound"
+        "413":
+          $ref: "#/components/responses/PayloadTooLarge"
         "422":
           $ref: "#/components/responses/ValidationError"
         "429":
@@ -2558,9 +2594,10 @@ components:
       name: page_size
       in: query
       schema:
-        type: integer
-        minimum: 1
-        default: 20
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
     IsActive:
       name: is_active
       in: query
@@ -2676,13 +2713,6 @@ components:
       schema:
         type: string
         example: -created_at,last_name
-    ListPageSize:
-      name: page_size
-      in: query
-      schema:
-        type: integer
-        minimum: 1
-        default: 20
   schemas:
     Role:
       type: string
@@ -2714,6 +2744,7 @@ components:
       description: |
         Verification status of a specialist profile, independent of `UserStatus`. Suspend and unsuspend change only `UserStatus`; verify and reject change only this field.
         Login requires `UserStatus = active`. Discovery requires `UserStatus = active` and verification `active`.
+        Verify and reject decisions are only possible while the account is active; a suspended or deleted account keeps its earlier decision.
       enum:
         - pending
         - active
@@ -3087,6 +3118,10 @@ components:
           format: uuid
         username:
           type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
         syndicate_id:
           type: string
           format: uuid
@@ -3099,8 +3134,12 @@ components:
           $ref: "#/components/schemas/SpecialistVerificationStatus"
         user_status:
           $ref: "#/components/schemas/UserStatus"
+        is_discoverable:
+          type: boolean
+          description: True when the profile is visible in public discovery (verification active, account active, not deleted).
         pending_credentials_count:
           type: integer
+          description: Credentials waiting for review. 0 for suspended or deleted accounts.
         created_at:
           type: string
           format: date-time
@@ -3171,14 +3210,18 @@ components:
         years_of_experience:
           type: integer
           nullable: true
+          minimum: 0
+          maximum: 100
         min_age_treated:
           type: integer
           nullable: true
           minimum: 0
+          maximum: 100
         max_age_treated:
           type: integer
           nullable: true
           minimum: 0
+          maximum: 100
         session_price_min:
           type: number
           nullable: true
@@ -3549,7 +3592,7 @@ components:
               description: The document file.
     RejectionRequest:
       type: object
-      description: Removes the profile from discovery and stores the reason, which the specialist sees in `rejection_reason`. Does not affect login. A later `verifySpecialist` reinstates it.
+      description: The reason for a rejection, shown to the specialist in `rejection_reason`. Rejecting a specialist also removes the profile from discovery and does not affect login; a later `verifySpecialist` reinstates it.
       required:
         - rejection_reason
       properties:
@@ -3972,7 +4015,10 @@ components:
           $ref: "#/components/schemas/AnalyticsEventType"
         visitor_id:
           type: string
-          description: Client-generated id used for deduplication and unique-visitor counts.
+          minLength: 8
+          maxLength: 64
+          pattern: "^[A-Za-z0-9_-]+$"
+          description: Client-generated random id used for deduplication and unique-visitor counts. Stored only as a keyed hash.
     AnalyticsDailyRow:
       type: object
       properties:
@@ -3988,10 +4034,35 @@ components:
     AnalyticsSummaryResponse:
       type: object
       properties:
+        period:
+          $ref: "#/components/schemas/AnalyticsPeriod"
         data:
           type: array
           items:
             $ref: "#/components/schemas/AnalyticsDailyRow"
+    AnalyticsPeriod:
+      type: object
+      description: Metrics for one inclusive range of Beirut calendar days. `unique_visitors` counts distinct visitors across the whole range, so daily values must not be added up.
+      required: [ from, to, profile_views, unique_visitors, whatsapp_clicks, whatsapp_click_rate ]
+      properties:
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        profile_views:
+          type: integer
+        unique_visitors:
+          type: integer
+        whatsapp_clicks:
+          type: integer
+        whatsapp_click_rate:
+          type: number
+          nullable: true
+          minimum: 0
+          maximum: 1
+          description: WhatsApp clicks divided by profile views, capped at 1 and rounded to 4 decimals. `null` when there are no profile views. An engagement indicator, not a confirmed contact.
     DashboardResponse:
       type: object
       properties:
@@ -4006,20 +4077,10 @@ components:
           $ref: "#/components/schemas/SpecialistVerificationStatus"
         pending_credentials_count:
           type: integer
-        total_profile_views:
-          type: integer
-        total_unique_visitors:
-          type: integer
-        total_whatsapp_clicks:
-          type: integer
-        profile_views_last_7_days:
-          type: integer
-        profile_views_last_30_days:
-          type: integer
-        whatsapp_clicks_last_7_days:
-          type: integer
-        whatsapp_clicks_last_30_days:
-          type: integer
+        last_7_days:
+          $ref: "#/components/schemas/AnalyticsPeriod"
+        last_30_days:
+          $ref: "#/components/schemas/AnalyticsPeriod"
     Error:
       type: object
       required:
@@ -4234,6 +4295,16 @@ components:
             status: 413
             code: FILE_TOO_LARGE
             message: The file exceeds the allowed size
+    PayloadTooLarge:
+      description: The request body exceeds the allowed size
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            status: 413
+            code: PAYLOAD_TOO_LARGE
+            message: The request body exceeds the allowed size
     UnsupportedFileType:
       description: The file type is not allowed for this upload
       content:
@@ -4273,3 +4344,13 @@ components:
             status: 503
             code: MEDIA_BUSY
             message: Try again shortly
+    AccountNotReviewable:
+      description: The account is suspended or deleted, so it cannot be reviewed
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            status: 409
+            code: ACCOUNT_NOT_REVIEWABLE
+            message: The account is suspended or deleted, so it cannot be reviewed

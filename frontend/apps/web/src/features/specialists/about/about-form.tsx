@@ -7,30 +7,44 @@ import { useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm, useWatch } from "react-hook-form"
 
-import { FormTextareaField, FormTextField } from "@/components/form/form-field"
-import { SubmitButton } from "@/components/form/submit-button"
-import { FormCard } from "@/features/dashboard/form-card"
+import {
+  FormTextareaField,
+  FormTextField,
+} from "@workspace/ui/components/form/form-field"
+import { SubmitButton } from "@workspace/ui/components/form/submit-button"
+import { FormCard } from "@workspace/ui/components/form/form-card"
 import {
   ABOUT_FIELDS,
   ABOUT_MAX_LENGTH,
   createAboutSchema,
+  isEmpty,
   toAboutValues,
   toWriteRequest,
   type AboutValues,
 } from "@/features/specialists/about/about-schema"
 import { specialistsApi } from "@/lib/api"
-import { applyFieldErrors } from "@/lib/forms/api-errors"
-import { useFormRequest } from "@/lib/forms/use-form-request"
+import { applyFieldErrors, useFormRequest } from "@workspace/auth/forms"
 
 interface AboutFormProps {
   /** The language this text is written in (not the page's language) */
   locale: ApiLocale
   content: SpecialistProfileResponse | undefined
   onSaved: (content: SpecialistProfileResponse) => void
+  /** The language's text was deleted (all its fields were emptied) */
+  onRemoved: (locale: ApiLocale) => void
 }
 
-/** The public text for one language: title, headline and bio */
-export function AboutForm({ locale, content, onSaved }: AboutFormProps) {
+/**
+ * The public text for one language: title, headline and bio. Saving with
+ * every field empty removes the language, so patients reading in it get
+ * another language's text rather than an empty profile.
+ */
+export function AboutForm({
+  locale,
+  content,
+  onSaved,
+  onRemoved,
+}: AboutFormProps) {
   const t = useTranslations("Profile.about")
   const tLanguages = useTranslations("Profile.languages")
   const tFormErrors = useTranslations("Form.errors")
@@ -45,12 +59,20 @@ export function AboutForm({ locale, content, onSaved }: AboutFormProps) {
   })
 
   const save = useFormRequest(
-    (signal, values: AboutValues) =>
-      specialistsApi.saveContent(locale, toWriteRequest(values), { signal }),
+    async (signal, values: AboutValues) => {
+      if (!isEmpty(values)) {
+        return specialistsApi.saveContent(locale, toWriteRequest(values), {
+          signal,
+        })
+      }
+      await specialistsApi.removeContent(locale, { signal })
+      return null
+    },
     {
       onSuccess: (saved) => {
-        onSaved(saved)
-        form.reset(toAboutValues(saved))
+        if (saved) onSaved(saved)
+        else onRemoved(locale)
+        form.reset(toAboutValues(saved ?? undefined))
       },
       onError: (error) =>
         applyFieldErrors(form, error, ABOUT_FIELDS, tFormErrors),
@@ -66,9 +88,17 @@ export function AboutForm({ locale, content, onSaved }: AboutFormProps) {
     <FormCard
       title={t("formTitle", { language })}
       description={t("formDescription", { language })}
-      onSubmit={form.handleSubmit((values) => save.run(values))}
+      onSubmit={form.handleSubmit((values) => {
+        // Empty and never saved: nothing to save or remove
+        if (isEmpty(values) && !content) return
+        save.run(values)
+      })}
       formError={save.formError}
-      savedMessage={save.succeeded && !form.formState.isDirty && t("saved")}
+      savedMessage={
+        save.succeeded &&
+        !form.formState.isDirty &&
+        (content ? t("saved") : t("removed"))
+      }
       submit={
         <SubmitButton
           pending={save.isPending}

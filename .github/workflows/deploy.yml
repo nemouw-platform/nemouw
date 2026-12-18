@@ -1,0 +1,87 @@
+name: Deploy
+
+on:
+  # Called by build-images.yml after a successful build
+  workflow_call:
+  # "Run workflow" button: redeploy the images already in GHCR without rebuilding
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two deployments at once; a newer one waits for the current one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    env:
+      APP_DIR: /opt/nemouw/app
+      COMPOSE: docker compose -f docker-compose.prod.yml
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_NAME: ${{ secrets.DEPLOY_USER }}
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # One alias used by both ssh and rsync, so the port is set in one place
+          cat > ~/.ssh/config <<CONF
+          Host server
+            HostName $HOST
+            User $USER_NAME
+            Port $PORT
+            IdentityFile ~/.ssh/id_ed25519
+            ServerAliveInterval 30
+          CONF
+          chmod 600 ~/.ssh/config
+
+      - name: Sync compose file and deploy config
+        run: |
+          echo "Syncing files..."
+          rsync -az --delete deploy/ "server:$APP_DIR/deploy/"
+          rsync -az docker-compose.prod.yml "server:$APP_DIR/docker-compose.prod.yml"
+
+      - name: Pull images and restart
+        run: |
+          ssh server "set -e
+            cd $APP_DIR
+            echo 'Pulling images...'
+            $COMPOSE pull
+            echo 'Applying changes (migrations run before the backend)...'
+            $COMPOSE up -d --remove-orphans"
+
+      - name: Verify containers
+        run: |
+          ssh server "cd $APP_DIR
+            sleep 15
+            # migrate is a one-shot job; every other service must be running
+            bad=\$($COMPOSE ps -a --format '{{.Service}} {{.State}}' | grep -v '^migrate ' | grep -v ' running\$' || true)
+            $COMPOSE ps
+            if [ -n \"\$bad\" ]; then
+              echo '::error::Services not running:'; echo \"\$bad\"
+              $COMPOSE logs --no-color --tail=40
+              exit 1
+            fi"
+
+      - name: Smoke test
+        env:
+          DOMAIN: ${{ vars.PROD_DOMAIN }}
+        run: curl -fsSL --retry 10 --retry-delay 5 --retry-all-errors -o /dev/null "https://$DOMAIN/"
+
+      - name: Clean up old images
+        if: success()
+        run: ssh server "docker image prune -f"

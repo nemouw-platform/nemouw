@@ -60,6 +60,9 @@ services:
       args:
         APP: web
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+    environment:
+      # Server-side calls (public profiles) go over the compose network
+      API_URL: http://backend:8080
     ports:
       - "${WEB_PORT:-3000}:3000"
     depends_on:

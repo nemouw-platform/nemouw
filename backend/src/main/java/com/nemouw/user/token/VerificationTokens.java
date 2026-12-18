@@ -1,23 +1,19 @@
 package com.nemouw.user.token;
 
 import com.nemouw.common.config.AppProperties;
+import com.nemouw.common.util.HmacSha256;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
-import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
+import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.Base64;
-import java.util.HexFormat;
 import java.util.Optional;
 import java.util.UUID;
-
-import java.time.Duration;
 
 import static com.nemouw.user.token.VerificationPurpose.PASSWORD_RESET;
 import static com.nemouw.user.token.VerificationPurpose.SIGNUP_OTP;
@@ -45,12 +41,12 @@ public class VerificationTokens {
     private final TokenProperties props;
     private final SecureRandom random = new SecureRandom();
     private final String fixedOtp;
-    private final byte[] key;
+    private final HmacSha256 hmac;
 
     VerificationTokens(VerificationTokenRepository repo, TokenProperties props, AppProperties appProps) {
         this.repo = repo;
         this.props = props;
-        this.key = appProps.security().otpHashSecret().getBytes(StandardCharsets.UTF_8);
+        this.hmac = new HmacSha256(appProps.security().otpHashSecret());
 
         String fixed = props.devFixedOtp();
         if (fixed == null || fixed.isBlank()) {
@@ -141,24 +137,14 @@ public class VerificationTokens {
     }
 
     private String hashOtp(UUID userId, String code) {
-        return hmac(userId + ":" + code);
+        return hmac.hex(userId + ":" + code);
     }
 
     private String hashLinkToken(String token) {
-        return hmac("reset-token:" + token);
+        return hmac.hex("reset-token:" + token);
     }
 
     private static boolean sameHash(String a, String b) {
         return MessageDigest.isEqual(a.getBytes(StandardCharsets.UTF_8), b.getBytes(StandardCharsets.UTF_8));
-    }
-
-    private String hmac(String input) {
-        try {
-            Mac mac = Mac.getInstance("HmacSHA256");
-            mac.init(new SecretKeySpec(key, "HmacSHA256"));
-            return HexFormat.of().formatHex(mac.doFinal(input.getBytes(StandardCharsets.UTF_8)));
-        } catch (GeneralSecurityException e) {
-            throw new IllegalStateException(e);
-        }
     }
 }

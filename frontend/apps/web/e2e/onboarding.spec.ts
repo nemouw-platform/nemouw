@@ -43,7 +43,7 @@ test.describe("onboarding", () => {
     await expect(page).toHaveURL(/\/en\/dashboard$/)
   })
 
-  test("a taken username and member number land on their fields", async ({
+  test("a taken username lands on its field; a pending member number may repeat", async ({
     page,
     browser,
   }) => {
@@ -70,12 +70,10 @@ test.describe("onboarding", () => {
       second.getByText("This username is taken. Try another.")
     ).toBeVisible()
 
+    // A member number is only unique among verified specialists (the
+    // syndicate settles a clash when it verifies), so this one goes through
     await second.getByLabel("Username").fill(`${username}.2`)
     await second.getByRole("button", { name: "Finish setup" }).click()
-    await expect(
-      second.getByText(
-        "This member number is already registered with this syndicate."
-      )
-    ).toBeVisible()
+    await expect(second).toHaveURL(/\/en\/dashboard$/)
   })
 })

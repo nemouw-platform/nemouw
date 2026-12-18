@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 import { signUp, uniqueEmail } from "./support/auth"
 import { onboard, requireSyndicates } from "./support/onboarding"
+import { logInAsOwner } from "./support/syndicate"
 
 // Desktop width: the account buttons sit in the bar (from the xl breakpoint)
 test.describe("navbar account buttons", () => {
@@ -30,5 +31,19 @@ test.describe("navbar account buttons", () => {
 
     await bar.getByRole("link", { name: "Dashboard" }).click()
     await expect(page).toHaveURL(/\/en\/dashboard$/)
+  })
+
+  test("syndicate staff get a dashboard button to their reviews", async ({
+    page,
+  }) => {
+    await requireSyndicates(page)
+    await logInAsOwner(page)
+
+    // The home page: it asks the backend nothing, so the review queue's
+    // burst of requests on login cannot rate-limit it
+    await page.goto("/en")
+    const bar = page.getByRole("banner")
+    await bar.getByRole("link", { name: "Dashboard" }).click()
+    await expect(page).toHaveURL(/\/en\/syndicate$/)
   })
 })

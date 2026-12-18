@@ -42,13 +42,17 @@ public enum ErrorCode {
     MEMBER_NUMBER_TAKEN(409, "This member number is already registered with the syndicate"),
     PROFILE_ALREADY_EXISTS(409, "A specialist profile already exists for this account"),
     SYNDICATE_LOCKED(409, "The syndicate cannot be changed after verification"),
+    MEMBER_NUMBER_LOCKED(409, "The member number cannot be changed after verification"),
     LOCATION_ALREADY_EXISTS(409, "This location is already saved"),
     PRIMARY_LOCATION_REQUIRED(409, "A primary location is required, make another location primary first"),
     CREDENTIAL_VERIFIED(409, "A verified credential cannot be changed, withdraw it and submit a new one"),
+    INVALID_TARGET(409, "Target account cannot be changed through this endpoint"),
     ACCOUNT_DELETED(409, "The account is deleted and awaiting purge"),
+    ACCOUNT_NOT_REVIEWABLE(409, "The account is suspended or deleted, so it cannot be reviewed"),
 
     // 413
     FILE_TOO_LARGE(413, "The file exceeds the allowed size"),
+    PAYLOAD_TOO_LARGE(413, "The request body exceeds the allowed size"),
 
     // 415
     UNSUPPORTED_FILE_TYPE(415, "File type not allowed"),

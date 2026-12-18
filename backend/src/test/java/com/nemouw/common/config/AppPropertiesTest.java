@@ -1,5 +1,6 @@
 package com.nemouw.common.config;
 
+import com.nemouw.support.ShippedProperties;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -10,9 +11,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.util.List;
 import java.util.Set;
 
-import static com.nemouw.support.Fixtures.JWT_SECRET;
-import static com.nemouw.support.Fixtures.OTP_SECRET;
-import static com.nemouw.support.Fixtures.props;
+import static com.nemouw.support.Fixtures.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** The app must refuse to start with missing or weak secrets, so these constraints guard the whole auth layer. */
@@ -23,7 +22,7 @@ class AppPropertiesTest {
     private static AppProperties withSecrets(String jwtSecret, String otpHashSecret) {
         AppProperties base = props();
         return new AppProperties(
-                new AppProperties.Security(jwtSecret, otpHashSecret, true, false,
+                new AppProperties.Security(jwtSecret, otpHashSecret, ANALYTICS_SECRET, true, false,
                         900, 90),
                 base.cors(), base.rateLimit(), base.mail());
     }
@@ -59,6 +58,12 @@ class AppPropertiesTest {
         assertThat(violatedPaths(properties)).containsExactly("security.otpHashSecret");
     }
 
+    @Test
+    void rejectsAnAnalyticsHashSecretOf31Characters() {
+        assertThat(violatedPaths(propsWithAnalyticsSecret("c".repeat(31))))
+                .containsExactly("security.analyticsHashSecret");
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"", "   "})
     void rejectsABlankJwtSecret(String blank) {
@@ -78,10 +83,16 @@ class AppPropertiesTest {
     @Test
     void rejectsARateLimitOfZeroRequestsPerSecond() {
         AppProperties base = props();
-        AppProperties properties = new AppProperties(base.security(), base.cors(),
-                new AppProperties.RateLimit(0), base.mail());
+        AppProperties properties = new AppProperties(base.security(), base.cors(), rateLimit(0), base.mail());
 
         assertThat(violatedPaths(properties)).containsExactly("rateLimit.requestsPerSecond");
+    }
+
+    @Test
+    void shippedRateLimitSettingsAreValid() {
+        AppProperties.RateLimit shipped = ShippedProperties.bind("app.rate-limit", AppProperties.RateLimit.class);
+
+        assertThat(VALIDATOR.validate(shipped)).isEmpty();
     }
 
     @Test

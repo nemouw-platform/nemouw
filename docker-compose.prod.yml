@@ -1,0 +1,137 @@
+name: nemouw
+
+services:
+  nginx:
+    image: nginxinc/nginx-unprivileged:1.28-alpine
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+      - "443:8443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./deploy/nginx/templates:/etc/nginx/templates:ro
+      - ./deploy/nginx/snippets:/etc/nginx/snippets:ro
+      - ./deploy/nginx/cloudflare-ips.conf:/etc/nginx/conf.d/cloudflare-ips.conf:ro
+      - /opt/nemouw/certs/origin.pem:/etc/nginx/certs/origin.pem:ro
+      - /opt/nemouw/certs/origin.key:/etc/nginx/certs/origin.key:ro
+    networks: [edge]
+    depends_on: [backend, web, admin]
+    mem_limit: 48m
+
+  web:
+    image: ghcr.io/nemouw-platform/nemouw-web:latest
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8080
+      NODE_OPTIONS: --max-old-space-size=96
+    networks: [edge]
+    mem_limit: 128m
+
+  admin:
+    image: ghcr.io/nemouw-platform/nemouw-admin:latest
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8080
+      NODE_OPTIONS: --max-old-space-size=96
+    networks: [edge]
+    mem_limit: 128m
+
+  backend:
+    image: ghcr.io/nemouw-platform/nemouw-backend:latest
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      JAVA_TOOL_OPTIONS: -Xms96m -Xmx300m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError
+      DB_URL: jdbc:postgresql://db:5432/nemouw
+      DB_USERNAME: nemouw_app
+      DB_POOL_MAX_SIZE: 5
+      URL_BASE: https://${DOMAIN}
+      CORS_ALLOWED_ORIGINS: https://${DOMAIN},https://admin.${DOMAIN}
+      DDOS_SHIELD_REQUEST_LIMIT_PER_SECOND: 20
+      MAIL_FROM: ${MAIL_FROM:?set MAIL_FROM in .env}
+      MEDIA_BUCKET: ${MEDIA_BUCKET:?set MEDIA_BUCKET in .env}
+      AWS_REGION: ${AWS_REGION:?set AWS_REGION in .env}
+      MEDIA_PUBLIC_BASE_URL: ${MEDIA_PUBLIC_BASE_URL:?set MEDIA_PUBLIC_BASE_URL in .env}
+      AWS_SHARED_CREDENTIALS_FILE: /run/secrets/aws_credentials
+    secrets:
+      - DB_PASSWORD
+      - JWT_SECRET
+      - OTP_HASH_SECRET
+      - ANALYTICS_HASH_SECRET
+      - RESEND_API_KEY
+      - aws_credentials
+    networks: [edge, data]
+    mem_limit: 560m
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  migrate:
+    image: ghcr.io/nemouw-platform/nemouw-migrate:latest
+    restart: "no"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        FLYWAY_PASSWORD="$$(cat /run/secrets/DB_OWNER_PASSWORD)"
+        flyway -url=jdbc:postgresql://db:5432/nemouw
+        -user=nemouw_owner -connectRetries=10 migrate
+    secrets:
+      - DB_OWNER_PASSWORD
+    networks: [data]
+    mem_limit: 256m
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nemouw
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/DB_SUPERUSER_PASSWORD
+    command: >-
+      postgres
+      -c shared_buffers=48MB -c effective_cache_size=192MB
+      -c work_mem=2MB -c max_connections=25
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./deploy/db/01-roles.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    secrets:
+      - DB_SUPERUSER_PASSWORD
+      - DB_OWNER_PASSWORD
+      - DB_PASSWORD
+    networks: [data]
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nemouw"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+networks:
+  edge:
+  data:
+    internal: true
+
+volumes:
+  postgres_data:
+
+secrets:
+  DB_SUPERUSER_PASSWORD:
+    file: /opt/nemouw/secrets/DB_SUPERUSER_PASSWORD
+  DB_OWNER_PASSWORD:
+    file: /opt/nemouw/secrets/DB_OWNER_PASSWORD
+  DB_PASSWORD:
+    file: /opt/nemouw/secrets/DB_PASSWORD
+  JWT_SECRET:
+    file: /opt/nemouw/secrets/JWT_SECRET
+  OTP_HASH_SECRET:
+    file: /opt/nemouw/secrets/OTP_HASH_SECRET
+  ANALYTICS_HASH_SECRET:
+    file: /opt/nemouw/secrets/ANALYTICS_HASH_SECRET
+  RESEND_API_KEY:
+    file: /opt/nemouw/secrets/RESEND_API_KEY
+  aws_credentials:
+    file: /opt/nemouw/secrets/aws_credentials

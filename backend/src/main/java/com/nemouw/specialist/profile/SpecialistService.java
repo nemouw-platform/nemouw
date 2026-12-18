@@ -1,9 +1,6 @@
 package com.nemouw.specialist.profile;
 
-import com.nemouw.common.enums.Coded;
-import com.nemouw.common.enums.Codes;
-import com.nemouw.common.enums.Gender;
-import com.nemouw.common.enums.LocaleCode;
+import com.nemouw.common.enums.*;
 import com.nemouw.common.enums.Currency;
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
@@ -13,6 +10,7 @@ import com.nemouw.common.util.Validator;
 import com.nemouw.media.api.PublicMediaUrls;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistOnboardingRequest;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistResponse;
+import com.nemouw.syndicate.SyndicateLookup;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -27,10 +25,14 @@ import static com.nemouw.common.util.ValidationLimits.TEXT_MAX;
 @Service
 class SpecialistService {
     private final SpecialistRepository specialists;
+    private final SyndicateLookup syndicates;
     private final PublicMediaUrls publicMediaUrls;
+    private static final int MAX_YEARS_OF_EXPERIENCE = 100;
+    private static final int MAX_AGE = 100;
 
-    SpecialistService(SpecialistRepository specialists, PublicMediaUrls publicMediaUrls) {
+    SpecialistService(SpecialistRepository specialists, SyndicateLookup syndicates, PublicMediaUrls publicMediaUrls) {
         this.specialists = specialists;
+        this.syndicates = syndicates;
         this.publicMediaUrls = publicMediaUrls;
     }
 
@@ -52,7 +54,7 @@ class SpecialistService {
                 .throwIfInvalid();
 
         if (specialists.findByUserId(userId).isPresent()) throw new ApiException(ErrorCode.PROFILE_ALREADY_EXISTS);
-        if (!specialists.syndicateExists(req.syndicateId()))
+        if (!syndicates.exists(req.syndicateId()))
             throw Errors.invalidField("syndicate_id", "unknown syndicate");
 
         String username = normalizeUsername(Objects.requireNonNull(req.username()));
@@ -125,16 +127,16 @@ class SpecialistService {
         putCode(body, "primary_language", LocaleCode.class, v, changes);
 
         if (body.containsKey("years_of_experience")) {
-            changes.put("years_of_experience", optionalInt(body, "years_of_experience", v));
+            changes.put("years_of_experience", optionalInt(body, "years_of_experience", MAX_YEARS_OF_EXPERIENCE, v));
         }
         Integer min = cur.minAgeTreated();
         Integer max = cur.maxAgeTreated();
         if (body.containsKey("min_age_treated")) {
-            min = optionalInt(body, "min_age_treated", v);
+            min = optionalInt(body, "min_age_treated", MAX_AGE, v);
             changes.put("min_age_treated", min);
         }
         if (body.containsKey("max_age_treated")) {
-            max = optionalInt(body, "max_age_treated", v);
+            max = optionalInt(body, "max_age_treated", MAX_AGE, v);
             changes.put("max_age_treated", max);
         }
         if (min != null && max != null && min > max) {
@@ -149,14 +151,13 @@ class SpecialistService {
             changes.put("username", username);
         }
         if (syndicateChanged) {
-            if (cur.verificationStatus() == SpecialistVerificationStatus.ACTIVE) {
-                throw new ApiException(ErrorCode.SYNDICATE_LOCKED);
-            }
-            if (!specialists.syndicateExists(syndicateId))
+            requireUnverified(cur, ErrorCode.SYNDICATE_LOCKED);
+            if (!syndicates.exists(syndicateId))
                 throw Errors.invalidField("syndicate_id", "unknown syndicate");
             changes.put("syndicate_id", syndicateId);
         }
         if (syndicateChanged || !memberNumber.equals(cur.syndicateMemberNumber())) {
+            requireUnverified(cur, ErrorCode.MEMBER_NUMBER_LOCKED);
             if (specialists.memberNumberTaken(syndicateId, memberNumber, cur.id())) {
                 throw new ApiException(ErrorCode.MEMBER_NUMBER_TAKEN);
             }
@@ -165,6 +166,7 @@ class SpecialistService {
 
         try {
             specialists.update(cur.id(), changes);
+            requeueIfRejected(cur, changes);
         } catch (DuplicateKeyException e) {
             throw conflict(e);
         } catch (DataIntegrityViolationException e) {
@@ -181,12 +183,24 @@ class SpecialistService {
         return raw.trim().toLowerCase(Locale.ROOT);
     }
 
+    /** What staff verified, the syndicate and the member number, cannot change afterward. */
+    private static void requireUnverified(SpecialistRow cur, ErrorCode lockedError) {
+        if (cur.verificationStatus() == SpecialistVerificationStatus.ACTIVE) throw new ApiException(lockedError);
+    }
+
+    /** A rejected specialist who changes syndicate or member number is reviewed again, by the new syndicate. */
+    private void requeueIfRejected(SpecialistRow cur, Map<String, Object> changes) {
+        boolean affiliationChanged = changes.containsKey("syndicate_id") || changes.containsKey("syndicate_member_number");
+        if (affiliationChanged && cur.verificationStatus() == SpecialistVerificationStatus.REJECTED) {
+            specialists.markPending(cur.id());
+        }
+    }
+
     /**
      * Maps the unique index that fired to the contract's error. Anything else is a real bug: rethrow.
      */
     private static RuntimeException conflict(DuplicateKeyException e) {
         String m = String.valueOf(e.getMostSpecificCause().getMessage());
-        if (m.contains("uq_specialists_syndicate_member")) return new ApiException(ErrorCode.MEMBER_NUMBER_TAKEN);
         if (m.contains("specialists_user_id_key")) return new ApiException(ErrorCode.PROFILE_ALREADY_EXISTS);
         if (m.contains("specialists_username_key") || m.contains("uq_user_identifiers_type_identifier")) {
             return new ApiException(ErrorCode.USERNAME_TAKEN);
@@ -198,6 +212,8 @@ class SpecialistService {
         String m = String.valueOf(e.getMostSpecificCause().getMessage());
         if (m.contains("syndicate_id cannot change"))
             return new ApiException(ErrorCode.SYNDICATE_LOCKED);   // verified between our read and write
+        if (m.contains("syndicate_member_number cannot change"))
+            return new ApiException(ErrorCode.MEMBER_NUMBER_LOCKED);
         if (m.contains("ck_specialists_age_range")) {
             return Errors.invalidField("min_age_treated", "min_age_treated must be less than or equal to max_age_treated");
         }
@@ -247,11 +263,11 @@ class SpecialistService {
         return blankToNull(s);
     }
 
-    private static Integer optionalInt(Map<String, Object> b, String key, Validator v) {
+    private static Integer optionalInt(Map<String, Object> b, String key, int max, Validator v) {
         Object o = b.get(key);
         if (o == null) return null;
         if (o instanceof Integer i) {
-            v.check(i >= 0, FieldErrors.invalidFormat(key, "must be 0 or greater"));
+            v.check(i >= 0 && i <= max, FieldErrors.invalidFormat(key, "must be between 0 and " + max));
             return i;
         }
         v.check(false, FieldErrors.invalidFormat(key, "must be an integer"));

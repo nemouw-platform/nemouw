@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { Suspense } from "react"
 
-import { SignOutButton } from "@/features/auth/components/sign-out-button"
+import { BAR_BUTTON, SignOutButton } from "@workspace/auth/shell"
 import { homePathFor } from "@/features/auth/lib/constants"
-import { getCookieSession } from "@/features/auth/session/server-session"
+import { getCookieSession } from "@workspace/auth/session/server"
 import { Link } from "@/i18n/navigation"
 
 interface AccountLinksProps {
@@ -17,8 +17,8 @@ interface AccountLinksProps {
 
 /**
  * The account actions at the end of the navbar, for whoever is visiting:
- * log in and sign up, or (signed in) log out, plus the dashboard for a
- * specialist. Read from the session cookie on the server, so the right
+ * log in and sign up, or (signed in) log out, plus a way into their area
+ * (the specialist dashboard, the syndicate's reviews). Read from the session cookie on the server, so the right
  * buttons arrive with the page; the rest of the page still prerenders.
  */
 export function AccountLinks(props: AccountLinksProps) {
@@ -39,15 +39,15 @@ async function SessionLinks({
     return <GuestLinks className={className} size={size} />
   }
   const t = await getTranslations("Navbar")
+  // Their own area (a specialist's dashboard, syndicate staff's reviews);
+  // roles without one (patients, admins here) have no button
+  const home = homePathFor(session.role)
 
   return (
     <div className={className}>
       <SignOutButton size={size} />
-      {session.role === "specialist" && (
-        <Link
-          href={homePathFor(session.role)}
-          className={buttonVariants({ size })}
-        >
+      {home !== "/" && (
+        <Link href={home} className={cn(buttonVariants({ size }), BAR_BUTTON)}>
           <LayoutDashboardIcon data-icon="inline-start" />
           {t("dashboard")}
         </Link>
@@ -71,14 +71,14 @@ function GuestLinks({
     >
       <Link
         href="/login"
-        className={buttonVariants({ variant: "ghost", size })}
+        className={cn(buttonVariants({ variant: "ghost", size }), BAR_BUTTON)}
         tabIndex={placeholder ? -1 : undefined}
       >
         {t("logIn")}
       </Link>
       <Link
         href="/signup"
-        className={buttonVariants({ size })}
+        className={cn(buttonVariants({ size }), BAR_BUTTON)}
         tabIndex={placeholder ? -1 : undefined}
       >
         {t("join")}

@@ -1,7 +1,9 @@
 package com.nemouw.specialist.profile;
 
+import com.nemouw.common.enums.UserStatus;
 import com.nemouw.common.exception.ApiException;
 import com.nemouw.common.exception.ErrorCode;
+import com.nemouw.common.exception.Errors;
 import com.nemouw.common.util.Validator;
 import com.nemouw.media.api.PublicMediaUrls;
 import com.nemouw.specialist.profile.SpecialistDtos.SpecialistRejectionRequest;
@@ -9,6 +11,7 @@ import com.nemouw.specialist.profile.SpecialistDtos.SpecialistResponse;
 import com.nemouw.user.api.AccountService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,8 +44,9 @@ class SpecialistReviewService {
     @Transactional
     SpecialistResponse verify(UUID specialistId, UUID reviewerId) {
         SpecialistRow current = lock(specialistId);
+        requireReviewable(current);
         if (current.verificationStatus() == SpecialistVerificationStatus.ACTIVE) return respond(current);
-        specialists.markVerified(specialistId, reviewerId);
+        markVerified(specialistId, reviewerId);
         log.info("SPECIALIST_VERIFIED specialist={} reviewer={}", specialistId, reviewerId);
         return respond(find(specialistId));
     }
@@ -53,10 +57,15 @@ class SpecialistReviewService {
                 .required("rejection_reason", req.rejectionReason())
                 .maxLength("rejection_reason", req.rejectionReason(), DESCRIPTION_MAX)
                 .throwIfInvalid();
-        lock(specialistId);
+        requireReviewable(lock(specialistId));
         specialists.markRejected(specialistId, reviewerId, strip(req.rejectionReason()));
         log.info("SPECIALIST_REJECTED specialist={} reviewer={}", specialistId, reviewerId);
         return respond(find(specialistId));
+    }
+
+    /** Reviews of a suspended or deleted account are wasted work; its earlier verification stays as it was. */
+    private static void requireReviewable(SpecialistRow row) {
+        if (row.userStatus() != UserStatus.ACTIVE) throw Errors.accountNotReviewable();
     }
 
     @Transactional
@@ -75,6 +84,14 @@ class SpecialistReviewService {
 
     private SpecialistRow find(UUID specialistId) {
         return specialists.findById(specialistId).orElseThrow(SpecialistReviewService::notFound);
+    }
+
+    private void markVerified(UUID specialistId, UUID reviewerId) {
+        try {
+            specialists.markVerified(specialistId, reviewerId);
+        } catch (DuplicateKeyException e) {
+            throw new ApiException(ErrorCode.MEMBER_NUMBER_TAKEN);
+        }
     }
 
     private SpecialistRow lock(UUID specialistId) {
