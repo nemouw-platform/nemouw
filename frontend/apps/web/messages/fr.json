@@ -30,8 +30,137 @@
     "join": "Inscription spécialiste",
     "dashboard": "Tableau de bord"
   },
-  "HomePage": {
-    "tagline": "Site public pour les patients et les spécialistes."
+  "Home": {
+    "hero": {
+      "title": "Le bon spécialiste, vérifié et près de chez vous",
+      "description": "Orthophonistes, ergothérapeutes, psychomotriciens, éducateurs spécialisés et autres spécialistes paramédicaux partout au Liban, chacun vérifié par son syndicat.",
+      "cta": "Trouver un spécialiste",
+      "points": {
+        "verified": "Vérifiés par leur syndicat",
+        "contact": "Contactez-les directement",
+        "free": "Recherche gratuite",
+        "languages": "En arabe, anglais et français"
+      },
+      "joinPrompt": "Vous êtes spécialiste ?",
+      "joinLink": "Rejoindre Nemouw"
+    },
+    "specialties": {
+      "eyebrow": "Spécialités",
+      "title": "Quel type d'aide cherchez-vous ?",
+      "description": "Commencez par la spécialité, puis affinez par lieu, langue, âge et plus encore.",
+      "see": "Voir les spécialistes"
+    },
+    "how": {
+      "eyebrow": "Comment ça marche",
+      "title": "De votre première recherche à votre première séance",
+      "stepOf": "Étape {step} sur {count}",
+      "steps": {
+        "search": {
+          "title": "Cherchez le bon spécialiste",
+          "text": "Choisissez une spécialité ou un trouble, puis affinez par ville, langue, âge de la personne concernée et plus encore."
+        },
+        "profile": {
+          "title": "Découvrez qui il est",
+          "text": "Chaque profil présente un spécialiste dont le syndicat a vérifié les qualifications, avec ses lieux d'exercice, ses horaires et ce qu'il prend en charge."
+        },
+        "contact": {
+          "title": "Écrivez-lui directement",
+          "text": "Écrivez au spécialiste sur WhatsApp ou appelez-le. Vous convenez de la séance ensemble, sans intermédiaire."
+        }
+      },
+      "scene": {
+        "query": "Orthophonie",
+        "place": "Beyrouth",
+        "role": "Orthophoniste",
+        "verified": "Vérifié par son syndicat",
+        "conditionA": "Retard de parole et de langage",
+        "conditionB": "Bégaiement",
+        "message": "Bonjour ! Auriez-vous un créneau pour une première séance la semaine prochaine ?",
+        "reply": "Bonjour ! Oui, jeudi à 16 h, ça vous va ?"
+      }
+    },
+    "conditions": {
+      "eyebrow": "Troubles",
+      "title": "Vous savez pour quoi vous cherchez de l'aide ?",
+      "description": "Partez du trouble et découvrez les spécialistes qui le prennent en charge.",
+      "all": "Voir tous les spécialistes"
+    },
+    "syndicates": {
+      "title": "Chaque spécialiste est vérifié par son syndicat",
+      "description": "Avant qu'un profil ne soit publié, le syndicat professionnel du spécialiste vérifie ses qualifications."
+    },
+    "join": {
+      "eyebrow": "Pour les spécialistes",
+      "title": "Laissez les patients de tout le Liban vous trouver",
+      "description": "Créez votre profil une fois : les patients qui cherchent votre spécialité pourront vous trouver et vous écrire directement.",
+      "steps": {
+        "signup": {
+          "title": "Créez votre compte",
+          "text": "Inscrivez-vous avec votre e-mail en quelques minutes."
+        },
+        "profile": {
+          "title": "Complétez votre profil",
+          "text": "Ajoutez votre photo, vos lieux et horaires d'exercice, ce que vous prenez en charge et vos qualifications."
+        },
+        "verified": {
+          "title": "Faites-vous vérifier",
+          "text": "Votre syndicat vérifie vos qualifications, et votre profil est publié."
+        }
+      },
+      "cta": "Inscription spécialiste"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Les questions fréquentes",
+      "items": {
+        "verified": {
+          "question": "Que signifie « vérifié » ?",
+          "answer": "Cela signifie que le syndicat professionnel du spécialiste a vérifié ses qualifications avant la publication de son profil. Ses documents ont été acceptés au moment de ce contrôle."
+        },
+        "free": {
+          "question": "L'utilisation de Nemouw est-elle payante ?",
+          "answer": "Non. Chercher et lire les profils est gratuit, sans compte. Le prix des séances est fixé par chaque spécialiste, et beaucoup indiquent une fourchette de prix sur leur profil."
+        },
+        "contact": {
+          "question": "Comment réserver une séance ?",
+          "answer": "Écrivez au spécialiste sur WhatsApp ou appelez-le depuis son profil. Vous convenez ensemble, directement, de l'horaire, du prix et du lieu."
+        },
+        "care": {
+          "question": "Nemouw propose-t-il des soins ?",
+          "answer": "Non. Nemouw est un annuaire qui vous aide à trouver et contacter des spécialistes. Les soins sont dispensés par le spécialiste que vous choisissez."
+        },
+        "languages": {
+          "question": "Puis-je trouver un spécialiste qui parle ma langue ?",
+          "answer": "Oui. Chaque profil indique les langues dans lesquelles le spécialiste travaille, et vous pouvez filtrer votre recherche par langue."
+        },
+        "join": {
+          "question": "Je suis spécialiste. Comment m'inscrire ?",
+          "answer": "Créez un compte, complétez votre profil et ajoutez vos qualifications. Une fois vérifié par votre syndicat, votre profil devient visible par les patients."
+        }
+      }
+    },
+    "lebanon": {
+      "eyebrow": "Partout au Liban",
+      "title": "Un spécialiste près de chaque famille qui en a besoin",
+      "description": "Du Akkar au Sud, trouvez des orthophonistes, ergothérapeutes et psychomotriciens près de chez vous, chacun vérifié par son syndicat.",
+      "cta": "Trouver un spécialiste",
+      "label": "Spécialistes par lieu",
+      "total": "{count}+ spécialistes partout au Liban",
+      "place": "{place} : {count, plural, one {# spécialiste} other {# spécialistes}}",
+      "places": {
+        "beirut": "Beyrouth",
+        "tripoli": "Tripoli",
+        "jounieh": "Jounieh",
+        "byblos": "Byblos",
+        "batroun": "Batroun",
+        "halba": "Halba",
+        "zahle": "Zahlé",
+        "baalbek": "Baalbek",
+        "saida": "Saïda",
+        "nabatieh": "Nabatieh",
+        "tyre": "Tyr"
+      }
+    }
   },
   "NotFound": {
     "title": "Page introuvable",
