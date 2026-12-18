@@ -48,3 +48,9 @@ jobs:
             NEXT_PUBLIC_API_URL=${{ matrix.api_url }}
           push: true
           tags: ghcr.io/${{ env.OWNER }}/nemouw-${{ matrix.name }}:latest
+
+  # Runs only if all four images were built and pushed
+  deploy:
+    needs: build
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
