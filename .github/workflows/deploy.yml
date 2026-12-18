@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   deploy:
+    # Production only ever deploys from main (also covers manual runs from another branch)
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
@@ -24,7 +25,9 @@ jobs:
       APP_DIR: /opt/nemouw/app
       COMPOSE: docker compose -f docker-compose.prod.yml
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Configure SSH
         env:
