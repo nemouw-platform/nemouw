@@ -23,8 +23,10 @@ function ThemeToggle({ label = "Toggle theme", className }: ThemeToggleProps) {
       className={className}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      <SunIcon className="dark:hidden" />
-      <MoonIcon className="hidden dark:block" />
+      {/* The page's theme (next-themes' class on <html>), not `dark:`: the
+          button may sit in an area drawn dark, like a bar over a photo */}
+      <SunIcon className="[html.dark_&]:hidden" />
+      <MoonIcon className="hidden [html.dark_&]:block" />
     </Button>
   )
 }

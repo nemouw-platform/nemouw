@@ -17,6 +17,8 @@ export const BLOCK_TONES = {
   warm: "bg-warm text-foreground",
   /** Lavender: quiet facts */
   soft: "bg-secondary text-foreground",
+  /** The logo's leaf green */
+  leaf: "bg-brand-accent text-brand-accent-foreground",
 } as const
 
 export type BlockTone = keyof typeof BLOCK_TONES
@@ -40,15 +42,18 @@ export function Block({
 }
 
 const DISPLAY_SIZES = {
-  /** The page's h1 */
-  xl: "text-4xl sm:text-6xl lg:text-7xl leading-[0.95]",
+  /** The page's h1 (Arabic's taller letters and dots need more room) */
+  xl: "text-4xl sm:text-6xl lg:text-7xl leading-[0.95] rtl:leading-[1.45]",
   /** A section's title */
   lg: "text-3xl sm:text-4xl leading-tight",
   /** A big figure in a fact tile */
   md: "text-2xl min-[420px]:text-3xl sm:text-4xl leading-none",
 } as const
 
-/** A very bold, tightly set headline */
+/**
+ * A very bold, tightly set headline. Arabic keeps its normal spacing:
+ * its letters join, and squeezing them blurs the joins.
+ */
 export function Display({
   as: Tag = "h2",
   size = "lg",
@@ -61,7 +66,7 @@ export function Display({
   return (
     <Tag
       className={cn(
-        "font-extrabold tracking-[-0.035em] text-balance",
+        "font-extrabold tracking-[-0.035em] text-balance rtl:tracking-normal",
         DISPLAY_SIZES[size],
         className
       )}
@@ -94,20 +99,22 @@ const PILL_BUTTON_TONES = {
   ghost: "ring-2 ring-current/35 hover:bg-white/10",
 } as const
 
+export type PillTone = keyof typeof PILL_BUTTON_TONES
+
+/** The big rounded button's look, for links of any kind (the site's own too) */
+export function pillButtonClass(tone: PillTone = "dark", className?: string) {
+  return cn(
+    "inline-flex h-13 items-center justify-center gap-2 rounded-full px-7 text-base font-bold whitespace-nowrap transition-colors outline-none focus-visible:ring-4 focus-visible:ring-ring/50 [&_svg]:size-5 [&_svg]:shrink-0",
+    PILL_BUTTON_TONES[tone],
+    className
+  )
+}
+
 /** The public site's big rounded button, as a link (calls, chats, maps) */
 export function PillLink({
   tone = "dark",
   className,
   ...props
-}: React.ComponentProps<"a"> & { tone?: keyof typeof PILL_BUTTON_TONES }) {
-  return (
-    <a
-      className={cn(
-        "inline-flex h-13 items-center justify-center gap-2 rounded-full px-7 text-base font-bold whitespace-nowrap transition-colors outline-none focus-visible:ring-4 focus-visible:ring-ring/50 [&_svg]:size-5 [&_svg]:shrink-0",
-        PILL_BUTTON_TONES[tone],
-        className
-      )}
-      {...props}
-    />
-  )
+}: React.ComponentProps<"a"> & { tone?: PillTone }) {
+  return <a className={pillButtonClass(tone, className)} {...props} />
 }

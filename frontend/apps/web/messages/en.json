@@ -30,8 +30,137 @@
     "join": "Join as a specialist",
     "dashboard": "Dashboard"
   },
-  "HomePage": {
-    "tagline": "Public site for patients and specialists."
+  "Home": {
+    "hero": {
+      "title": "The right specialist, verified and close to you",
+      "description": "Speech, occupational and psychomotor therapists, special educators and other allied health specialists across Lebanon, each one checked by their syndicate.",
+      "cta": "Find a specialist",
+      "points": {
+        "verified": "Verified by their syndicate",
+        "contact": "Contact them directly",
+        "free": "Free to search",
+        "languages": "In Arabic, English and French"
+      },
+      "joinPrompt": "Are you a specialist?",
+      "joinLink": "Join Nemouw"
+    },
+    "specialties": {
+      "eyebrow": "Specialties",
+      "title": "What kind of help are you looking for?",
+      "description": "Start with the specialty, then narrow down by place, language, age and more.",
+      "see": "See specialists"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From your first search to your first session",
+      "stepOf": "Step {step} of {count}",
+      "steps": {
+        "search": {
+          "title": "Search for the right specialist",
+          "text": "Choose a specialty or a condition, then narrow down by city, language, the age of the person you're looking for and more."
+        },
+        "profile": {
+          "title": "Check who they are",
+          "text": "Every profile shows a specialist whose syndicate checked their qualifications, with where they work, when, and what they treat."
+        },
+        "contact": {
+          "title": "Message them directly",
+          "text": "Write to the specialist on WhatsApp or call them. You agree on the session together, with nobody in between."
+        }
+      },
+      "scene": {
+        "query": "Speech therapy",
+        "place": "Beirut",
+        "role": "Speech therapist",
+        "verified": "Verified by their syndicate",
+        "conditionA": "Speech and language delay",
+        "conditionB": "Stuttering",
+        "message": "Hello! Do you have time for a first session next week?",
+        "reply": "Hello! Yes, how about Thursday at 4?"
+      }
+    },
+    "conditions": {
+      "eyebrow": "Conditions",
+      "title": "Know what you need help with?",
+      "description": "Start from the condition, and see the specialists who treat it.",
+      "all": "See all specialists"
+    },
+    "syndicates": {
+      "title": "Every specialist is verified by their syndicate",
+      "description": "Before a profile goes live, the specialist's professional syndicate checks their qualifications."
+    },
+    "join": {
+      "eyebrow": "For specialists",
+      "title": "Let patients across Lebanon find you",
+      "description": "Create your profile once, and patients looking for your specialty can find you and message you directly.",
+      "steps": {
+        "signup": {
+          "title": "Create your account",
+          "text": "Sign up with your email in a few minutes."
+        },
+        "profile": {
+          "title": "Fill in your profile",
+          "text": "Add your photo, where and when you work, what you treat, and your qualifications."
+        },
+        "verified": {
+          "title": "Get verified",
+          "text": "Your syndicate checks your qualifications, and your profile goes live."
+        }
+      },
+      "cta": "Join as a specialist"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Questions people ask",
+      "items": {
+        "verified": {
+          "question": "What does “verified” mean?",
+          "answer": "It means the specialist's professional syndicate checked their qualifications before their profile went live. It shows their documents were accepted at the time of the check."
+        },
+        "free": {
+          "question": "Does it cost anything to use Nemouw?",
+          "answer": "No. Searching and reading profiles is free, and you don't need an account. Prices for sessions are set by each specialist, and many show a price range on their profile."
+        },
+        "contact": {
+          "question": "How do I book a session?",
+          "answer": "Message the specialist on WhatsApp or call them from their profile. You agree on the time, the price and the place together, directly."
+        },
+        "care": {
+          "question": "Does Nemouw provide therapy?",
+          "answer": "No. Nemouw is a directory that helps you find and contact specialists. The care itself is provided by the specialist you choose."
+        },
+        "languages": {
+          "question": "Can I find a specialist who speaks my language?",
+          "answer": "Yes. Each profile lists the languages the specialist works in, and you can filter your search by language."
+        },
+        "join": {
+          "question": "I'm a specialist. How do I join?",
+          "answer": "Create an account, fill in your profile and add your qualifications. Once your syndicate verifies you, patients can find your profile."
+        }
+      }
+    },
+    "lebanon": {
+      "eyebrow": "Across Lebanon",
+      "title": "A specialist close to every family who needs one",
+      "description": "From Akkar to the South, find speech, occupational and psychomotor therapists near you, each one checked by their syndicate.",
+      "cta": "Find a specialist",
+      "label": "Specialists by place",
+      "total": "{count}+ specialists across Lebanon",
+      "place": "{place}: {count, plural, one {# specialist} other {# specialists}}",
+      "places": {
+        "beirut": "Beirut",
+        "tripoli": "Tripoli",
+        "jounieh": "Jounieh",
+        "byblos": "Byblos",
+        "batroun": "Batroun",
+        "halba": "Halba",
+        "zahle": "Zahle",
+        "baalbek": "Baalbek",
+        "saida": "Saida",
+        "nabatieh": "Nabatieh",
+        "tyre": "Tyre"
+      }
+    }
   },
   "NotFound": {
     "title": "Page not found",
