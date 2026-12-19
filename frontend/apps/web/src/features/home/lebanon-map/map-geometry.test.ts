@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { LEBANON_OUTLINE, PLACEHOLDER_PLACES } from "./lebanon"
+import { LEBANON_OUTLINE, MAP_PLACES } from "./lebanon"
 import {
   buildDotMap,
   isInside,
@@ -59,6 +59,24 @@ describe("buildDotMap", () => {
     expect(dots.every((dot) => dot.level === 0)).toBe(true)
   })
 
+  it("shades around every place the same when no figures are known", () => {
+    const unknown = (lng: number, lat: number) => ({
+      key: `${lng},${lat}`,
+      lng,
+      lat,
+      query: "",
+    })
+    const { dots } = buildDotMap(
+      square,
+      [unknown(0.125, 0.875), unknown(0.875, 0.125)],
+      0.25
+    )
+    const at = (x: number, y: number) =>
+      dots.find((dot) => dot.x === x && dot.y === y)?.level
+    expect(at(0, 0)).toBe(2)
+    expect(at(3, 3)).toBe(at(0, 0))
+  })
+
   it("puts places on the dots' grid", () => {
     const { places } = buildDotMap(square, [place(0.125, 0.875, 1)], 0.25)
     expect(places[0]?.x).toBeCloseTo(0)
@@ -66,9 +84,9 @@ describe("buildDotMap", () => {
   })
 
   it("draws Lebanon with its places inside it", () => {
-    const map = buildDotMap(LEBANON_OUTLINE, PLACEHOLDER_PLACES)
+    const map = buildDotMap(LEBANON_OUTLINE, MAP_PLACES)
     expect(map.dots.length).toBeGreaterThan(250)
-    for (const { lng, lat } of PLACEHOLDER_PLACES) {
+    for (const { lng, lat } of MAP_PLACES) {
       expect(isInside([lng, lat], LEBANON_OUTLINE)).toBe(true)
     }
   })

@@ -7,19 +7,18 @@ import {
   buildDotMap,
   LEBANON_OUTLINE,
   LebanonMap,
-  PLACEHOLDER_PLACES,
-  roundedTotal,
+  MAP_PLACES,
 } from "@/features/home/lebanon-map"
 import { SectionHeading } from "@/features/home/section-heading"
 import { Link } from "@/i18n/navigation"
 
 /**
  * The page's last word: specialists across Lebanon, on a map, and the way
- * to the search. The figures are placeholders until the API gives them.
+ * to the search. No figures until the API gives specialists per place.
  */
 export function AcrossLebanon() {
   const t = useTranslations("Home.lebanon")
-  const map = buildDotMap(LEBANON_OUTLINE, PLACEHOLDER_PLACES)
+  const map = buildDotMap(LEBANON_OUTLINE, MAP_PLACES)
 
   return (
     <Block
@@ -40,7 +39,7 @@ export function AcrossLebanon() {
           <ArrowRightIcon className="rtl:rotate-180" aria-hidden />
         </Link>
       </div>
-      <LebanonMap map={map} total={roundedTotal(PLACEHOLDER_PLACES)} />
+      <LebanonMap map={map} />
     </Block>
   )
 }

@@ -146,6 +146,8 @@
       "cta": "Find a specialist",
       "label": "Specialists by place",
       "total": "{count}+ specialists across Lebanon",
+      "choose": "Choose a place to search there",
+      "searchIn": "Find specialists in {place}",
       "place": "{place}: {count, plural, one {# specialist} other {# specialists}}",
       "places": {
         "beirut": "Beirut",
