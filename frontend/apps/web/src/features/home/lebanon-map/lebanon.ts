@@ -47,50 +47,46 @@ export const PLACE_KEYS = [
 export type PlaceKey = (typeof PLACE_KEYS)[number]
 
 /**
- * PLACEHOLDER figures, made up to show the map's design: replace them with
- * the number of verified specialists per place once the API gives it.
- * `query` is what the search's place filter gets (`?location=`).
+ * The places on the map, without figures until the API gives the number of
+ * specialists per place (then add `specialists` to each and pass the total
+ * to `LebanonMap`). `query` is what the search's place filter gets
+ * (`?location=`).
  */
-export const PLACEHOLDER_PLACES: readonly MapPlace<PlaceKey>[] = [
-  { key: "beirut", lng: 35.502, lat: 33.894, specialists: 64, query: "Beirut" },
+export const MAP_PLACES: readonly MapPlace<PlaceKey>[] = [
+  { key: "beirut", lng: 35.502, lat: 33.894, query: "Beirut" },
   {
     key: "tripoli",
     lng: 35.85,
     lat: 34.437,
-    specialists: 31,
     query: "Tripoli",
   },
   {
     key: "jounieh",
     lng: 35.618,
     lat: 33.981,
-    specialists: 23,
     query: "Jounieh",
   },
-  { key: "byblos", lng: 35.652, lat: 34.123, specialists: 14, query: "Byblos" },
+  { key: "byblos", lng: 35.652, lat: 34.123, query: "Byblos" },
   {
     key: "batroun",
     lng: 35.658,
     lat: 34.255,
-    specialists: 9,
     query: "Batroun",
   },
-  { key: "halba", lng: 36.08, lat: 34.543, specialists: 6, query: "Halba" },
-  { key: "zahle", lng: 35.902, lat: 33.846, specialists: 18, query: "Zahle" },
+  { key: "halba", lng: 36.08, lat: 34.543, query: "Halba" },
+  { key: "zahle", lng: 35.902, lat: 33.846, query: "Zahle" },
   {
     key: "baalbek",
     lng: 36.211,
     lat: 34.005,
-    specialists: 11,
     query: "Baalbek",
   },
-  { key: "saida", lng: 35.373, lat: 33.557, specialists: 21, query: "Saida" },
+  { key: "saida", lng: 35.373, lat: 33.557, query: "Saida" },
   {
     key: "nabatieh",
     lng: 35.484,
     lat: 33.377,
-    specialists: 12,
     query: "Nabatieh",
   },
-  { key: "tyre", lng: 35.204, lat: 33.271, specialists: 15, query: "Tyre" },
+  { key: "tyre", lng: 35.204, lat: 33.271, query: "Tyre" },
 ]

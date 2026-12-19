@@ -146,6 +146,8 @@
       "cta": "Trouver un spécialiste",
       "label": "Spécialistes par lieu",
       "total": "{count}+ spécialistes partout au Liban",
+      "choose": "Choisissez un lieu pour y chercher",
+      "searchIn": "Trouver des spécialistes à {place}",
       "place": "{place} : {count, plural, one {# spécialiste} other {# spécialistes}}",
       "places": {
         "beirut": "Beyrouth",

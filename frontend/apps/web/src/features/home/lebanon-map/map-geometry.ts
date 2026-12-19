@@ -6,8 +6,11 @@ export interface MapPlace<K extends string = string> {
   key: K
   lng: number
   lat: number
-  /** How many specialists work there */
-  specialists: number
+  /**
+   * How many specialists work there. Left out until the API gives it: the
+   * map then shades every place the same and shows no figures.
+   */
+  specialists?: number
   /** What the search's place filter gets for it */
   query: string
 }
@@ -89,7 +92,7 @@ export function buildDotMap<K extends string>(
       const heat = placed.reduce(
         (sum, place) =>
           sum +
-          place.specialists *
+          (place.specialists ?? 1) *
             Math.exp(
               -((x - place.x) ** 2 + (y - place.y) ** 2) / (2 * SPREAD ** 2)
             ),
@@ -120,6 +123,6 @@ export function isNear(
 
 /** The figure to show for a total: rounded down to tens ("220+") */
 export function roundedTotal(places: readonly MapPlace[]): number {
-  const total = places.reduce((sum, place) => sum + place.specialists, 0)
+  const total = places.reduce((sum, place) => sum + (place.specialists ?? 0), 0)
   return total >= 20 ? Math.floor(total / 10) * 10 : total
 }
