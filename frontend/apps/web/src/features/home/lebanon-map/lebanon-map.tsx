@@ -23,9 +23,10 @@ function percent(position: number, of: number) {
 }
 
 /**
- * Lebanon in dots, darker where more specialists work, with the logo's mark
- * on each place. Pointing at a place (or the tour, on its own) lights up its
- * dots and says how many specialists work there; choosing it opens the
+ * Lebanon in dots, darker around each place (and where more specialists
+ * work, once the figures are known), with the logo's mark on each place.
+ * Pointing at a place (or the tour, on its own) lights up its dots and names
+ * it, with how many specialists work there when known; choosing it opens the
  * search there. The map keeps its geography in every language.
  */
 export function LebanonMap({
@@ -33,8 +34,8 @@ export function LebanonMap({
   total,
 }: {
   map: DotMap<PlaceKey>
-  /** The figure for the whole country */
-  total: number
+  /** The figure for the whole country; left out, the map invites a choice */
+  total?: number
 }) {
   const t = useTranslations("Home.lebanon")
   const container = React.useRef<HTMLDivElement>(null)
@@ -75,16 +76,17 @@ export function LebanonMap({
         className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full bg-card/85 px-4 py-2 text-sm font-semibold text-card-foreground shadow-sm backdrop-blur-sm sm:absolute sm:end-0 sm:bottom-[6%] sm:mt-0"
       >
         <span aria-hidden className="size-2.5 rounded-full bg-primary" />
-        {t("total", { count: total })}
+        {total === undefined ? t("choose") : t("total", { count: total })}
       </p>
 
       <ul aria-label={t("label")}>
         {map.places.map((place) => {
           const shown = place.key === active
-          const label = t("place", {
-            place: t(`places.${place.key}`),
-            count: place.specialists,
-          })
+          const name = t(`places.${place.key}`)
+          const label =
+            place.specialists === undefined
+              ? t("searchIn", { place: name })
+              : t("place", { place: name, count: place.specialists })
           const side = place.x / map.columns
           return (
             <li

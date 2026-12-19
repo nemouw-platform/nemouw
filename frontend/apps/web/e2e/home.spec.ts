@@ -79,19 +79,19 @@ test.describe("home page", () => {
     await expect(page).toHaveURL(/\/en\/signup$/)
   })
 
-  test("the map says how many work in a place and opens its search", async ({
+  test("the map names a place and opens its search", async ({
     page,
   }) => {
     await page.goto("/en")
     const map = page.getByRole("list", { name: "Specialists by place" })
     await expect(map.getByRole("link")).toHaveCount(11)
 
-    const tyre = map.getByRole("link", { name: /^Tyre: \d+ specialists$/ })
+    const tyre = map.getByRole("link", { name: "Find specialists in Tyre" })
     await tyre.hover()
     // The label drawn over the map (screen readers get the link's name)
     const label = map
       .locator("span[aria-hidden=true]")
-      .filter({ hasText: /^Tyre: \d+ specialists$/ })
+      .filter({ hasText: /^Find specialists in Tyre$/ })
     await expect(label).toHaveCSS("opacity", "1")
 
     await tyre.click()
