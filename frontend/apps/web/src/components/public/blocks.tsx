@@ -42,15 +42,18 @@ export function Block({
 }
 
 const DISPLAY_SIZES = {
-  /** The page's h1 */
-  xl: "text-4xl sm:text-6xl lg:text-7xl leading-[0.95]",
+  /** The page's h1 (Arabic's taller letters and dots need more room) */
+  xl: "text-4xl sm:text-6xl lg:text-7xl leading-[0.95] rtl:leading-[1.45]",
   /** A section's title */
   lg: "text-3xl sm:text-4xl leading-tight",
   /** A big figure in a fact tile */
   md: "text-2xl min-[420px]:text-3xl sm:text-4xl leading-none",
 } as const
 
-/** A very bold, tightly set headline */
+/**
+ * A very bold, tightly set headline. Arabic keeps its normal spacing:
+ * its letters join, and squeezing them blurs the joins.
+ */
 export function Display({
   as: Tag = "h2",
   size = "lg",
@@ -63,7 +66,7 @@ export function Display({
   return (
     <Tag
       className={cn(
-        "font-extrabold tracking-[-0.035em] text-balance",
+        "font-extrabold tracking-[-0.035em] text-balance rtl:tracking-normal",
         DISPLAY_SIZES[size],
         className
       )}

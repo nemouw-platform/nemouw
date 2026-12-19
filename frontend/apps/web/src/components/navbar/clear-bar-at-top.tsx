@@ -9,11 +9,10 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * Wraps the site's bar on a page that opens on a dark photo (the home
- * page's hero, shaded at its top). At the very top the bar has no
- * background and is drawn in the dark theme, so its text reads light on
- * the photo in both themes; once the page scrolls, the usual blurred bar
- * comes back. Before the page wakes up it is taken to be at the top.
+ * Wraps the site's bar on a page that opens on a picture running under it
+ * (the home page's sky). At the very top the bar has no background, so the
+ * picture shows through; once the page scrolls, the usual blurred bar comes
+ * back. Before the page wakes up it is taken to be at the top.
  */
 export function ClearBarAtTop({ children }: { children: React.ReactNode }) {
   const atTop = React.useSyncExternalStore(
@@ -26,9 +25,8 @@ export function ClearBarAtTop({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "contents [&>header]:transition-[background-color,border-color,backdrop-filter] [&>header]:duration-300",
-        // text-foreground: what the bar's pieces inherit, in the dark theme
         atTop &&
-          "dark text-foreground [&>header]:border-transparent [&>header]:bg-transparent [&>header]:backdrop-blur-none"
+          "[&>header]:border-transparent [&>header]:bg-transparent [&>header]:backdrop-blur-none"
       )}
     >
       {children}

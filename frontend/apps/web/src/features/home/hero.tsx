@@ -3,18 +3,20 @@ import { useTranslations } from "next-intl"
 import Image from "next/image"
 
 import { Display, pillButtonClass } from "@/components/public/blocks"
-import heroPhoto from "@/features/home/hero.jpg"
+import { HeroCards } from "@/features/home/hero-cards"
+import heroPeople from "@/features/home/hero-people.webp"
+import heroSky from "@/features/home/hero-sky.jpg"
 import { Link } from "@/i18n/navigation"
 
 const POINTS = ["verified", "contact", "free", "languages"] as const
 
 /**
- * The home page's opening: a photo across the whole width, darkened on the
- * text's side, what Nemouw is, and the way to the search. The photo is
- * mirrored in Arabic, so the text never sits on the same people. It starts
- * at the top of the page, under the site's bar (h-20 and its 1px border),
- * which floats over it without a background until the page scrolls: a black
- * shade along its top keeps the bar's light text readable.
+ * The home page's opening: a soft lavender sky (dusk in the dark theme),
+ * what Nemouw is and the way to the search, centered, then a specialist
+ * with a child rising from the bottom, with what Nemouw does floating
+ * around them. It starts at the top of the page, under the site's bar (h-20
+ * and its 1px border), which floats over the sky without a background until
+ * the page scrolls.
  */
 export function Hero() {
   const t = useTranslations("Home.hero")
@@ -22,63 +24,71 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate -mt-[calc(5rem+1px)] flex min-h-[41rem] items-center overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)] lg:min-h-svh"
+      className="relative isolate -mt-[calc(5rem+1px)] flex flex-col overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)] lg:min-h-svh"
     >
-      {/* A stock placeholder (Pavel Danilyuk, Pexels License) until
-          Nemouw has its own */}
+      {/* Stock placeholders until Nemouw has its own (Pexels License):
+          the sky (Pexels 479333), tinted to the palette, and the people
+          (Yan Krukau, Pexels 8612917), cut out and faded at the edges */}
       <Image
-        src={heroPhoto}
+        src={heroSky}
         alt=""
         fill
         priority
         placeholder="blur"
         sizes="100vw"
-        className="-z-20 object-cover object-[65%_center] rtl:-scale-x-100"
+        className="-z-20 object-cover"
       />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-linear-to-r from-black/80 via-black/60 to-black/30 lg:via-black/45 lg:to-transparent rtl:bg-linear-to-l"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-56 bg-linear-to-b from-black/75 via-black/35 to-transparent"
+        className="absolute inset-0 -z-10 bg-linear-to-b from-white/35 via-transparent to-secondary/50 dark:from-background/90 dark:via-brand/75 dark:to-background/90"
       />
 
-      <div className="mx-auto w-full max-w-6xl px-4 pt-34 pb-24 text-white sm:px-6 lg:pb-32">
-        <div className="flex max-w-2xl flex-col gap-6">
-          <Display as="h1" size="xl" id="hero-title">
-            {t("title")}
-          </Display>
-          <p className="max-w-xl text-lg text-pretty text-white/90 sm:text-xl">
-            {t("description")}
-          </p>
-          <Link
-            href="/specialists"
-            className={pillButtonClass("light", "self-start")}
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-4 pt-30 text-center sm:px-6 sm:pt-32 lg:pt-28">
+        <Display as="h1" size="xl" id="hero-title" className="max-w-4xl">
+          {t("title")}
+        </Display>
+        <p className="mt-5 max-w-3xl text-lg text-pretty text-foreground/75 sm:text-xl">
+          {t("description")}
+        </p>
+        <Link href="/specialists" className={pillButtonClass("dark", "mt-7")}>
+          {t("cta")}
+          <ArrowRightIcon className="rtl:rotate-180" aria-hidden />
+        </Link>
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-foreground/80 sm:text-base">
+          {POINTS.map((point) => (
+            <li key={point} className="flex items-center gap-1.5">
+              <CircleCheckIcon
+                className="size-4 shrink-0 text-primary sm:size-5"
+                aria-hidden
+              />
+              {t(`points.${point}`)}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-sm text-foreground/70 sm:text-base">
+          {t("joinPrompt")}{" "}
+          <a
+            href="#for-specialists"
+            className="font-bold text-foreground underline underline-offset-4"
           >
-            {t("cta")}
-            <ArrowRightIcon className="rtl:rotate-180" aria-hidden />
-          </Link>
-          <ul className="grid gap-x-6 gap-y-3 font-medium sm:grid-cols-2">
-            {POINTS.map((point) => (
-              <li key={point} className="flex items-center gap-2">
-                <CircleCheckIcon
-                  className="size-5 shrink-0 text-brand-accent"
-                  aria-hidden
-                />
-                {t(`points.${point}`)}
-              </li>
-            ))}
-          </ul>
-          <p className="text-white/85">
-            {t("joinPrompt")}{" "}
-            <a
-              href="#for-specialists"
-              className="font-bold text-white underline underline-offset-4"
-            >
-              {t("joinLink")}
-            </a>
-          </p>
+            {t("joinLink")}
+          </a>
+        </p>
+
+        {/* The people, at the bottom (mirrored in Arabic, as the cards
+            are, so no card lands on a face); the cards float in their box. On
+            wide screens they take the height the words leave on the
+            first screen (31rem: the bar, the words and the gaps; 35.5rem in
+            Arabic, whose title has taller lines) */}
+        <div className="relative mt-auto w-fit pt-8">
+          <Image
+            src={heroPeople}
+            alt=""
+            priority
+            sizes="(min-width: 640px) 40rem, 100vw"
+            className="h-[clamp(15rem,46svh,32rem)] w-auto lg:h-[clamp(18rem,calc(100svh-31rem),36rem)] rtl:-scale-x-100 lg:rtl:h-[clamp(16rem,calc(100svh-35.5rem),36rem)]"
+          />
+          <HeroCards />
         </div>
       </div>
     </section>
