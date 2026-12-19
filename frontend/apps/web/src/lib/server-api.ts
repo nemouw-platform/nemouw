@@ -4,6 +4,7 @@ import {
   createCountriesApi,
   createDiscoveryApi,
   createSpecialtiesApi,
+  createSyndicatesApi,
 } from "@workspace/api"
 
 // Read at runtime on the server; in Docker, the backend's service name
@@ -27,4 +28,5 @@ export const publicApi = {
   specialties: createSpecialtiesApi(publicClient),
   conditions: createConditionsApi(publicClient),
   countries: createCountriesApi(publicClient),
+  syndicates: createSyndicatesApi(publicClient),
 }

@@ -1,4 +1,4 @@
-import { Block, Display } from "@/components/public/blocks"
+import { Block, Display, pillButtonClass } from "@/components/public/blocks"
 import { PublicPage } from "@/components/public/public-page"
 import { Link } from "@/i18n/navigation"
 
@@ -37,10 +37,7 @@ function NotFoundBlock({ title, description, backHome }: NotFoundTexts) {
       <p className="max-w-xl text-lg text-pretty text-muted-foreground">
         {description}
       </p>
-      <Link
-        href="/"
-        className="inline-flex h-13 items-center rounded-full bg-foreground px-7 font-bold text-background transition-colors hover:bg-foreground/85"
-      >
+      <Link href="/" className={pillButtonClass("dark")}>
         {backHome}
       </Link>
     </Block>
