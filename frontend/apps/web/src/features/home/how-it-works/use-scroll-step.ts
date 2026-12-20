@@ -2,9 +2,11 @@
 
 import * as React from "react"
 
-import { fitScale, scrollProgress, stepAt } from "./steps"
+import { pinPlacement, sceneMaxWidth, scrollProgress, stepAt } from "./steps"
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)"
+/** Tailwind's `lg`, where the words and the picture sit side by side */
+const SIDE_BY_SIDE = "(min-width: 64rem)"
 
 function subscribeToMotion(onChange: () => void) {
   const query = window.matchMedia(REDUCED_MOTION)
@@ -14,15 +16,18 @@ function subscribeToMotion(onChange: () => void) {
 
 /**
  * Whether the story pins and plays as the page scrolls, which step it shows,
- * and how much to shrink it to fit the screen (short phones). On the server,
+ * where it pins (centered below the site's bar) and how wide its picture
+ * may be to fit the screen (short phones). On the server,
  * before the page wakes up, and for visitors who ask for less motion, it
  * doesn't pin (the steps show one after another).
  */
 export function useScrollStep(
   /** The tall part the pinned one travels through */
   section: React.RefObject<HTMLElement | null>,
-  /** The part that stays put; its first child is what must fit in it */
+  /** The part that stays put, as tall as its content */
   pinned: React.RefObject<HTMLElement | null>,
+  /** The picture, which gives up room when it doesn't fit */
+  scene: React.RefObject<HTMLElement | null>,
   count: number
 ) {
   const pins = React.useSyncExternalStore(
@@ -31,7 +36,8 @@ export function useScrollStep(
     () => false
   )
   const [active, setActive] = React.useState(0)
-  const [scale, setScale] = React.useState(1)
+  const [sceneWidth, setSceneWidth] = React.useState<number>()
+  const [pinTop, setPinTop] = React.useState<number>()
 
   React.useEffect(() => {
     if (!pins) return
@@ -48,15 +54,26 @@ export function useScrollStep(
       })
       setActive(stepAt(progress, count))
 
-      // A transform leaves offsetHeight alone: this is the unscaled height
-      const content = pinned.current.firstElementChild
-      if (content instanceof HTMLElement) {
-        const style = getComputedStyle(pinned.current)
-        const room =
-          pinned.current.clientHeight -
-          parseFloat(style.paddingTop) -
-          parseFloat(style.paddingBottom)
-        setScale(fitScale(room, content.offsetHeight))
+      if (scene.current) {
+        const rem = parseFloat(
+          getComputedStyle(document.documentElement).fontSize
+        )
+        const content = pinned.current.offsetHeight
+        const { room, top } = pinPlacement({
+          viewport: window.innerHeight,
+          bar: 5 * rem, // the site's bar (h-20)
+          margin: 1.5 * rem,
+          content,
+        })
+        setPinTop(top)
+        setSceneWidth(
+          sceneMaxWidth({
+            room,
+            content,
+            scene: scene.current.offsetHeight,
+            stacked: !window.matchMedia(SIDE_BY_SIDE).matches,
+          })
+        )
       }
     }
     const schedule = () => {
@@ -75,7 +92,7 @@ export function useScrollStep(
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", schedule)
     }
-  }, [pins, section, pinned, count])
+  }, [pins, section, pinned, scene, count])
 
-  return { pins, active, scale }
+  return { pins, active, pinTop, sceneWidth }
 }
