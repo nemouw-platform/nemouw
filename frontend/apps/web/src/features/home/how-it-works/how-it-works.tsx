@@ -22,7 +22,13 @@ export function HowItWorks() {
   const t = useTranslations("Home.how")
   const track = React.useRef<HTMLDivElement>(null)
   const pinned = React.useRef<HTMLDivElement>(null)
-  const { pins, active, scale } = useScrollStep(track, pinned, STEPS.length)
+  const scene = React.useRef<HTMLDivElement>(null)
+  const { pins, active, pinTop, sceneWidth } = useScrollStep(
+    track,
+    pinned,
+    scene,
+    STEPS.length
+  )
 
   const heading = (
     <SectionHeading id="how-title" eyebrow={t("eyebrow")} title={t("title")} />
@@ -57,20 +63,11 @@ export function HowItWorks() {
       aria-labelledby="how-title"
       className="scroll-mt-28"
     >
-      {/* As tall as one screen per step: scrolling through it plays them */}
-      <div
-        ref={track}
-        className="relative"
-        style={{ height: `${STEPS.length * 100}svh` }}
-      >
-        <div
-          ref={pinned}
-          className="sticky top-20 flex h-[calc(100svh-5rem)] items-center py-6"
-        >
-          <div
-            className="grid w-full items-center gap-6 lg:grid-cols-2 lg:gap-16"
-            style={scale < 1 ? { transform: `scale(${scale})` } : undefined}
-          >
+      {/* The pinned part, then a screen of scrolling per step after the
+          first: scrolling through it plays them */}
+      <div ref={track} data-scroll-track className="relative">
+        <div ref={pinned} className="sticky top-26" style={{ top: pinTop }}>
+          <div className="grid w-full items-center gap-6 lg:grid-cols-2 lg:gap-16">
             {/* The title stays while the steps change under it; the picture
                 is centered against both */}
             <div className="flex flex-col gap-6 lg:gap-10">
@@ -96,7 +93,13 @@ export function HowItWorks() {
                 </ol>
               </div>
             </div>
-            <div className="grid">
+            {/* On short screens the picture narrows; the words keep the
+                section's full width */}
+            <div
+              ref={scene}
+              className="mx-auto grid w-full"
+              style={{ maxWidth: sceneWidth }}
+            >
               {STEPS.map((step, index) => (
                 <StepScene
                   key={step}
@@ -111,6 +114,7 @@ export function HowItWorks() {
             </div>
           </div>
         </div>
+        <div aria-hidden style={{ height: `${(STEPS.length - 1) * 100}svh` }} />
       </div>
     </section>
   )

@@ -76,10 +76,10 @@ export function Hero() {
         </p>
 
         {/* The people, at the bottom (mirrored in Arabic, as the cards
-            are, so no card lands on a face); the cards float in their box. On
-            wide screens they take the height the words leave on the
-            first screen (31rem: the bar, the words and the gaps; 35.5rem in
-            Arabic, whose title has taller lines) */}
+            are, so each card stays by the one it is about); the cards float
+            in their box. On wide screens they take the height the words
+            leave on the first screen (31rem: the bar, the words and the
+            gaps; 35.5rem in Arabic, whose title has taller lines) */}
         <div className="relative mt-auto w-fit pt-8">
           <Image
             src={heroPeople}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { fitScale, scrollProgress, stepAt } from "./steps"
+import { pinPlacement, sceneMaxWidth, scrollProgress, stepAt } from "./steps"
 
 describe("scrollProgress", () => {
   const section = { sectionHeight: 3000, pinnedHeight: 800, pinOffset: 80 }
@@ -45,18 +45,45 @@ describe("stepAt", () => {
   })
 })
 
-describe("fitScale", () => {
-  it("leaves content that fits as it is", () => {
-    expect(fitScale(600, 500)).toBe(1)
-    expect(fitScale(600, 600)).toBe(1)
+describe("pinPlacement", () => {
+  const screen = { viewport: 900, bar: 80, margin: 24 }
+
+  it("centers the part in the room below the bar", () => {
+    // 772 of room, a 572 part: 100 above it and below it
+    expect(pinPlacement({ ...screen, content: 572 })).toEqual({
+      room: 772,
+      top: 204,
+    })
   })
 
-  it("shrinks taller content to its room", () => {
-    expect(fitScale(500, 625)).toBe(0.8)
+  it("pins a part that fills the room right below the bar", () => {
+    expect(pinPlacement({ ...screen, content: 900 }).top).toBe(104)
+  })
+})
+
+describe("sceneMaxWidth", () => {
+  it("gives a stacked picture the height the words leave", () => {
+    // 700 of room, the words and gaps take 400: the picture gets 300 tall
+    expect(
+      sceneMaxWidth({ room: 700, content: 800, scene: 400, stacked: true })
+    ).toBe(360)
   })
 
-  it("stops shrinking where it would get too small", () => {
-    expect(fitScale(200, 1000)).toBe(0.6)
-    expect(fitScale(0, 500)).toBe(1)
+  it("gives the same answer whatever size the picture is now", () => {
+    const shrunk = { room: 700, content: 700, scene: 300, stacked: true }
+    const full = { room: 700, content: 800, scene: 400, stacked: true }
+    expect(sceneMaxWidth(shrunk)).toBe(sceneMaxWidth(full))
+  })
+
+  it("gives a picture beside the words the whole room", () => {
+    expect(
+      sceneMaxWidth({ room: 500, content: 640, scene: 640, stacked: false })
+    ).toBe(600)
+  })
+
+  it("keeps the picture from getting too small", () => {
+    expect(
+      sceneMaxWidth({ room: 400, content: 900, scene: 300, stacked: true })
+    ).toBe(168)
   })
 })

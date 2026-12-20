@@ -33,10 +33,55 @@ export function stepAt(progress: number, count: number): number {
 }
 
 /**
- * How much to shrink the pinned content so it fits its room (short phones):
- * 1 when it fits, never below `min`, where it would get too small to read
+ * Where the pinned part sticks, and the height it has to fit in: centered
+ * in the screen below the site's bar, `margin` from both at least. The part
+ * is only as tall as its content, so the section starts and ends with it.
  */
-export function fitScale(room: number, content: number, min = 0.6): number {
-  if (room <= 0 || content <= room) return 1
-  return Math.max(min, room / content)
+export function pinPlacement({
+  viewport,
+  bar,
+  margin,
+  content,
+}: {
+  /** The window's height */
+  viewport: number
+  /** The site's bar, which the part pins below */
+  bar: number
+  margin: number
+  /** The pinned part's height */
+  content: number
+}): { room: number; top: number } {
+  const room = viewport - bar - 2 * margin
+  return { room, top: bar + margin + Math.max(0, (room - content) / 2) }
+}
+
+/**
+ * How wide the picture may be so the pinned content fits its room (short
+ * phones), in px. The words keep their size and width; only the picture,
+ * 6 wide for 5 tall, gives up height. Stacked (below the words), it gets the
+ * room the words leave; side by side, the whole room. Never under
+ * `minHeight` tall. Measured with the picture at any size, the answer is
+ * the same: what the words take doesn't depend on it.
+ */
+export function sceneMaxWidth({
+  room,
+  content,
+  scene,
+  stacked,
+  ratio = 6 / 5,
+  minHeight = 140,
+}: {
+  /** The height the pinned content has */
+  room: number
+  /** The pinned content's height as laid out now */
+  content: number
+  /** The picture's height as laid out now */
+  scene: number
+  /** Whether the picture sits below the words (phones) */
+  stacked: boolean
+  ratio?: number
+  minHeight?: number
+}): number {
+  const height = stacked ? room - (content - scene) : room
+  return Math.max(minHeight, height) * ratio
 }

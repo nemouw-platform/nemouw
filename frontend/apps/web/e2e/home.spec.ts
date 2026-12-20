@@ -39,7 +39,7 @@ test.describe("home page", () => {
     await expect(steps.getByText("Step 1 of 3")).toBeVisible()
 
     // Scroll to the end of the pinned part: the last step shows
-    await steps.locator(":scope > div[style]").evaluate((track) => {
+    await steps.locator("[data-scroll-track]").evaluate((track) => {
       const bottom = track.getBoundingClientRect().bottom + window.scrollY
       window.scrollTo({ top: bottom - window.innerHeight, behavior: "instant" })
     })
