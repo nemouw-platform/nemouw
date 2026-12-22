@@ -50,7 +50,7 @@ export function HeroCards() {
       className="pointer-events-none absolute inset-0 hidden lg:block"
     >
       {/* The specialist's side */}
-      <FloatingCard delay={300} className="-start-[40%] top-[16%] gap-3 p-3">
+      <FloatingCard delay={300} className="-start-[27%] top-[10%] gap-3 p-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-secondary-foreground">
           <UserRoundIcon className="size-5" />
         </span>
@@ -64,7 +64,7 @@ export function HeroCards() {
       </FloatingCard>
 
       {/* The family's side */}
-      <FloatingCard delay={550} className="-end-[16%] top-[10%]">
+      <FloatingCard delay={550} className="-end-[30%] top-[4%]">
         <SearchIcon className="size-4 text-muted-foreground" />
         {t("query")}
         <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
@@ -75,7 +75,7 @@ export function HeroCards() {
 
       <FloatingCard
         delay={800}
-        className="-end-[30%] top-[64%] max-w-60 items-start bg-whatsapp/90 font-medium text-whatsapp-foreground"
+        className="-end-[31%] top-[54%] max-w-60 items-start bg-whatsapp/90 font-medium text-whatsapp-foreground"
       >
         <WhatsappIcon className="mt-0.5 size-4 shrink-0" />
         <span className="text-pretty">{t("message")}</span>
