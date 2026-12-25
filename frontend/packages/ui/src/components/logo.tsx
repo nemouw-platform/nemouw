@@ -7,16 +7,16 @@ type LogoProps = Omit<
   locale?: "en" | "ar"
 }
 
-// Served from each app's public folder (logo_en.svg / logo_ar.svg).
-// The SVGs share a 2:1 viewBox, so width/height only reserve layout space.
-// The purple wordmark disappears on dark backgrounds and the files embed PNGs
-// (no recoloring), so dark mode shows it in white until a light variant exists.
+// Served from each app's public folder (logo_en.svg / logo_ar.svg): vector
+// drawings sharing a 112.5 x 60 viewBox, so width/height only reserve layout
+// space. The purple wordmark is faint on dark backgrounds until a light
+// variant exists.
 function Logo({ locale = "en", className, ...props }: LogoProps) {
   return (
     <img
       src={`/logo_${locale}.svg`}
-      width={200}
-      height={100}
+      width={150}
+      height={80}
       alt="Nemouw"
       className={cn("h-10 w-auto", className)}
       {...props}

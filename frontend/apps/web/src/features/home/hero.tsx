@@ -26,9 +26,10 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate -mt-[calc(5rem+1px)] flex flex-col overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)] lg:min-h-svh"
     >
-      {/* Stock placeholders until Nemouw has its own (Pexels License):
-          the sky (Pexels 479333), tinted to the palette, and the people
-          (Yan Krukau, Pexels 8612917), cut out and faded at the edges */}
+      {/* Stock placeholders until Nemouw has its own: the sky (Pexels
+          479333, Pexels License), tinted to the palette, and the people
+          (Ahmadreza Rezaie on Unsplash, Unsplash License), cut out and
+          faded at the bottom */}
       <Image
         src={heroSky}
         alt=""
@@ -79,14 +80,15 @@ export function Hero() {
             are, so each card stays by the one it is about); the cards float
             in their box. On wide screens they take the height the words
             leave on the first screen (31rem: the bar, the words and the
-            gaps; 35.5rem in Arabic, whose title has taller lines) */}
-        <div className="relative mt-auto w-fit pt-8">
+            gaps; 35.5rem in Arabic, whose title has taller lines). The
+            photo is wide, so below that it takes the width instead */}
+        <div className="relative mt-auto w-full max-w-2xl pt-8 lg:w-fit lg:max-w-none">
           <Image
             src={heroPeople}
             alt=""
             priority
-            sizes="(min-width: 640px) 40rem, 100vw"
-            className="h-[clamp(15rem,46svh,32rem)] w-auto lg:h-[clamp(18rem,calc(100svh-31rem),36rem)] rtl:-scale-x-100 lg:rtl:h-[clamp(16rem,calc(100svh-35.5rem),36rem)]"
+            sizes="(min-width: 1024px) 54rem, (min-width: 672px) 42rem, 100vw"
+            className="h-auto w-full lg:h-[clamp(18rem,calc(100svh-31rem),36rem)] lg:w-auto rtl:-scale-x-100 lg:rtl:h-[clamp(16rem,calc(100svh-35.5rem),36rem)]"
           />
           <HeroCards />
         </div>
