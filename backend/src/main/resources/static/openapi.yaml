@@ -15,10 +15,8 @@ info:
 servers:
   - url: "http://localhost:8080/v1"
     description: Local development
-  - url: "https://staging-api.nemouw.com/v1"
-    description: Staging
-  - url: "https://api.nemouw.com/v1"
-    description: Production
+  - url: "https://nemouw.com/v1"
+    description: Production (the admin app uses https://admin.nemouw.com/v1)
 tags:
   - name: Auth
     description: Signup, login, session, and password management

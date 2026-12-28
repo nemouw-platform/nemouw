@@ -2,7 +2,7 @@
 
 How visitors find specialists on the site. Everything here is **public**: no login, no cookies needed.
 
-Base URL: `https://api.nemouw.com/v1` (local: `http://localhost:8080/v1`)
+Base URL: `https://nemouw.com/v1` (local: `http://localhost:8080/v1`)
 
 ## The 3 endpoints
 
