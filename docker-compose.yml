@@ -31,23 +31,6 @@ services:
         - path: ./backend/pom.xml
           action: rebuild
 
-  # Integration tests: docker compose run --rm integration-tests
-  # They start their own PostgreSQL through the Docker socket, so the dev database is not touched.
-  integration-tests:
-    profiles: [test]
-    build:
-      context: ./backend
-      target: dev
-    environment:
-      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    volumes:
-      - ./backend:/app
-      - maven_repo:/root/.m2
-      - /var/run/docker.sock:/var/run/docker.sock
-    command: mvn test -Dgroups=integration -DexcludedGroups=
-
   # Loads the reference data (Lebanon, two specialties and their syndicates)
   # once the backend is up, so onboarding has something to pick. Runs once
   # and exits; safe on every start. Local only, never in production.

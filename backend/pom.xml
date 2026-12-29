@@ -20,7 +20,7 @@
 		<java.version>25</java.version>
 		<awssdk.version>2.30.0</awssdk.version>
 		<spring-modulith.version>2.1.1</spring-modulith.version>
-		<!-- Integration tests need Docker; see docs/backend/Setup.md for the command -->
+		<!-- Integration tests run only in CI, see .github/workflows/backend-tests.yml -->
 		<excludedGroups>integration</excludedGroups>
 	</properties>
 
