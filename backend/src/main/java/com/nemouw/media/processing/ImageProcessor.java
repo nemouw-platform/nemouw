@@ -7,6 +7,8 @@ import com.nemouw.media.MediaProperties.Limits;
 import jakarta.annotation.PreDestroy;
 import net.coobird.thumbnailator.Thumbnails;
 import net.coobird.thumbnailator.geometry.Positions;
+import net.coobird.thumbnailator.util.exif.ExifUtils;
+import net.coobird.thumbnailator.util.exif.Orientation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -96,7 +98,7 @@ public class ImageProcessor {
         return encoder.encode(resized(source, size, limits), limits.quality() / 100f);
     }
 
-    /** Reads the header only, before any pixel is decoded. */
+    /** Reads the header only, before any pixel is decoded. The size is the one the viewer sees, after EXIF rotation. */
     private static Size sizeOf(byte[] source) throws IOException {
         try (ImageInputStream in = ImageIO.createImageInputStream(new ByteArrayInputStream(source))) {
             Iterator<ImageReader> readers = ImageIO.getImageReaders(in);
@@ -104,24 +106,51 @@ public class ImageProcessor {
             ImageReader reader = readers.next();
             try {
                 reader.setInput(in);
-                return new Size(reader.getWidth(0), reader.getHeight(0));
+                int width = reader.getWidth(0);
+                int height = reader.getHeight(0);
+                return isRotated(reader) ? new Size(height, width) : new Size(width, height);
             } finally {
                 reader.dispose();
             }
         }
     }
 
+    /** True when the EXIF orientation turns the image by 90 or 270 degrees. Only JPEG orientation is honored. */
+    private static boolean isRotated(ImageReader reader) throws IOException {
+        if (!"JPEG".equalsIgnoreCase(reader.getFormatName())) return false;
+        Orientation orientation;
+        try {
+            orientation = ExifUtils.getExifOrientation(reader, 0);
+        } catch (IOException | RuntimeException e) {
+            return false;   // unreadable metadata: the image is treated as upright
+        }
+        return orientation == Orientation.LEFT_TOP || orientation == Orientation.RIGHT_TOP
+                || orientation == Orientation.RIGHT_BOTTOM || orientation == Orientation.LEFT_BOTTOM;
+    }
+
     /** Applies EXIF orientation, then crops to fill or fits inside the target without upscaling. */
     private static BufferedImage resized(byte[] source, Size size, Limits limits) throws IOException {
         var builder = Thumbnails.of(new ByteArrayInputStream(source)).imageType(BufferedImage.TYPE_INT_ARGB);
         if (limits.crop()) {
-            builder.size(limits.width(), limits.height()).crop(Positions.CENTER);
+            // Cut to the target shape before scaling. Scaling first would enlarge a very wide or very tall image
+            // to a huge bitmap and exhaust the heap.
+            Size region = largestRegion(size, limits);
+            builder.sourceRegion(Positions.CENTER, region.width(), region.height())
+                    .size(limits.width(), limits.height()).crop(Positions.CENTER);
         } else if (size.width() > limits.width() || size.height() > limits.height()) {
             builder.size(limits.width(), limits.height());
         } else {
             builder.scale(1.0);
         }
         return builder.asBufferedImage();
+    }
+
+    /** The largest part of the image that has the target's aspect ratio, at least one pixel each way. */
+    private static Size largestRegion(Size size, Limits limits) {
+        double scale = Math.min((double) size.width() / limits.width(), (double) size.height() / limits.height());
+        int width = (int) Math.round(limits.width() * scale);
+        int height = (int) Math.round(limits.height() * scale);
+        return new Size(Math.clamp(width, 1, size.width()), Math.clamp(height, 1, size.height()));
     }
 
     private static ApiException unreadable() {

@@ -35,6 +35,7 @@ class AuthService {
     IssuedSession login(LoginRequest req, ClientInfo client) {
         new Validator()
                 .required("identifier", req.identifier())
+                .noNullCharacter("identifier", req.identifier())
                 .required("password", req.password())
                 .throwIfInvalid();
 
