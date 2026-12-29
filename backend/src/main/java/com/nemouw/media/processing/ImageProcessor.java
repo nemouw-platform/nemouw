@@ -135,7 +135,9 @@ public class ImageProcessor {
             // Cut to the target shape before scaling. Scaling first would enlarge a very wide or very tall image
             // to a huge bitmap and exhaust the heap.
             Size region = largestRegion(size, limits);
-            builder.sourceRegion(Positions.CENTER, region.width(), region.height())
+            // Coordinates instead of Positions.CENTER, which Thumbnailator misplaces for rotated photos
+            builder.sourceRegion((size.width() - region.width()) / 2, (size.height() - region.height()) / 2,
+                            region.width(), region.height())
                     .size(limits.width(), limits.height()).crop(Positions.CENTER);
         } else if (size.width() > limits.width() || size.height() > limits.height()) {
             builder.size(limits.width(), limits.height());
