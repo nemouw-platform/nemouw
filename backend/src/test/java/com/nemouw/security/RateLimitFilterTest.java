@@ -27,7 +27,7 @@ class RateLimitFilterTest {
     private final MockFilterChain chain = new MockFilterChain();
 
     @Test
-    void passesTheRequestOnWhileEveryBudgetHasRoom() throws Exception {
+    void shouldPassRequestWhileBudgetHasRoom() throws Exception {
         var request = new MockHttpServletRequest("POST", "/v1/auth/login");
         when(clientIp.resolve(request)).thenReturn(IP);
         when(limiter.tryAcquire(any(), eq(IP))).thenReturn(Decision.ALLOWED);
@@ -39,7 +39,7 @@ class RateLimitFilterTest {
     }
 
     @Test
-    void answers429WithRetryAfterWhenTheRoutePolicyIsExhausted() throws Exception {
+    void shouldAnswer429WhenRouteBudgetIsExhausted() throws Exception {
         var request = new MockHttpServletRequest("POST", "/v1/auth/login");
         when(clientIp.resolve(request)).thenReturn(IP);
         when(limiter.tryAcquire(RateLimitPolicy.SHIELD, IP)).thenReturn(Decision.ALLOWED);
@@ -54,7 +54,7 @@ class RateLimitFilterTest {
     }
 
     @Test
-    void skipsCorsPreflight() throws Exception {
+    void shouldSkipCorsPreflight() throws Exception {
         var request = new MockHttpServletRequest("OPTIONS", "/v1/auth/login");
 
         filter.doFilter(request, response, chain);
@@ -64,12 +64,12 @@ class RateLimitFilterTest {
     }
 
     @Test
-    void keepsIpv4AddressesAsTheyAre() {
+    void shouldKeyIpv4ClientsByAddress() {
         assertThat(RateLimitFilter.clientKey("203.0.113.7")).isEqualTo("203.0.113.7");
     }
 
     @Test
-    void sharesOneKeyAcrossAnIpv6Slash64() {
+    void shouldShareOneKeyAcrossIpv6Slash64() {
         String a = RateLimitFilter.clientKey("2001:db8:abcd:12:0:0:0:1");
         String b = RateLimitFilter.clientKey("2001:db8:abcd:12:ffff:0:0:2");
 
@@ -77,13 +77,13 @@ class RateLimitFilterTest {
     }
 
     @Test
-    void separatesDifferentIpv6Slash64s() {
+    void shouldSeparateDifferentIpv6Slash64s() {
         assertThat(RateLimitFilter.clientKey("2001:db8:abcd:12:0:0:0:1"))
                 .isNotEqualTo(RateLimitFilter.clientKey("2001:db8:abcd:13:0:0:0:1"));
     }
 
     @Test
-    void usesOneSharedKeyWhenTheAddressIsUnknown() {
+    void shouldShareOneKeyWhenAddressIsUnknown() {
         assertThat(RateLimitFilter.clientKey(null)).isEqualTo("unknown");
     }
 }

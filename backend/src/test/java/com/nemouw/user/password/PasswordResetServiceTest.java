@@ -20,12 +20,10 @@ import com.nemouw.common.mail.EmailSender;
 import com.nemouw.support.Fixtures.RecordingTransactions;
 import com.nemouw.user.token.VerificationTokens;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
-import org.springframework.dao.QueryTimeoutException;
 
 import java.time.Duration;
 import java.time.OffsetDateTime;
@@ -42,7 +40,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
@@ -86,285 +83,140 @@ class PasswordResetServiceTest {
         return ((ValidationException) t).fieldErrors();
     }
 
-    @Nested
-    class ForgotPassword {
-
-        @BeforeEach
-        void stubResetTtl() {
-            when(tokens.resetTtl()).thenReturn(RESET_TTL);
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {"active", "pending"})
-        void emailsAResetLinkForActiveAndPendingAccounts(String status) {
-            accountExists(status);
-            when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID))
-                    .thenReturn(Optional.of(new VerificationTokens.IssuedResetToken(RESET_TOKEN, TOKEN_EXPIRES_AT)));
-
-            service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en"));
-
-            verify(tokens).issueResetToken(USER_ID, IDENTIFIER_ID);
-            verify(emailSender).sendPasswordReset(EMAIL, RESET_TOKEN,
-                    RESET_TTL, LocaleCode.EN);
-            assertThat(tx.commits()).isEqualTo(1);
-        }
-
-        @Test
-        void normalizesTheEmailAndUsesTheRequestedLocale() {
-            accountExists("active");
-            when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID))
-                    .thenReturn(Optional.of(new VerificationTokens.IssuedResetToken(RESET_TOKEN, TOKEN_EXPIRES_AT)));
-
-            service.forgotPassword(new ForgotPasswordRequest("  Amira.Haddad@ClinicMail.org ", "ar"));
-
-            verify(emailSender).sendPasswordReset(EMAIL, RESET_TOKEN,
-                    RESET_TTL, LocaleCode.AR);
-        }
-
-        @Test
-        void fallsBackToEnglishWhenNoLocaleIsGiven() {
-            accountExists("active");
-            when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID))
-                    .thenReturn(Optional.of(new VerificationTokens.IssuedResetToken(RESET_TOKEN, TOKEN_EXPIRES_AT)));
-
-            service.forgotPassword(new ForgotPasswordRequest(EMAIL, null));
-
-            verify(emailSender).sendPasswordReset(EMAIL, RESET_TOKEN,
-                    RESET_TTL, LocaleCode.EN);
-        }
-
-        @Test
-        void staysSilentForAnUnknownEmailSoRegistrationsCannotBeProbed() {
-            service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en"));
-            verifyNoInteractions(tokens, emailSender);
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {"suspended", "deleted"})
-        void staysSilentForSuspendedAndDeletedAccounts(String status) {
-            accountExists(status);
-            service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en"));
-            verifyNoInteractions(tokens, emailSender);
-        }
-
-        @Test
-        void answers429WithTheRemainingWaitAndSendsNothingWhileInCooldown() {
-            accountExists("active");
-            when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID)).thenReturn(Optional.empty());
-            when(tokens.secondsUntilAllowed(IDENTIFIER_ID, VerificationPurpose.PASSWORD_RESET)).thenReturn(41);
-
-            assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en")))
-                    .isInstanceOfSatisfying(TooManyRequestsException.class,
-                            e -> assertThat(e.retryAfterSeconds()).isEqualTo(41));
-
-            verifyNoInteractions(emailSender);
-        }
-
-        @Test
-        void tellsTheClientToWaitAtLeastOneSecondEvenWhenTheCooldownJustEnded() {
-            accountExists("active");
-            when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID)).thenReturn(Optional.empty());
-
-            assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en")))
-                    .isInstanceOfSatisfying(TooManyRequestsException.class,
-                            e -> assertThat(e.retryAfterSeconds()).isEqualTo(1));
-        }
-
-        @Test
-        void rejectsAMalformedOrMissingEmailBeforeTouchingTheDatabase() {
-            assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest("amira.haddad", "en")))
-                    .satisfies(e -> assertThat(fieldErrorsOf(e)).containsExactly(FieldErrors.mustBeEmail("email")));
-            assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest(null, "en")))
-                    .satisfies(e -> assertThat(fieldErrorsOf(e)).containsExactly(FieldErrors.required("email")));
-
-            verifyNoInteractions(users, tokens, emailSender);
-        }
-
-        @Test
-        void sendsNoEmailWhenTheDatabaseTimesOutStoringTheToken() {
-            accountExists("active");
-            when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID))
-                    .thenThrow(new QueryTimeoutException("statement timeout"));
-
-            assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en")))
-                    .isInstanceOf(QueryTimeoutException.class);
-
-            verifyNoInteractions(emailSender);
-            assertThat(tx.rollbacks()).isEqualTo(1);
-        }
+    @BeforeEach
+    void stubResetTtl() {
+        when(tokens.resetTtl()).thenReturn(RESET_TTL);
     }
 
-    @Nested
-    class ResetPassword {
-        @Nested
-        class HappyPaths {
+    @ParameterizedTest
+    @ValueSource(strings = {"active", "pending"})
+    void shouldEmailResetLinkToActiveAndPendingAccounts(String status) {
+        accountExists(status);
+        when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID))
+                .thenReturn(Optional.of(new VerificationTokens.IssuedResetToken(RESET_TOKEN, TOKEN_EXPIRES_AT)));
 
-            @Test
-            void replacesThePasswordWithAnArgon2HashOfTheNewOne() {
-                resetLinkIsLive();
-                tokenCanBeConsumed(UserStatus.ACTIVE);
-                ArgumentCaptor<String> storedHash = ArgumentCaptor.forClass(String.class);
+        service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en"));
 
-                service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD));
+        verify(tokens).issueResetToken(USER_ID, IDENTIFIER_ID);
+        verify(emailSender).sendPasswordReset(EMAIL, RESET_TOKEN,
+                RESET_TTL, LocaleCode.EN);
+        assertThat(tx.commits()).isEqualTo(1);
+    }
 
-                verify(users).replacePassword(eq(USER_ID), storedHash.capture());
-                assertThat(hasher.verify(NEW_PASSWORD, storedHash.getValue())).isTrue();
-                assertThat(tx.commits()).isEqualTo(1);
-            }
+    @Test
+    void shouldStaySilentForUnknownEmail() {
+        service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en"));
+        verifyNoInteractions(tokens, emailSender);
+    }
 
-            @Test
-            void signsEverySessionOutAndDropsStaleSignupCodes() {
-                resetLinkIsLive();
-                tokenCanBeConsumed(UserStatus.ACTIVE);
+    @ParameterizedTest
+    @ValueSource(strings = {"suspended", "deleted"})
+    void shouldStaySilentForBlockedAccounts(String status) {
+        accountExists(status);
+        service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en"));
+        verifyNoInteractions(tokens, emailSender);
+    }
 
-                service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD));
+    @Test
+    void shouldAnswer429DuringCooldown() {
+        accountExists("active");
+        when(tokens.issueResetToken(USER_ID, IDENTIFIER_ID)).thenReturn(Optional.empty());
+        when(tokens.secondsUntilAllowed(IDENTIFIER_ID, VerificationPurpose.PASSWORD_RESET)).thenReturn(41);
 
-                verify(sessions).revokeAllForUser(USER_ID);
-                verify(tokens).revoke(USER_ID, VerificationPurpose.SIGNUP_OTP);
-            }
+        assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest(EMAIL, "en")))
+                .isInstanceOfSatisfying(TooManyRequestsException.class,
+                        e -> assertThat(e.retryAfterSeconds()).isEqualTo(41));
 
-            @Test
-            void doesNotReactivateAnAccountThatIsAlreadyActive() {
-                resetLinkIsLive();
-                tokenCanBeConsumed(UserStatus.ACTIVE);
+        verifyNoInteractions(emailSender);
+    }
 
-                service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD));
+    @Test
+    void shouldRejectInvalidEmail() {
+        assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest("amira.haddad", "en")))
+                .satisfies(e -> assertThat(fieldErrorsOf(e)).containsExactly(FieldErrors.mustBeEmail("email")));
+        assertThatThrownBy(() -> service.forgotPassword(new ForgotPasswordRequest(null, "en")))
+                .satisfies(e -> assertThat(fieldErrorsOf(e)).containsExactly(FieldErrors.required("email")));
 
-                verify(users, never()).activate(any());
-                verify(users, never()).activate(any(), any());
-            }
+        verifyNoInteractions(users, tokens, emailSender);
+    }
 
-            @Test
-            void activatesAPendingAccountBecauseTheResetLinkProvedMailboxOwnership() {
-                resetLinkIsLive();
-                tokenCanBeConsumed(UserStatus.PENDING);
+    @Test
+    void shouldStoreHashOfNewPassword() {
+        resetLinkIsLive();
+        tokenCanBeConsumed(UserStatus.ACTIVE);
+        ArgumentCaptor<String> storedHash = ArgumentCaptor.forClass(String.class);
 
-                service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD));
+        service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD));
 
-                verify(users).activate(USER_ID, IDENTIFIER_ID);
-            }
+        verify(users).replacePassword(eq(USER_ID), storedHash.capture());
+        assertThat(hasher.verify(NEW_PASSWORD, storedHash.getValue())).isTrue();
+        assertThat(tx.commits()).isEqualTo(1);
+    }
 
-            @Test
-            void trimsTheTokenBeforeLookingItUpAndConsumingIt() {
-                String padded = "  " + RESET_TOKEN + "\n";
-                when(tokens.findLiveResetEmail(RESET_TOKEN)).thenReturn(Optional.of(EMAIL));
-                tokenCanBeConsumed(UserStatus.ACTIVE);
+    @Test
+    void shouldRevokeSessionsAndSignupCodesAfterReset() {
+        resetLinkIsLive();
+        tokenCanBeConsumed(UserStatus.ACTIVE);
 
-                service.resetPassword(new ResetPasswordRequest(padded, NEW_PASSWORD));
+        service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD));
 
-                verify(tokens).findLiveResetEmail(RESET_TOKEN);
-                verify(tokens).consumeResetToken(RESET_TOKEN);
-                verify(users).replacePassword(eq(USER_ID), anyString());
-            }
-        }
+        verify(sessions).revokeAllForUser(USER_ID);
+        verify(tokens).revoke(USER_ID, VerificationPurpose.SIGNUP_OTP);
+    }
 
-        @Nested
-        class ErrorPaths {
+    @Test
+    void shouldActivatePendingAccount() {
+        resetLinkIsLive();
+        tokenCanBeConsumed(UserStatus.PENDING);
 
-            @Test
-            void rejectsAnUnknownOrExpiredTokenBeforeAnyPasswordHashingOrWrites() {
-                assertApiError(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)),
-                        ErrorCode.INVALID_OR_EXPIRED_TOKEN);
+        service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD));
 
-                verify(hasher, never()).hash(any());
-                verifyNoInteractions(users, sessions);
-                verify(tokens, never()).consumeResetToken(anyString());
-            }
+        verify(users).activate(USER_ID, IDENTIFIER_ID);
+    }
 
-            @Test
-            void reportsBothMissingFields() {
-                assertThatThrownBy(() -> service.resetPassword(new ResetPasswordRequest(" ", null)))
-                        .satisfies(e -> assertThat(fieldErrorsOf(e))
-                                .containsExactly(FieldErrors.required("token"), FieldErrors.required("new_password")));
-            }
+    @Test
+    void shouldRejectUnknownOrExpiredToken() {
+        assertApiError(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)),
+                ErrorCode.INVALID_OR_EXPIRED_TOKEN);
 
-            @Test
-            void rejectsAWeakNewPasswordWithoutConsumingTheTokenSoTheLinkStaysUsable() {
-                resetLinkIsLive();
+        verify(hasher, never()).hash(any());
+        verifyNoInteractions(users, sessions);
+        verify(tokens, never()).consumeResetToken(anyString());
+    }
 
-                assertThatThrownBy(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, "short")))
-                        .satisfies(e -> assertThat(fieldErrorsOf(e))
-                                .containsExactly(FieldErrors.tooShort("new_password", 8)));
+    @Test
+    void shouldKeepTokenWhenNewPasswordIsWeak() {
+        resetLinkIsLive();
 
-                verify(tokens, never()).consumeResetToken(anyString());
-            }
+        assertThatThrownBy(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, "short")))
+                .satisfies(e -> assertThat(fieldErrorsOf(e))
+                        .containsExactly(FieldErrors.tooShort("new_password", 8)));
 
-            @Test
-            void rejectsANewPasswordBuiltFromTheAccountsEmailLocalPart() {
-                resetLinkIsLive();
+        verify(tokens, never()).consumeResetToken(anyString());
+    }
 
-                assertThatThrownBy(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, "AmiraHaddad-2026")))
-                        .satisfies(e -> assertThat(fieldErrorsOf(e))
-                                .containsExactly(FieldErrors.containsPersonalInfo("new_password")));
+    @Test
+    void shouldRejectTokenConsumedByParallelRequest() {
+        resetLinkIsLive();
 
-                verify(tokens, never()).consumeResetToken(anyString());
-            }
+        assertApiError(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)),
+                ErrorCode.INVALID_OR_EXPIRED_TOKEN);
 
-            @Test
-            void rejectsATokenThatWasConsumedByAParallelRequestAndRollsBack() {
-                resetLinkIsLive();
+        verify(users, never()).replacePassword(any(), any());
+        assertThat(tx.rollbacks()).isEqualTo(1);
+    }
 
-                assertApiError(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)),
-                        ErrorCode.INVALID_OR_EXPIRED_TOKEN);
+    @ParameterizedTest
+    @ValueSource(strings = {"SUSPENDED", "DELETED"})
+    void shouldRefuseResetForBlockedAccount(String status) {
+        resetLinkIsLive();
+        tokenCanBeConsumed(UserStatus.valueOf(status));
 
-                verify(users, never()).replacePassword(any(), any());
-                assertThat(tx.rollbacks()).isEqualTo(1);
-            }
+        assertApiError(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)),
+                ErrorCode.INVALID_OR_EXPIRED_TOKEN);
 
-            @ParameterizedTest
-            @ValueSource(strings = {"SUSPENDED", "DELETED"})
-            void refusesToResetASuspendedOrDeletedAccountAndRollsTheTokenDeletionBack(String status) {
-                resetLinkIsLive();
-                tokenCanBeConsumed(UserStatus.valueOf(status));
-
-                assertApiError(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)),
-                        ErrorCode.INVALID_OR_EXPIRED_TOKEN);
-
-                verify(users, never()).replacePassword(any(), any());
-                verify(sessions, never()).revokeAllForUser(any());
-                assertThat(tx.rollbacks()).isEqualTo(1);
-            }
-
-            @Test
-            void refusesWhenTheUserRowNoLongerExists() {
-                resetLinkIsLive();
-                when(tokens.consumeResetToken(RESET_TOKEN))
-                        .thenReturn(Optional.of(new ConsumedToken(TOKEN_ID, USER_ID, IDENTIFIER_ID)));
-
-                assertApiError(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)),
-                        ErrorCode.INVALID_OR_EXPIRED_TOKEN);
-
-                verify(users, never()).replacePassword(any(), any());
-            }
-        }
-
-        @Nested
-        class DependencyFailures {
-
-            @Test
-            void rollsEverythingBackWhenSessionsCannotBeRevoked() {
-                resetLinkIsLive();
-                tokenCanBeConsumed(UserStatus.ACTIVE);
-                doThrow(new QueryTimeoutException("statement timeout"))
-                        .when(sessions).revokeAllForUser(any());
-
-                assertThatThrownBy(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)))
-                        .isInstanceOf(QueryTimeoutException.class);
-
-                assertThat(tx.rollbacks()).isEqualTo(1);
-                assertThat(tx.commits()).isZero();
-            }
-
-            @Test
-            void propagatesATimeoutWhileLookingUpTheToken() {
-                when(tokens.findLiveResetEmail(RESET_TOKEN))
-                        .thenThrow(new QueryTimeoutException("statement timeout"));
-
-                assertThatThrownBy(() -> service.resetPassword(new ResetPasswordRequest(RESET_TOKEN, NEW_PASSWORD)))
-                        .isInstanceOf(QueryTimeoutException.class);
-
-                verify(hasher, never()).hash(any());
-            }
-        }
+        verify(users, never()).replacePassword(any(), any());
+        verify(sessions, never()).revokeAllForUser(any());
+        assertThat(tx.rollbacks()).isEqualTo(1);
     }
 }

@@ -20,7 +20,7 @@ class AccountServiceTest {
     private final AccountService service = new AccountService(users);
 
     @Test
-    void suspendsAnActiveUser() {
+    void shouldSuspendActiveUser() {
         when(users.lockStatus(USER_ID)).thenReturn(Optional.of(UserStatus.ACTIVE));
 
         service.suspend(USER_ID);
@@ -29,7 +29,7 @@ class AccountServiceTest {
     }
 
     @Test
-    void unsuspendsOnlyFromSuspended() {
+    void shouldUnsuspendOnlySuspendedUser() {
         when(users.lockStatus(USER_ID)).thenReturn(Optional.of(UserStatus.SUSPENDED));
 
         service.unsuspend(USER_ID);
@@ -38,7 +38,7 @@ class AccountServiceTest {
     }
 
     @Test
-    void refusesDeletedAccounts() {
+    void shouldRefuseDeletedAccounts() {
         when(users.lockStatus(USER_ID)).thenReturn(Optional.of(UserStatus.DELETED));
 
         assertApiError(() -> service.suspend(USER_ID), ErrorCode.ACCOUNT_DELETED);
@@ -47,7 +47,7 @@ class AccountServiceTest {
     }
 
     @Test
-    void reportsAnUnknownUserAsNotFound() {
+    void shouldAnswerNotFoundForUnknownUser() {
         when(users.lockStatus(USER_ID)).thenReturn(Optional.empty());
 
         assertApiError(() -> service.suspend(USER_ID), ErrorCode.NOT_FOUND);

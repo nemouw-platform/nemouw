@@ -41,7 +41,7 @@ class AnalyticsReportServiceTest {
     }
 
     @Test
-    void returnsOneRowPerDayWithZerosForDaysWithoutActivity() {
+    void shouldFillDaysWithoutActivityWithZeros() {
         givenTotals(5, 4, 1);
         when(analytics.daily(eq(SPECIALIST), any())).thenReturn(List.of(
                 new DailyCounts(LocalDate.of(2026, 12, 2), 5, 4, 1)));
@@ -56,7 +56,7 @@ class AnalyticsReportServiceTest {
     }
 
     @Test
-    void reportsTheRangeItActuallyCalculated() {
+    void shouldReportCalculatedRange() {
         givenTotals(0, 0, 0);
 
         AnalyticsSummaryResponse response = service.summary(SPECIALIST, "2026-12-01", "2026-12-04");
@@ -66,7 +66,7 @@ class AnalyticsReportServiceTest {
     }
 
     @Test
-    void defaultsToTheLastThirtyBeirutDaysEndingToday() {
+    void shouldDefaultToLastThirtyBeirutDays() {
         givenTotals(0, 0, 0);
 
         AnalyticsSummaryResponse response = service.summary(SPECIALIST, null, null);
@@ -77,7 +77,7 @@ class AnalyticsReportServiceTest {
     }
 
     @Test
-    void returnsZerosForARangeWithNoData() {
+    void shouldReturnZerosForRangeWithoutData() {
         givenTotals(0, 0, 0);
 
         AnalyticsSummaryResponse response = service.summary(SPECIALIST, "2020-01-01", "2020-01-03");
@@ -86,21 +86,21 @@ class AnalyticsReportServiceTest {
     }
 
     @Test
-    void rejectsAnInvalidRange() {
+    void shouldRejectInvalidRange() {
         assertThatThrownBy(() -> service.summary(SPECIALIST, "2026-12-05", "2026-12-01"))
                 .isInstanceOfSatisfying(ValidationException.class, e ->
                         assertThat(e.fieldErrors()).extracting(FieldError::field).containsExactly("start_date"));
     }
 
     @Test
-    void leavesTheClickRateEmptyWhenThereAreNoViews() {
+    void shouldLeaveClickRateEmptyWithoutViews() {
         givenTotals(0, 0, 3);
 
         assertThat(service.summary(SPECIALIST, "2026-12-01", "2026-12-04").period().whatsappClickRate()).isNull();
     }
 
     @Test
-    void capsTheClickRateAtOne() {
+    void shouldCapClickRateAtOne() {
         givenTotals(2, 2, 5);
 
         assertThat(service.summary(SPECIALIST, "2026-12-01", "2026-12-04").period().whatsappClickRate())
@@ -108,7 +108,7 @@ class AnalyticsReportServiceTest {
     }
 
     @Test
-    void roundsTheClickRateToFourDecimals() {
+    void shouldRoundClickRateToFourDecimals() {
         givenTotals(3, 3, 1);
 
         assertThat(service.summary(SPECIALIST, "2026-12-01", "2026-12-04").period().whatsappClickRate())
@@ -116,7 +116,7 @@ class AnalyticsReportServiceTest {
     }
 
     @Test
-    void buildsTheDashboardFromTodayAndThePrecedingSixAndTwentyNineDays() {
+    void shouldBuildDashboardForLastSevenAndThirtyDays() {
         givenTotals(10, 8, 2);
         when(specialists.summaryOf(SPECIALIST)).thenReturn(new SpecialistLookup.Summary(
                 "Amira", "Haddad", "media/p.webp", SpecialistVerificationStatus.PENDING));

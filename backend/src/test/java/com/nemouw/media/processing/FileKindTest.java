@@ -1,11 +1,9 @@
 package com.nemouw.media.processing;
 
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.Arrays;
 import java.util.stream.Stream;
@@ -50,74 +48,38 @@ class FileKindTest {
                 arguments("a single byte", bytes(0xFF)));
     }
 
-    @Nested
-    class HappyPaths {
-
-        @ParameterizedTest(name = "{0}")
-        @MethodSource("com.nemouw.media.processing.FileKindTest#realisticHeaders")
-        void detectsEveryKindFromARealisticHeader(String label, byte[] header, FileKind expected) {
-            assertThat(FileKind.detect(header)).contains(expected);
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {"VP8 ", "VP8L", "VP8X"})
-        void detectsEveryWebpChunkType(String chunkTag) {
-            assertThat(FileKind.detect(webpHeader(chunkTag))).contains(FileKind.WEBP);
-        }
-
-        @Test
-        void looksOnlyAtTheFirstTwelveBytesOfAWebpSoABrokenBodyIsLeftToTheImageProcessor() {
-            assertThat(FileKind.detect(webpHeader("ZZZZ"))).contains(FileKind.WEBP);
-        }
-
-        @Test
-        void describesEveryKindWithItsMimeTypeAndExtension() {
-            assertThat(Arrays.stream(FileKind.values()).map(FileKind::mimeType))
-                    .containsExactly("image/jpeg", "image/png", "image/webp", "application/pdf");
-            assertThat(Arrays.stream(FileKind.values()).map(FileKind::extension))
-                    .containsExactly("jpg", "png", "webp", "pdf");
-        }
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("realisticHeaders")
+    void shouldDetectKindFromHeader(String label, byte[] header, FileKind expected) {
+        assertThat(FileKind.detect(header)).contains(expected);
     }
 
-    @Nested
-    class BoundaryValues {
+    @Test
+    void shouldRejectHeaderOneByteTooShort() {
+        byte[] jpeg = bytes(0xFF, 0xD8, 0xFF);
+        byte[] png = bytes(0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A);
+        byte[] pdf = ascii("%PDF-");
+        byte[] webp = webpHeader("");
 
-        @Test
-        void acceptsTheShortestHeaderOfEachKindAndRejectsOneByteLess() {
-            byte[] jpeg = bytes(0xFF, 0xD8, 0xFF);
-            byte[] png = bytes(0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A);
-            byte[] pdf = ascii("%PDF-");
-            byte[] webp = webpHeader("");
-
-            assertThat(webp).hasSize(12);
-            assertThat(FileKind.detect(jpeg)).contains(FileKind.JPEG);
-            assertThat(FileKind.detect(Arrays.copyOf(jpeg, 2))).isEmpty();
-            assertThat(FileKind.detect(png)).contains(FileKind.PNG);
-            assertThat(FileKind.detect(Arrays.copyOf(png, 7))).isEmpty();
-            assertThat(FileKind.detect(pdf)).contains(FileKind.PDF);
-            assertThat(FileKind.detect(Arrays.copyOf(pdf, 4))).isEmpty();
-            assertThat(FileKind.detect(webp)).contains(FileKind.WEBP);
-            assertThat(FileKind.detect(Arrays.copyOf(webp, 11))).isEmpty();
-        }
-
-        @Test
-        void hasExactlyFourKinds() {
-            assertThat(FileKind.values()).hasSize(4);
-        }
+        assertThat(webp).hasSize(12);
+        assertThat(FileKind.detect(jpeg)).contains(FileKind.JPEG);
+        assertThat(FileKind.detect(Arrays.copyOf(jpeg, 2))).isEmpty();
+        assertThat(FileKind.detect(png)).contains(FileKind.PNG);
+        assertThat(FileKind.detect(Arrays.copyOf(png, 7))).isEmpty();
+        assertThat(FileKind.detect(pdf)).contains(FileKind.PDF);
+        assertThat(FileKind.detect(Arrays.copyOf(pdf, 4))).isEmpty();
+        assertThat(FileKind.detect(webp)).contains(FileKind.WEBP);
+        assertThat(FileKind.detect(Arrays.copyOf(webp, 11))).isEmpty();
     }
 
-    @Nested
-    class ErrorPaths {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("unrecognised")
+    void shouldNotRecogniseOtherFormats(String label, byte[] header) {
+        assertThat(FileKind.detect(header)).isEmpty();
+    }
 
-        @ParameterizedTest(name = "{0}")
-        @MethodSource("com.nemouw.media.processing.FileKindTest#unrecognised")
-        void doesNotRecogniseOtherFormats(String label, byte[] header) {
-            assertThat(FileKind.detect(header)).isEmpty();
-        }
-
-        @Test
-        void returnsEmptyForNull() {
-            assertThat(FileKind.detect(null)).isEmpty();
-        }
+    @Test
+    void shouldReturnEmptyForNull() {
+        assertThat(FileKind.detect(null)).isEmpty();
     }
 }

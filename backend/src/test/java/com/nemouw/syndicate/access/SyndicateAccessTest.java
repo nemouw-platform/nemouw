@@ -27,7 +27,7 @@ class SyndicateAccessTest {
     }
 
     @Test
-    void asksWhetherTheJwtSubjectIsStaffOfTheSyndicate() {
+    void shouldAllowStaffOfTheSyndicate() {
         when(membership.isStaff(SYNDICATE_ID, USER_ID)).thenReturn(true);
 
         assertThat(access.isStaffOf(SYNDICATE_ID, jwtOf(USER_ID))).isTrue();
@@ -36,7 +36,7 @@ class SyndicateAccessTest {
     }
 
     @Test
-    void asksWhetherTheJwtSubjectIsTheOwnerOfTheSyndicate() {
+    void shouldAllowOwnerOfTheSyndicate() {
         when(membership.isOwner(SYNDICATE_ID, USER_ID)).thenReturn(true);
 
         assertThat(access.isOwnerOf(SYNDICATE_ID, jwtOf(USER_ID))).isTrue();
@@ -45,7 +45,7 @@ class SyndicateAccessTest {
     }
 
     @Test
-    void deniesANonJwtPrincipalWithoutAnyQuery() {
+    void shouldDenyNonJwtPrincipal() {
         Authentication notAJwt = new UsernamePasswordAuthenticationToken("user", "password");
 
         assertThat(access.isStaffOf(SYNDICATE_ID, notAJwt)).isFalse();
@@ -54,7 +54,7 @@ class SyndicateAccessTest {
     }
 
     @Test
-    void staysInStepWithTheSpelExpressionsOfTheAccessAnnotations() throws NoSuchMethodException {
+    void shouldMatchSpelExpressionsOfAccessAnnotations() throws NoSuchMethodException {
         assertThat(AdminOrSyndicateOwner.class.getAnnotation(PreAuthorize.class).value())
                 .contains("@syndicateAccess.isOwnerOf(#syndicateId, authentication)");
         assertThat(AdminOrSyndicateStaff.class.getAnnotation(PreAuthorize.class).value())

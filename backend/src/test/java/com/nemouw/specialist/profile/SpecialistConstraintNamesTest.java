@@ -26,7 +26,7 @@ class SpecialistConstraintNamesTest {
     }
 
     @Test
-    void everyNameTheServiceMatchesOnIsDeclaredInTheMigrationsAndNeverDropped() throws IOException {
+    void shouldFindEveryMatchedConstraintNameInMigrations() throws IOException {
         String sql = migrations();
 
         assertThat(CONSTRAINTS).allSatisfy(name -> {

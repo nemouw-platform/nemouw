@@ -29,7 +29,7 @@ class CreateUserServiceTest {
     }
 
     @Test
-    void createsTheAccountWithTheChosenRoleAndInvitesInTheChosenLanguage() {
+    void shouldCreateAccountAndInviteInChosenLanguage() {
         Invite invite = new Invite(USER_ID, "amira@clinicmail.org", null);
         when(invites.createPendingAccount(UserRole.SPECIALIST, "Amira", "Haddad", "amira@clinicmail.org"))
                 .thenReturn(invite);
@@ -40,7 +40,7 @@ class CreateUserServiceTest {
     }
 
     @Test
-    void defaultsTheInviteLanguageToEnglish() {
+    void shouldDefaultInviteLanguageToEnglish() {
         Invite invite = new Invite(USER_ID, "amira@clinicmail.org", null);
         when(invites.createPendingAccount(UserRole.ADMIN, "Amira", "Haddad", "amira@clinicmail.org"))
                 .thenReturn(invite);
@@ -51,7 +51,7 @@ class CreateUserServiceTest {
     }
 
     @Test
-    void refusesSyndicateStaffBecauseTheyNeedAMembership() {
+    void shouldRefuseSyndicateStaff() {
         assertThatThrownBy(() -> service.create(
                 new NewUser("syndicate_staff", "amira@clinicmail.org", "Amira", "Haddad", "")))
                 .isInstanceOf(ValidationException.class);
@@ -60,7 +60,7 @@ class CreateUserServiceTest {
     }
 
     @Test
-    void refusesAnUnknownLanguage() {
+    void shouldRefuseUnknownLanguage() {
         assertThatThrownBy(() -> service.create(
                 new NewUser("admin", "amira@clinicmail.org", "Amira", "Haddad", "xx")))
                 .isInstanceOf(ValidationException.class);

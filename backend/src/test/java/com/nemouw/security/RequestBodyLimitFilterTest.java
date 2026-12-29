@@ -35,7 +35,7 @@ class RequestBodyLimitFilterTest {
     }
 
     @Test
-    void passesABodyWithinTheLimitAndStillLetsTheHandlerReadIt() throws Exception {
+    void shouldPassReadableBodyWithinLimit() throws Exception {
         byte[] body = "{\"a\":1}".getBytes();
 
         filter.doFilter(post(body), response, chain);
@@ -45,21 +45,21 @@ class RequestBodyLimitFilterTest {
     }
 
     @Test
-    void passesABodyOfExactlyTheLimit() throws Exception {
+    void shouldPassBodyOfExactlyTheLimit() throws Exception {
         filter.doFilter(post(new byte[LIMIT]), response, chain);
 
         assertThat(chain.getRequest()).isNotNull();
     }
 
     @Test
-    void refusesABodyOverTheLimit() throws Exception {
+    void shouldRefuseBodyOverLimit() throws Exception {
         filter.doFilter(post(new byte[LIMIT + 1]), response, chain);
 
         assertRejectedAsTooLarge();
     }
 
     @Test
-    void refusesAnOverLimitBodyWhoseLengthIsNotDeclared() throws Exception {
+    void shouldRefuseOverLimitBodyWithoutDeclaredLength() throws Exception {
         var request = new MockHttpServletRequest("POST", PATH) {
             @Override
             public long getContentLengthLong() {
@@ -74,7 +74,7 @@ class RequestBodyLimitFilterTest {
     }
 
     @Test
-    void leavesRequestsThatAreNotPostsAlone() throws Exception {
+    void shouldIgnoreRequestsThatAreNotPosts() throws Exception {
         var request = new MockHttpServletRequest("GET", PATH);
         request.setContent(new byte[LIMIT + 1]);
 

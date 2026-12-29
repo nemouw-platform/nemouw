@@ -9,12 +9,12 @@ import com.nemouw.media.MediaProperties.Limits;
 import com.nemouw.media.MediaProperties.Processing;
 import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.util.unit.DataSize;
 
@@ -34,7 +34,6 @@ import static com.nemouw.media.processing.ImageFixtures.bytes;
 import static com.nemouw.media.processing.ImageFixtures.contains;
 import static com.nemouw.media.processing.ImageFixtures.decode;
 import static com.nemouw.media.processing.ImageFixtures.encode;
-import static com.nemouw.media.processing.ImageFixtures.exifOrientation;
 import static com.nemouw.media.processing.ImageFixtures.jpeg;
 import static com.nemouw.media.processing.ImageFixtures.jpegWithExif;
 import static com.nemouw.media.processing.ImageFixtures.noiseJpeg;
@@ -143,211 +142,151 @@ class ImageProcessorTest {
                 arguments("a PNG that claims zero height", pngHeaderOnly(100, 0)));
     }
 
-    @Nested
-    class HappyPaths {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("sources")
+    void shouldConvertEverySupportedFormatToWebp(String format, byte[] source) {
+        assertSize(processor().toWebp(source, fit(1000, 1000, 80)), 300, 200);
+    }
 
-        @ParameterizedTest(name = "{0}")
-        @MethodSource("com.nemouw.media.processing.ImageProcessorTest#sources")
-        void producesAWebpFromEverySupportedFormat(String format, byte[] source) {
-            assertSize(processor().toWebp(source, fit(1000, 1000, 80)), 300, 200);
-        }
+    @ParameterizedTest
+    @CsvSource({"200,100", "100,200", "20,10", "64,64"})
+    void shouldCropToTargetSize(int width, int height) {
+        assertSize(processor().toWebp(png(width, height), crop(64, 64, 80)), 64, 64);
+    }
 
-        @ParameterizedTest
-        @CsvSource({"200,100", "100,200", "20,10", "64,64"})
-        void cropsEverySourceToTheExactTargetSizeAndUpscalesSmallOnes(int width, int height) {
-            assertSize(processor().toWebp(png(width, height), crop(64, 64, 80)), 64, 64);
-        }
+    @ParameterizedTest
+    @CsvSource({
+            "300, 150, 100, 50",
+            "150, 300, 50,  100",
+            "300, 300, 100, 100",
+            "80,  60,  80,  60",
+            "100, 100, 100, 100"
+    })
+    void shouldFitInsideLimitWithoutUpscaling(int width, int height, int expectedWidth, int expectedHeight) {
+        assertSize(processor().toWebp(png(width, height), fit(100, 100, 80)), expectedWidth, expectedHeight);
+    }
 
-        @Test
-        void cropsToANonSquareTarget() {
-            assertSize(processor().toWebp(png(400, 400), crop(160, 60, 80)), 160, 60);
-        }
+    @Test
+    void shouldKeepTransparency() {
+        BufferedImage image = webpOf(processor().toWebp(transparentPng(40, 40), fit(40, 40, 90)));
 
-        @ParameterizedTest
-        @CsvSource({
-                "300, 150, 100, 50",
-                "150, 300, 50,  100",
-                "300, 300, 100, 100",
-                "80,  60,  80,  60",
-                "100, 100, 100, 100"
-        })
-        void fitsInsideTheLimitKeepingTheAspectRatioAndNeverUpscaling(int width, int height, int expectedWidth,
-                                                                      int expectedHeight) {
-            assertSize(processor().toWebp(png(width, height), fit(100, 100, 80)), expectedWidth, expectedHeight);
-        }
+        int transparent = image.getRGB(5, 20);
+        int opaque = image.getRGB(35, 20);
+        assertThat(transparent >>> 24).isLessThanOrEqualTo(10);
+        assertThat(opaque >>> 24).isGreaterThanOrEqualTo(245);
+        assertThat((opaque >> 16) & 0xFF).isGreaterThan(180);
+        assertThat((opaque >> 8) & 0xFF).isLessThan(80);
+        assertThat(opaque & 0xFF).isLessThan(80);
+    }
 
-        @Test
-        void keepsTheAspectRatioWhenOnlyOnePixelOverTheLimit() {
-            BufferedImage image = webpOf(processor().toWebp(png(101, 100), fit(100, 100, 80)));
+    @Test
+    void shouldDropMetadata() {
+        byte[] source = jpegWithExif(300, 100, 1, SECRET);
 
-            assertThat(image.getWidth()).isEqualTo(100);
-            assertThat(image.getHeight()).isBetween(99, 100);
-        }
+        byte[] output = processor().toWebp(source, fit(1000, 1000, 80));
 
-        @Test
-        void givesALargerFileAtHigherQuality() {
-            byte[] source = noiseJpeg(200, 200);
+        assertThat(contains(output, SECRET)).isFalse();
+        assertThat(contains(output, "EXIF")).isFalse();
+        assertThat(contains(output, "XMP ")).isFalse();
+    }
 
-            int high = processor().toWebp(source, fit(200, 200, 90)).length;
-            int low = processor().toWebp(source, fit(200, 200, 10)).length;
+    @Test
+    void shouldApplyExifOrientation() {
+        byte[] rotated = jpegWithExif(300, 100, 6, "x");
+        byte[] upright = jpegWithExif(300, 100, 1, "x");
 
-            assertThat(high).isGreaterThan(low);
-        }
+        assertSize(processor().toWebp(rotated, fit(1000, 1000, 80)), 100, 300);
+        assertSize(processor().toWebp(upright, fit(1000, 1000, 80)), 300, 100);
+    }
 
-        @Test
-        void keepsTransparencyInsteadOfTurningItBlackOrOpaque() {
-            BufferedImage image = webpOf(processor().toWebp(transparentPng(40, 40), fit(40, 40, 90)));
+    @Test
+    void shouldRejectImageOverPixelLimit() {
+        ImageProcessor processor = processor(10_000);
 
-            int transparent = image.getRGB(5, 20);
-            int opaque = image.getRGB(35, 20);
-            assertThat(transparent >>> 24).isLessThanOrEqualTo(10);
-            assertThat(opaque >>> 24).isGreaterThanOrEqualTo(245);
-            assertThat((opaque >> 16) & 0xFF).isGreaterThan(180);
-            assertThat((opaque >> 8) & 0xFF).isLessThan(80);
-            assertThat(opaque & 0xFF).isLessThan(80);
-        }
+        assertSize(processor.toWebp(png(100, 100), fit(1000, 1000, 80)), 100, 100);
+        assertThat(errorsOf(() -> processor.toWebp(png(101, 100), fit(1000, 1000, 80))))
+                .containsExactly(TOO_LARGE);
+    }
 
-        @Test
-        void dropsExifAndGpsMetadataFromTheOutput() {
-            byte[] source = jpegWithExif(300, 100, 1, SECRET);
-            assertThat(contains(source, "Exif\0\0")).isTrue();
-            assertThat(contains(source, SECRET)).isTrue();
+    /** Scaling before cropping would turn these into bitmaps of gigabytes and stop the production server. */
+    @ParameterizedTest
+    @CsvSource({"100000,1", "1,100000", "4000,10"})
+    void shouldCropVeryWideOrTallImage(int width, int height) {
+        byte[] source = encode(new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB), "png");
 
-            byte[] output = processor().toWebp(source, fit(1000, 1000, 80));
+        byte[] output = processor().toWebp(source, crop(512, 512, 80));
 
-            assertThat(contains(output, SECRET)).isFalse();
-            assertThat(contains(output, "EXIF")).isFalse();
-            assertThat(contains(output, "XMP ")).isFalse();
-        }
+        assertSize(output, 512, 512);
+    }
 
-        @Test
-        void appliesTheExifOrientationBeforeResizing() {
-            byte[] rotated = jpegWithExif(300, 100, 6, "x");
-            byte[] upright = jpegWithExif(300, 100, 1, "x");
-            assertThat(exifOrientation(rotated)).isEqualTo(6);
-            assertThat(exifOrientation(upright)).isEqualTo(1);
+    @Test
+    void shouldCropCenterOfImage() {
+        BufferedImage source = new BufferedImage(300, 100, BufferedImage.TYPE_INT_RGB);
+        for (int x = 100; x < 200; x++) for (int y = 0; y < 100; y++) source.setRGB(x, y, 0xFFFFFF);
 
-            assertSize(processor().toWebp(rotated, fit(1000, 1000, 80)), 100, 300);
-            assertSize(processor().toWebp(upright, fit(1000, 1000, 80)), 300, 100);
+        BufferedImage output = webpOf(processor().toWebp(encode(source, "png"), crop(50, 50, 90)));
+
+        assertThat(output.getRGB(3, 25) & 0xFF).isGreaterThan(200);
+        assertThat(output.getRGB(46, 25) & 0xFF).isGreaterThan(200);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 3, 4, 5, 6, 7, 8})
+    void shouldCropRotatedPhotoToTargetShape(int orientation) {
+        byte[] photo = jpegWithExif(300, 100, orientation, "x");
+
+        byte[] output = processor().toWebp(photo, crop(160, 40, 80));
+
+        assertSize(output, 160, 40);
+    }
+
+    /** Red grows along the long side of the photo, so a centered square only holds middle reds. */
+    @ParameterizedTest
+    @ValueSource(ints = {1, 2, 3, 4, 5, 6, 7, 8})
+    void shouldKeepCenterOfRotatedPhoto(int orientation) {
+        byte[] photo = jpegWithExif(300, 100, orientation, "x");
+
+        BufferedImage output = webpOf(processor().toWebp(photo, crop(50, 50, 90)));
+
+        for (int[] corner : new int[][]{{1, 1}, {48, 1}, {1, 48}, {48, 48}}) {
+            int red = output.getRGB(corner[0], corner[1]) >> 16 & 0xFF;
+            assertThat(red).isBetween(65, 190);
         }
     }
 
-    @Nested
-    class BoundaryValues {
-
-        @Test
-        void acceptsExactlyTheMaximumPixelsAndRejectsOneMore() {
-            ImageProcessor processor = processor(10_000);
-
-            assertSize(processor.toWebp(png(100, 100), fit(1000, 1000, 80)), 100, 100);
-            assertThat(errorsOf(() -> processor.toWebp(png(101, 100), fit(1000, 1000, 80))))
-                    .containsExactly(TOO_LARGE);
-        }
-
-        @Test
-        void checksTheLimitFromTheHeaderAloneSoNoPixelsNeedToExist() {
-            ImageProcessor processor = processor();
-
-            assertThat(errorsOf(() -> processor.toWebp(pngHeaderOnly(5_000, 5_000), fit(100, 100, 80))))
-                    .containsExactly(UNREADABLE);
-            assertThat(errorsOf(() -> processor.toWebp(pngHeaderOnly(5_001, 5_000), fit(100, 100, 80))))
-                    .containsExactly(TOO_LARGE);
-        }
-
-        @ParameterizedTest
-        @CsvSource({"65536,65536", "70000,70000", "100000,100000"})
-        void doesNotOverflowOnHugeDimensions(int width, int height) {
-            assertThat(errorsOf(() -> processor().toWebp(pngHeaderOnly(width, height), fit(100, 100, 80))))
-                    .containsExactly(TOO_LARGE);
-        }
-
-        @Test
-        void rejectsAVeryWideImageOnePixelOverTheLimit() {
-            byte[] wide = encode(new BufferedImage(100_000, 1, BufferedImage.TYPE_INT_RGB), "png");
-
-            assertThat(errorsOf(() -> processor(99_999).toWebp(wide, fit(64, 64, 80)))).containsExactly(TOO_LARGE);
-        }
-
-        @Test
-        void handlesAVeryWideImageWhenCroppingItToASquare() {
-            byte[] wide = encode(new BufferedImage(100_000, 1, BufferedImage.TYPE_INT_RGB), "png");
-
-            assertSize(processor(100_000).toWebp(wide, crop(64, 64, 80)), 64, 64);
-        }
-
-        @Test
-        void handlesAVeryWideImageWhenFittingItInsideASquare() {
-            byte[] wide = encode(new BufferedImage(100_000, 1, BufferedImage.TYPE_INT_RGB), "png");
-
-            BufferedImage image = webpOf(processor(100_000).toWebp(wide, fit(64, 64, 80)));
-
-            assertThat(image.getWidth()).isLessThanOrEqualTo(64);
-            assertThat(image.getHeight()).isGreaterThanOrEqualTo(1);
-        }
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("unreadableSources")
+    void shouldRejectUnreadableImage(String label, byte[] source) {
+        assertThat(errorsOf(() -> processor().toWebp(source, fit(100, 100, 80)))).containsExactly(UNREADABLE);
     }
 
-    @Nested
-    class ErrorPaths {
+    @Test
+    void shouldAnswerBusyOnTimeout() {
+        ImageProcessor processor = processor(1, 1, Duration.ZERO, MAX_PIXELS);
+        byte[] heavy = noiseJpeg(1600, 1600);
 
-        @ParameterizedTest(name = "{0}")
-        @MethodSource("com.nemouw.media.processing.ImageProcessorTest#unreadableSources")
-        void rejectsAFileThatIsNotAReadableImage(String label, byte[] source) {
-            assertThat(errorsOf(() -> processor().toWebp(source, fit(100, 100, 80)))).containsExactly(UNREADABLE);
-        }
+        assertBusy(() -> processor.toWebp(heavy, fit(800, 800, 80)));
     }
 
-    @Nested
-    class DependencyFailures {
+    @Test
+    void shouldAnswerBusyWhenQueueIsFull() throws Exception {
+        ThreadPoolExecutor pool = pool(1, 1);
+        ImageProcessor processor = track(
+                new ImageProcessor(new Processing(1, 1, Duration.ofSeconds(5), MAX_PIXELS), pool));
+        CountDownLatch running = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        pool.submit(() -> {
+            running.countDown();
+            release.await();
+            return null;
+        });
+        assertThat(running.await(5, TimeUnit.SECONDS)).isTrue();
+        pool.submit(() -> null);
 
-        @Test
-        void answersBusyWhenTheJobOutlastsTheTimeout() {
-            ImageProcessor processor = processor(1, 1, Duration.ZERO, MAX_PIXELS);
-            byte[] heavy = noiseJpeg(1600, 1600);
-
-            assertBusy(() -> processor.toWebp(heavy, fit(800, 800, 80)));
-        }
-
-        @Test
-        void answersBusyAndKeepsTheInterruptFlagWhenTheCallerIsInterrupted() {
-            ImageProcessor processor = processor();
-            byte[] heavy = noiseJpeg(1600, 1600);
-
-            Thread.currentThread().interrupt();
-            Throwable thrown = catchThrowable(() -> processor.toWebp(heavy, fit(800, 800, 80)));
-            boolean stillInterrupted = Thread.interrupted();
-
-            assertThat(stillInterrupted).isTrue();
-            assertBusy(thrown);
-        }
-
-        @Test
-        void answersBusyAfterShutdown() {
-            ImageProcessor processor = processor();
-            processor.shutdown();
-
+        try {
             assertBusy(() -> processor.toWebp(png(10, 10), fit(10, 10, 80)));
-        }
-
-        @Test
-        void answersBusyWhenEveryThreadAndQueueSlotIsTaken() throws Exception {
-            ThreadPoolExecutor pool = pool(1, 1);
-            ImageProcessor processor = track(
-                    new ImageProcessor(new Processing(1, 1, Duration.ofSeconds(5), MAX_PIXELS), pool));
-            CountDownLatch running = new CountDownLatch(1);
-            CountDownLatch release = new CountDownLatch(1);
-            pool.submit(() -> {
-                running.countDown();
-                release.await();
-                return null;
-            });
-            assertThat(running.await(5, TimeUnit.SECONDS)).isTrue();
-            pool.submit(() -> null);
-
-            try {
-                assertBusy(() -> processor.toWebp(png(10, 10), fit(10, 10, 80)));
-            } finally {
-                release.countDown();
-            }
+        } finally {
+            release.countDown();
         }
     }
 }

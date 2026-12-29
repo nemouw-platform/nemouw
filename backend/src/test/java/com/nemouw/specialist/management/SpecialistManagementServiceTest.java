@@ -31,7 +31,7 @@ class SpecialistManagementServiceTest {
     }
 
     @Test
-    void answersNotFoundForAnUnknownSyndicateWithoutSearching() {
+    void shouldAnswerNotFoundForUnknownSyndicate() {
         when(syndicates.exists(SYNDICATE)).thenReturn(false);
 
         assertApiError(() -> service.listForSyndicate(SYNDICATE, new LinkedMultiValueMap<>()), ErrorCode.NOT_FOUND);
@@ -39,7 +39,7 @@ class SpecialistManagementServiceTest {
     }
 
     @Test
-    void restrictsASyndicateListToThatSyndicate() {
+    void shouldRestrictListToSyndicate() {
         when(syndicates.exists(SYNDICATE)).thenReturn(true);
 
         service.listForSyndicate(SYNDICATE, new LinkedMultiValueMap<>());
@@ -48,7 +48,7 @@ class SpecialistManagementServiceTest {
     }
 
     @Test
-    void buildsAPageWithTheTotalAndTheRequestedPaging() {
+    void shouldBuildPageWithTotalAndPaging() {
         var params = new LinkedMultiValueMap<String, String>();
         params.add("page", "2");
         params.add("page_size", "5");

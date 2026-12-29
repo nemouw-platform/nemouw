@@ -14,12 +14,12 @@ class AnalyticsCalendarTest {
     }
 
     @Test
-    void usesTheBeirutDayWhenItIsAlreadyTomorrowThere() {
+    void shouldUseBeirutDayWhenItIsAlreadyTomorrowThere() {
         assertThat(at("2026-12-10T22:30:00Z").today()).isEqualTo(LocalDate.of(2026, 12, 11));
     }
 
     @Test
-    void usesTheSameDayDuringTheBeirutDaytime() {
+    void shouldUseSameDayDuringBeirutDaytime() {
         assertThat(at("2026-12-10T09:00:00Z").today()).isEqualTo(LocalDate.of(2026, 12, 10));
     }
 }

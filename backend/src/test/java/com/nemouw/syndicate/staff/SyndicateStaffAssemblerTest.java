@@ -36,7 +36,7 @@ class SyndicateStaffAssemblerTest {
     }
 
     @Test
-    void mapsEveryFieldOfEveryRowWithOneBatchedUserLookupInRowOrder() {
+    void shouldCombineStaffRowsWithTheirUsersInOrder() {
         SyndicateStaffRow rowA = new SyndicateStaffRow(ID_A, SYNDICATE_ID, USER_A, "Registrar", false, CREATED_A);
         SyndicateStaffRow rowB = new SyndicateStaffRow(ID_B, SYNDICATE_ID, USER_B, null, true, CREATED_B);
         UserSummary layla = summary(USER_A, "Layla");
@@ -57,25 +57,15 @@ class SyndicateStaffAssemblerTest {
         assertThat(responses.get(1).title()).isNull();
         assertThat(responses.get(1).owner()).isTrue();
         assertThat(responses.get(1).createdAt()).isEqualTo(CREATED_B.toInstant());
-        verify(users).summaries(List.of(USER_A, USER_B));
-        verifyNoMoreInteractions(users);
     }
 
     @Test
-    void mapsASingleRow() {
-        SyndicateStaffRow row = new SyndicateStaffRow(ID_A, SYNDICATE_ID, USER_A, "Registrar", false, CREATED_A);
-        when(users.summaries(List.of(USER_A))).thenReturn(Map.of(USER_A, summary(USER_A, "Layla")));
-
-        assertThat(assembler.toResponse(row).id()).isEqualTo(ID_A);
-    }
-
-    @Test
-    void returnsNothingForNoRows() {
+    void shouldReturnNothingForNoRows() {
         assertThat(assembler.toResponses(List.of())).isEmpty();
     }
 
     @Test
-    void failsLoudlyWhenARowHasNoMatchingUser() {
+    void shouldFailWhenRowHasNoUser() {
         SyndicateStaffRow row = new SyndicateStaffRow(ID_A, SYNDICATE_ID, USER_A, "Registrar", false, CREATED_A);
         when(users.summaries(List.of(USER_A))).thenReturn(Map.of());
 

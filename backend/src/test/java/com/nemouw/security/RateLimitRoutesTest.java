@@ -20,7 +20,7 @@ class RateLimitRoutesTest {
             "POST,/v1/auth/password/forgot,CODE_SEND",
             "POST,/v1/specialists/dr.jane/events,EVENTS",
             "GET,/v1/specialists,SEARCH"})
-    void addsTheRoutePolicyAfterTheShield(String method, String path, RateLimitPolicy expected) {
+    void shouldAddRoutePolicyAfterShield(String method, String path, RateLimitPolicy expected) {
         var request = new MockHttpServletRequest(method, path);
 
         assertThat(routes.policiesFor(request)).containsExactly(SHIELD, expected);
@@ -34,7 +34,7 @@ class RateLimitRoutesTest {
             "GET,/v1/specialists/search/fields",
             "GET,/v1/auth/login",
             "POST,/v1/auth/refresh"})
-    void appliesOnlyTheShieldElsewhere(String method, String path) {
+    void shouldApplyOnlyShieldElsewhere(String method, String path) {
         var request = new MockHttpServletRequest(method, path);
 
         assertThat(routes.policiesFor(request)).containsExactly(SHIELD);

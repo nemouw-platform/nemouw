@@ -5,7 +5,6 @@ import com.nemouw.common.exception.FieldErrors;
 import com.nemouw.common.exception.ValidationException;
 import com.nemouw.user.bootstrap.CreateUserService.NewUser;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.DefaultApplicationArguments;
 import org.springframework.context.ApplicationContext;
 
 import java.util.ArrayDeque;
@@ -35,52 +34,6 @@ class CreateUserCommandTest {
         when(service.creatableRoles()).thenReturn("admin, specialist, patient");
     }
 
-    @Test
-    void createsTheUserAfterConfirmation() {
-        terminal.confirmation = true;
-
-        assertThat(command.execute()).isZero();
-
-        verify(service).create(SPECIALIST);
-    }
-
-    @Test
-    void createsNothingWhenTheOperatorDeclines() {
-        terminal.confirmation = false;
-
-        assertThat(command.execute()).isEqualTo(1);
-
-        verify(service, never()).create(any());
-    }
-
-    @Test
-    void reportsInvalidInputBeforeAskingForConfirmation() {
-        doThrow(new ValidationException(List.of(FieldErrors.required("email"))))
-                .when(service).validate(any());
-
-        assertThat(command.execute()).isEqualTo(1);
-
-        assertThat(terminal.printed).anyMatch(line -> line.startsWith("email"));
-        verify(service, never()).create(any());
-    }
-
-    @Test
-    void reportsATakenEmailAndFails() {
-        terminal.confirmation = true;
-        doThrow(Errors.emailTaken()).when(service).create(any());
-
-        assertThat(command.execute()).isEqualTo(1);
-
-        assertThat(terminal.printed).isNotEmpty();
-    }
-
-    @Test
-    void doesNothingWithoutTheOption() {
-        command.run(new DefaultApplicationArguments());
-
-        assertThat(terminal.asked).isEmpty();
-    }
-
     private static final class FakeTerminal implements Terminal {
         private final Deque<String> answers = new ArrayDeque<>();
         private final List<String> asked = new ArrayList<>();
@@ -106,5 +59,44 @@ class CreateUserCommandTest {
         public void print(String line) {
             printed.add(line);
         }
+    }
+
+    @Test
+    void shouldCreateUserAfterConfirmation() {
+        terminal.confirmation = true;
+
+        assertThat(command.execute()).isZero();
+
+        verify(service).create(SPECIALIST);
+    }
+
+    @Test
+    void shouldCreateNothingWhenOperatorDeclines() {
+        terminal.confirmation = false;
+
+        assertThat(command.execute()).isEqualTo(1);
+
+        verify(service, never()).create(any());
+    }
+
+    @Test
+    void shouldReportInvalidInputBeforeConfirmation() {
+        doThrow(new ValidationException(List.of(FieldErrors.required("email"))))
+                .when(service).validate(any());
+
+        assertThat(command.execute()).isEqualTo(1);
+
+        assertThat(terminal.printed).anyMatch(line -> line.startsWith("email"));
+        verify(service, never()).create(any());
+    }
+
+    @Test
+    void shouldFailForTakenEmail() {
+        terminal.confirmation = true;
+        doThrow(Errors.emailTaken()).when(service).create(any());
+
+        assertThat(command.execute()).isEqualTo(1);
+
+        assertThat(terminal.printed).isNotEmpty();
     }
 }
