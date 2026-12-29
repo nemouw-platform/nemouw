@@ -30,6 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
 import java.util.List;
 import java.util.UUID;
 
+import static com.nemouw.support.Fixtures.USER_ID;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
@@ -168,7 +169,7 @@ class GlobalExceptionHandlerWebTest {
 
     @Test
     void shouldAnswer405WithAllowHeader() throws Exception {
-        mvc.perform(post("/probe/items/" + UUID.randomUUID()))
+        mvc.perform(post("/probe/items/" + USER_ID))
                 .andExpect(status().isMethodNotAllowed())
                 .andExpect(header().string("Allow", containsString("GET")))
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))

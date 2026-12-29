@@ -32,6 +32,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 class SpecialistServiceTest {
+    private static final UUID MEDIA_ID = UUID.fromString("f13a8c52-6e07-4d9b-a2c4-5b8e7d0f3a91");
 
     private static final FieldError AGE_ORDER = FieldErrors.invalidFormat("min_age_treated",
             "min_age_treated must be less than or equal to max_age_treated");
@@ -130,8 +131,8 @@ class SpecialistServiceTest {
         OffsetDateTime updatedAt = OffsetDateTime.parse("2026-02-01T09:30:00Z");
         UUID specialtyId = UUID.fromString("e2f5a8c1-7d34-4b60-9a1e-3c8d5f0b7a42");
         SpecialistRow row = new SpecialistRow(SPECIALIST_ID, USER_ID, specialtyId, SYNDICATE_ID, "M-1001",
-                "dr.amira", "female", "+96170111222", "ar", 12, UUID.randomUUID(), "pictures/p.webp",
-                UUID.randomUUID(), "covers/c.webp", 5, 17, "rejected", reviewedAt, "Licence not found",
+                "dr.amira", "female", "+96170111222", "ar", 12, MEDIA_ID, "pictures/p.webp",
+                MEDIA_ID, "covers/c.webp", 5, 17, "rejected", reviewedAt, "Licence not found",
                 "suspended", new BigDecimal("40.50"), new BigDecimal("80.00"), "USD", createdAt, updatedAt);
         when(specialists.findByUserId(USER_ID)).thenReturn(Optional.of(row));
 

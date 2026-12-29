@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
+import static com.nemouw.support.Fixtures.OTHER_USER_ID;
 import static com.nemouw.support.Fixtures.USER_ID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
@@ -31,7 +32,7 @@ class SyndicateAccessTest {
         when(membership.isStaff(SYNDICATE_ID, USER_ID)).thenReturn(true);
 
         assertThat(access.isStaffOf(SYNDICATE_ID, jwtOf(USER_ID))).isTrue();
-        assertThat(access.isStaffOf(SYNDICATE_ID, jwtOf(UUID.randomUUID()))).isFalse();
+        assertThat(access.isStaffOf(SYNDICATE_ID, jwtOf(OTHER_USER_ID))).isFalse();
         verify(membership).isStaff(SYNDICATE_ID, USER_ID);
     }
 
@@ -40,7 +41,7 @@ class SyndicateAccessTest {
         when(membership.isOwner(SYNDICATE_ID, USER_ID)).thenReturn(true);
 
         assertThat(access.isOwnerOf(SYNDICATE_ID, jwtOf(USER_ID))).isTrue();
-        assertThat(access.isOwnerOf(SYNDICATE_ID, jwtOf(UUID.randomUUID()))).isFalse();
+        assertThat(access.isOwnerOf(SYNDICATE_ID, jwtOf(OTHER_USER_ID))).isFalse();
         verify(membership).isOwner(SYNDICATE_ID, USER_ID);
     }
 

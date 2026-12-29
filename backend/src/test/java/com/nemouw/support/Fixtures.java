@@ -38,7 +38,6 @@ public final class Fixtures {
     public static final UUID TOKEN_ID = UUID.fromString("e4086f3b-2d91-47c7-b5a0-9c3d71e8a2f6");
 
     public static final String EMAIL = "amira.haddad@clinicmail.org";
-    public static final String EMAIL_LOCAL_PART = "amira.haddad";
     public static final String PASSWORD = "vK9#mQ2$xL7!pR4@";
 
     public static Clock fixedClock() {

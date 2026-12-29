@@ -20,6 +20,8 @@
 		<java.version>25</java.version>
 		<awssdk.version>2.30.0</awssdk.version>
 		<spring-modulith.version>2.1.1</spring-modulith.version>
+		<!-- Tests that need a database; run them with: mvn test -Dgroups=integration -DexcludedGroups= -->
+		<excludedGroups>integration</excludedGroups>
 	</properties>
 
 	<dependencyManagement>
