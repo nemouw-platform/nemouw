@@ -97,13 +97,13 @@ docker compose run --rm backend mvn test
 
 This runs all unit tests. None of them needs the database.
 
-Run the integration test:
+Run the integration tests:
 
 ```bash
-docker compose run --rm backend mvn test -Dgroups=integration -DexcludedGroups=
+docker compose run --rm integration-tests
 ```
 
-`NemouwBackendApplicationTests` loads the full application, so it needs the `.env` files from step 1 and uses the same dev database as the running app.
+They start their own PostgreSQL in a separate container and remove it afterwards, so they need no `.env` values and never touch the dev database.
 
 Run one test class:
 

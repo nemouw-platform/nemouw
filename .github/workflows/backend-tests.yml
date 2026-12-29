@@ -1,0 +1,42 @@
+name: Backend tests
+
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - backend/**
+      - .github/workflows/backend-tests.yml
+  # Called by build-images.yml before the images are built
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+      - name: Unit tests
+        run: mvn -B test
+      - name: Integration tests
+        run: mvn -B test -Dgroups=integration -DexcludedGroups=
+
+  docker-build:
+    # build-images.yml already builds this image on main
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the production image without pushing it
+        run: docker build --target runtime backend

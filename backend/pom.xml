@@ -20,7 +20,7 @@
 		<java.version>25</java.version>
 		<awssdk.version>2.30.0</awssdk.version>
 		<spring-modulith.version>2.1.1</spring-modulith.version>
-		<!-- Tests that need a database; run them with: mvn test -Dgroups=integration -DexcludedGroups= -->
+		<!-- Integration tests need Docker; see docs/backend/Setup.md for the command -->
 		<excludedGroups>integration</excludedGroups>
 	</properties>
 
@@ -124,6 +124,17 @@
 					<artifactId>android-json</artifactId>
 				</exclusion>
 			</exclusions>
+		</dependency>
+		<!-- Real PostgreSQL for the integration tests -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-testcontainers</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-postgresql</artifactId>
+			<scope>test</scope>
 		</dependency>
 
 		<!-- ===== Modulith ===== -->

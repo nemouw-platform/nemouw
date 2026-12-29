@@ -12,6 +12,7 @@ on:
       - docker-compose.prod.yml
       - .github/workflows/build-images.yml
       - .github/workflows/deploy.yml
+      - .github/workflows/backend-tests.yml
   # Manual run always builds and deploys, regardless of paths
   workflow_dispatch:
 
@@ -20,7 +21,12 @@ permissions:
   packages: write
 
 jobs:
+  backend-tests:
+    uses: ./.github/workflows/backend-tests.yml
+
   build:
+    # No image is built or deployed if a backend test fails
+    needs: backend-tests
     # These images are tagged :latest and go to production, so only build from main
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

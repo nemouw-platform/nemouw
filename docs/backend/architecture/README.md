@@ -137,7 +137,8 @@ Tests mirror the main packages, so each test sits in the same package as the cla
 - Shared helpers live in `support` (`Fixtures`, `ShippedProperties`, which binds a properties record from the shipped `application.properties`).
 - When a test needs a package-private type from another package, a public test helper sits next to that type: `TestPasswordHasher` (next to `PasswordConfig`), `Jwts` (next to `JwtConfig`) and `ImageFixtures` (next to the media processing tests).
 - A test of a feature mocks the public collaborators of other features. For example, `SignupServiceTest` mocks `SessionService`, and `SessionServiceTest` covers real session issuing.
-- `ModularityTests` checks the module boundaries. `NemouwBackendApplicationTests` loads the whole application, so it needs the env values and a database. It is tagged `integration` and left out of the normal test run (see the [setup guide](../Setup.md)).
+- `ModularityTests` checks the module boundaries.
+- Integration tests live in `flows`, one class per user journey. They call the real app over HTTP with a real PostgreSQL; only S3 is faked, and emails are written to files. They are tagged `integration` and left out of the normal test run (see the [setup guide](../Setup.md)).
 
 ## 7. Adding a feature
 
