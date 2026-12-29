@@ -192,7 +192,9 @@ paths:
         - Auth
       summary: Log in
       description: |
-        identifier is an email, phone, or username. Wrong credentials, unknown identifiers, and deleted accounts all return 401; only a correct password reveals a suspended or unverified account (403).
+        identifier is an email, phone, or username. Wrong credentials, unknown identifiers, and accounts past their purge date all return 401; only a correct password reveals a suspended, unverified or deleted account (403).
+
+        `ACCOUNT_PENDING_DELETION` also sets the restore cookie, accepted only by `getPendingDeletion` and `restoreAccount`.
       security: [ ]
       requestBody:
         required: true
@@ -216,6 +218,9 @@ paths:
           $ref: "#/components/responses/InvalidCredentials"
         "403":
           description: The password was correct but the account cannot log in
+          headers:
+            Set-Cookie:
+              $ref: "#/components/headers/SetRestoreCookie"
           content:
             application/json:
               schema:
@@ -231,8 +236,56 @@ paths:
                     status: 403
                     code: ACCOUNT_NOT_VERIFIED
                     message: Your account is not verified yet. Please verify your email to log in.
+                pendingDeletion:
+                  value:
+                    status: 403
+                    code: ACCOUNT_PENDING_DELETION
+                    message: This account is scheduled for deletion. Restore it to log in.
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /auth/restore:
+    get:
+      operationId: getPendingDeletion
+      tags:
+        - Auth
+      summary: Get the purge date of a deleted account
+      description: For the confirmation screen shown after `ACCOUNT_PENDING_DELETION`.
+      security:
+        - restoreCookie: [ ]
+      responses:
+        "200":
+          description: Purge date
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PendingDeletionResponse"
+        "401":
+          $ref: "#/components/responses/InvalidRestoreToken"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+    post:
+      operationId: restoreAccount
+      tags:
+        - Auth
+      summary: Restore a deleted account
+      description: |
+        Reactivates the account, cancels the purge, starts a session, and emails the user. To continue the deletion, make no call: the cookie expires and the purge date stays.
+      security:
+        - restoreCookie: [ ]
+      responses:
+        "200":
+          description: Account restored, session started, restore cookie cleared
+          headers:
+            Set-Cookie:
+              $ref: "#/components/headers/SetAuthCookies"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionResponse"
+        "401":
+          $ref: "#/components/responses/InvalidRestoreToken"
         "429":
           $ref: "#/components/responses/TooManyRequests"
   /auth/refresh:
@@ -286,6 +339,8 @@ paths:
       summary: Request a password reset email
       description: |
         Always `202`, so account existence is not revealed. Throttled per account; `429` carries `Retry-After`.
+
+        A deleted account can reset its password until its purge date. A suspended account gets no email.
       security: [ ]
       requestBody:
         required: true
@@ -295,7 +350,7 @@ paths:
               $ref: "#/components/schemas/ForgotPasswordRequest"
       responses:
         "202":
-          description: Email sent if the account exists
+          description: Email sent if the account is eligible
         "400":
           $ref: "#/components/responses/MalformedJson"
         "422":
@@ -309,7 +364,7 @@ paths:
         - Auth
       summary: Complete a password reset or invite
       description: |
-        Sets a new password from a single-use, expiring token. Also sets the first password for invited admins and syndicate staff, activating a pending account. Success revokes all sessions.
+        Sets a new password from a single-use, expiring token. Also sets the first password for invited admins and syndicate staff, activating a pending account. Success revokes all sessions. A deleted account stays deleted; a suspended account cannot reset.
       security: [ ]
       requestBody:
         required: true
@@ -336,16 +391,67 @@ paths:
         - Account
       summary: Delete the authenticated user's account
       description: |
-        Marks the account deleted, revokes all sessions, and removes a specialist profile from discovery. Data is purged at purge_scheduled_for. Not available to admin or syndicate staff.
+        Marks the account deleted, revokes all sessions, removes a specialist profile from discovery, and emails the purge date. Not available to admins or syndicate staff.
+
+        The purge date is 30 days ahead (configurable) and fixed at deletion. Until then, logging in offers `restoreAccount`.
+      x-required-roles:
+        - specialist
+        - patient
       responses:
         "200":
-          description: Account deleted, purge scheduled
+          description: Account deleted, purge scheduled, session cookies cleared
+          headers:
+            Set-Cookie:
+              $ref: "#/components/headers/ClearAuthCookies"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/AccountDeletionResponse"
         "403":
           $ref: "#/components/responses/Forbidden"
+  /users/me/permanent-delete:
+    post:
+      operationId: permanentlyDeleteMyAccount
+      tags:
+        - Account
+      summary: Permanently delete the authenticated user's account
+      description: Erases the account and all its data immediately and emails the user. Cannot be undone. Not available to admins or syndicate staff.
+      x-required-roles:
+        - specialist
+        - patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PermanentDeleteRequest"
+      responses:
+        "204":
+          description: Account erased, session cookies cleared
+          headers:
+            Set-Cookie:
+              $ref: "#/components/headers/ClearAuthCookies"
+        "403":
+          description: Wrong password, or the role is not allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                incorrectPassword:
+                  value:
+                    status: 403
+                    code: INCORRECT_PASSWORD
+                    message: The password is incorrect
+                forbidden:
+                  value:
+                    status: 403
+                    code: FORBIDDEN
+                    message: You do not have permission to perform this action
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
   # ---------------------------------------------------------------------
   # Admins
   # ---------------------------------------------------------------------
@@ -575,7 +681,7 @@ paths:
         - User Management
       summary: Suspend a non-admin user
       description: |
-        Sets `UserStatus` to `suspended`, blocking login. Specialist verification is unchanged. Suspended accounts are never purged.
+        Sets `UserStatus` to `suspended`, blocking login, and emails the user. Specialist verification is unchanged. Suspended accounts are never purged automatically; use `permanentlyDeleteUser` to erase one.
 
         `409` for admin targets (use `suspendAdmin`), pending accounts and deleted accounts.
       x-required-roles:
@@ -610,7 +716,7 @@ paths:
         - User Management
       summary: Lift a non-admin user's suspension
       description: |
-        Sets `UserStatus` back to `active`. Specialist verification is unchanged.
+        Sets `UserStatus` back to `active` and emails the user. Specialist verification is unchanged.
 
         `409` for admin targets (use `unsuspendAdmin`) and deleted accounts.
       x-required-roles:
@@ -638,6 +744,52 @@ paths:
                 status: 409
                 code: INVALID_TARGET
                 message: Target account cannot be unsuspended through this endpoint
+  "/admin/users/{userId}/permanent-delete":
+    post:
+      operationId: permanentlyDeleteUser
+      tags:
+        - User Management
+      summary: Permanently delete a non-admin user
+      description: |
+        Erases the account and all its data immediately, whatever its status, and emails the user. Cannot be undone. For suspended users and legal erasure requests. The admin and `deletion_reason` are recorded in the audit log.
+
+        `409` for admin targets and syndicate owners; hand over ownership first with `changeSyndicateOwner`.
+      x-required-roles:
+        - admin
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminPermanentDeleteRequest"
+      responses:
+        "204":
+          description: Account erased
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: The target is an admin or a syndicate owner
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                admin:
+                  value:
+                    status: 409
+                    code: INVALID_TARGET
+                    message: Target account cannot be deleted through this endpoint
+                syndicateOwner:
+                  value:
+                    status: 409
+                    code: OWNER_CANNOT_BE_REMOVED
+                    message: The syndicate owner cannot be removed
+        "422":
+          $ref: "#/components/responses/ValidationError"
   # ---------------------------------------------------------------------
   # Specialties & Conditions
   # ---------------------------------------------------------------------
@@ -1489,7 +1641,7 @@ paths:
       tags:
         - Verification
       summary: Get a specialist for staff review
-      description: Bypasses the discovery gate, so pending, rejected and suspended profiles are included.
+      description: Bypasses the discovery gate, so pending, rejected, suspended and hidden profiles are included.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate_as_specialist"
@@ -1571,7 +1723,7 @@ paths:
         - Verification
       summary: Suspend a specialist
       description: |
-        Same effect as `suspendUser`, scoped to syndicate staff for their own specialists. Verification status is unchanged. `409` if the account is deleted.
+        Same effect as `suspendUser`, email included, scoped to syndicate staff for their own specialists. Verification status is unchanged. `409` if the account is deleted.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate_as_specialist"
@@ -1597,7 +1749,7 @@ paths:
         - Verification
       summary: Lift a specialist's suspension
       description: |
-        Same effect as `unsuspendUser`, scoped to syndicate staff for their own specialists. Verification status is unchanged. `409` if the account is deleted.
+        Same effect as `unsuspendUser`, email included, scoped to syndicate staff for their own specialists. Verification status is unchanged. `409` if the account is deleted.
       x-required-roles:
         - admin
         - "syndicate_staff:same_syndicate_as_specialist"
@@ -1715,6 +1867,38 @@ paths:
                     message: The member number cannot be changed after verification
         "422":
           $ref: "#/components/responses/ValidationError"
+  /specialists/me/hide:
+    post:
+      operationId: hideMyProfile
+      tags:
+        - Specialists
+      summary: Hide the profile from discovery
+      description: Removes the profile from search; its public URL returns `404`. Login and editing are unaffected. No effect if already hidden.
+      responses:
+        "200":
+          description: Profile hidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SpecialistResponse"
+        "403":
+          $ref: "#/components/responses/OnboardingRequired"
+  /specialists/me/unhide:
+    post:
+      operationId: unhideMyProfile
+      tags:
+        - Specialists
+      summary: Show the profile in discovery again
+      description: Reverses `hideMyProfile`; the other discovery rules still apply. No effect if not hidden.
+      responses:
+        "200":
+          description: Profile no longer hidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SpecialistResponse"
+        "403":
+          $ref: "#/components/responses/OnboardingRequired"
   # ---------------------------------------------------------------------
   # Specialist Profile Content
   # ---------------------------------------------------------------------
@@ -2577,6 +2761,11 @@ components:
       in: cookie
       name: access_token
       description: Short-lived setup token set by `verifySignupOtp`. Accepted only by `setInitialPassword`.
+    restoreCookie:
+      type: apiKey
+      in: cookie
+      name: restore_token
+      description: Short-lived restore token set by `login` for a deleted account. Accepted only by `getPendingDeletion` and `restoreAccount`.
   headers:
     SetAuthCookies:
       description: |
@@ -2591,6 +2780,11 @@ components:
       schema:
         type: string
         example: access_token=eyJ...; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=<seconds>
+    SetRestoreCookie:
+      description: Only with `ACCOUNT_PENDING_DELETION`. Sets `restore_token` (`HttpOnly; Secure; SameSite=Strict`), scoped to `/auth/restore`. It is not a session and has no `refresh_token`.
+      schema:
+        type: string
+        example: restore_token=eyJ...; HttpOnly; Secure; SameSite=Strict; Path=/v1/auth/restore; Max-Age=<seconds>
     ClearAuthCookies:
       description: Expires `access_token` and `refresh_token` with the same attributes they were set with.
       schema:
@@ -2752,8 +2946,8 @@ components:
         Account login status.
         - `pending`: signed up or invited, not yet activated.
         - `active`: can log in.
-        - `suspended`: blocked by moderation; never purged.
-        - `deleted`: blocked; purged after a retention period.
+        - `suspended`: blocked by moderation; never purged automatically.
+        - `deleted`: deleted by its owner; restorable at login until its purge date, then erased.
       enum:
         - pending
         - active
@@ -2763,7 +2957,7 @@ components:
       type: string
       description: |
         Verification status of a specialist profile, independent of `UserStatus`. Suspend and unsuspend change only `UserStatus`; verify and reject change only this field.
-        Login requires `UserStatus = active`. Discovery requires `UserStatus = active` and verification `active`.
+        Login requires `UserStatus = active`. Discovery requires `UserStatus = active`, verification `active`, and a profile that is not hidden.
         Verify and reject decisions are only possible while the account is active; a suspended or deleted account keeps its earlier decision.
       enum:
         - pending
@@ -3154,9 +3348,12 @@ components:
           $ref: "#/components/schemas/SpecialistVerificationStatus"
         user_status:
           $ref: "#/components/schemas/UserStatus"
+        is_hidden:
+          type: boolean
+          description: True when the specialist hid the profile from discovery.
         is_discoverable:
           type: boolean
-          description: True when the profile is visible in public discovery (verification active, account active, not deleted).
+          description: True when the profile is visible in public discovery (verification active, account active, not hidden).
         pending_credentials_count:
           type: integer
           description: Credentials waiting for review. 0 for suspended or deleted accounts.
@@ -3315,6 +3512,9 @@ components:
           description: Why the specialist was rejected. `null` unless `verification_status` is `rejected`.
         user_status:
           $ref: "#/components/schemas/UserStatus"
+        is_hidden:
+          type: boolean
+          description: True when the specialist hid the profile from discovery.
         session_price_min:
           type: number
           nullable: true
@@ -3336,8 +3536,47 @@ components:
           type: string
           format: date-time
         purge_scheduled_for:
+          $ref: "#/components/schemas/PurgeScheduledFor"
+    PendingDeletionResponse:
+      type: object
+      required:
+        - purge_scheduled_for
+      properties:
+        purge_scheduled_for:
+          $ref: "#/components/schemas/PurgeScheduledFor"
+    PurgeScheduledFor:
+      type: string
+      format: date-time
+      description: When the account stops being restorable. A daily job then erases its data, so removal can take up to one more day.
+    DeletionConfirmation:
+      type: string
+      description: Must be exactly `DELETE`.
+      enum:
+        - DELETE
+    PermanentDeleteRequest:
+      type: object
+      required:
+        - password
+        - confirmation
+      properties:
+        password:
           type: string
-          format: date-time
+          format: password
+        confirmation:
+          $ref: "#/components/schemas/DeletionConfirmation"
+    AdminPermanentDeleteRequest:
+      type: object
+      required:
+        - confirmation
+        - deletion_reason
+      properties:
+        confirmation:
+          $ref: "#/components/schemas/DeletionConfirmation"
+        deletion_reason:
+          type: string
+          description: Recorded in the audit log.
+          minLength: 1
+          maxLength: 1000
     SpecialistProfileResponse:
       type: object
       properties:
@@ -4261,7 +4500,7 @@ components:
                 code: INVALID_TOKEN
                 message: Invalid or expired access token
     InvalidCredentials:
-      description: Wrong password, unknown identifier, or an account with no password
+      description: Wrong password, unknown identifier, an account with no password, or a deleted account past its purge date
       content:
         application/json:
           schema:
@@ -4280,6 +4519,16 @@ components:
             status: 401
             code: INVALID_TOKEN
             message: Invalid or expired refresh token
+    InvalidRestoreToken:
+      description: The restore cookie is missing, invalid, expired, or already used
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            status: 401
+            code: INVALID_TOKEN
+            message: Invalid or expired restore token
     InvalidOrExpiredToken:
       description: The token or code is invalid, expired, or already used
       content:
