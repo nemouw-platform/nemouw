@@ -56,6 +56,7 @@ The full walk-through (env values, API docs, activating the created user, troubl
 | [Error handling](docs/backend/errors/README.md)                        | Error response format, status codes, rate limiting                                              |
 | [Specialist discovery](docs/backend/specialist/Discovery.md)           | Public search, filters, sorting and specialist profiles                                         |
 | [Specialist verification](docs/backend/specialist/Verification.md)     | Reviewer permissions, specialist verification and suspension, credential approval and rejection |
+| [Testing](docs/backend/testing/README.md)                              | Unit and integration tests, when they run in CI, adding a test                                 |
 | [Package-by-feature architecture](docs/backend/architecture/README.md) | Package layout, module boundaries, conventions                                                  |
 | [Frontend](frontend/README.md)                                         | Next.js apps and shared packages                                                                |
 

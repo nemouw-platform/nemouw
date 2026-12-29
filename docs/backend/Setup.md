@@ -97,7 +97,7 @@ docker compose run --rm backend mvn test
 
 This runs all unit tests. None of them needs the database.
 
-The integration tests run only in CI, on pull requests that change the backend and before a deploy from `main`.
+The integration tests run only in CI, see [Testing](testing/README.md).
 
 Run one test class:
 
