@@ -37,10 +37,19 @@ public final class Validator {
     }
 
     /**
-     * Fails when the trimmed value is longer than {@code max} characters (code points). Null or blank is ignored.
+     * For free text that is stored or searched. Fails when the trimmed value is longer than {@code max} characters
+     * (code points) or contains a null character. Null or blank is ignored.
      */
     public Validator maxLength(String field, String v, int max) {
         if (!TextNormalizer.isBlank(v) && tooLong(v, max)) errors.add(FieldErrors.tooLong(field, max));
+        return noNullCharacter(field, v);
+    }
+
+    /** PostgreSQL text cannot hold U+0000. Null characters at the ends are ignored: trimming removes them. */
+    public Validator noNullCharacter(String field, String v) {
+        if (v != null && TextNormalizer.strip(v).indexOf('\0') >= 0) {
+            errors.add(FieldErrors.invalidFormat(field, "must not contain null characters"));
+        }
         return this;
     }
 

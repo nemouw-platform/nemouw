@@ -14,6 +14,7 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 
+import static com.nemouw.support.Fixtures.USER_ID;
 import static com.nemouw.support.Fixtures.assertApiError;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
@@ -26,12 +27,12 @@ class SpecialistManagementServiceTest {
     private final SpecialistManagementService service = new SpecialistManagementService(repository, syndicates);
 
     private static ManagedSpecialistRow row() {
-        return new ManagedSpecialistRow(UUID.randomUUID(), "dr.jane", "Jane", "Doe", SYNDICATE, "M-1",
-                UUID.randomUUID(), "pending", "active", false, 2, OffsetDateTime.parse("2026-01-01T00:00:00Z"));
+        return new ManagedSpecialistRow(USER_ID, "dr.jane", "Jane", "Doe", SYNDICATE, "M-1",
+                USER_ID, "pending", "active", false, 2, OffsetDateTime.parse("2026-01-01T00:00:00Z"));
     }
 
     @Test
-    void answersNotFoundForAnUnknownSyndicateWithoutSearching() {
+    void shouldAnswerNotFoundForUnknownSyndicate() {
         when(syndicates.exists(SYNDICATE)).thenReturn(false);
 
         assertApiError(() -> service.listForSyndicate(SYNDICATE, new LinkedMultiValueMap<>()), ErrorCode.NOT_FOUND);
@@ -39,7 +40,7 @@ class SpecialistManagementServiceTest {
     }
 
     @Test
-    void restrictsASyndicateListToThatSyndicate() {
+    void shouldRestrictListToSyndicate() {
         when(syndicates.exists(SYNDICATE)).thenReturn(true);
 
         service.listForSyndicate(SYNDICATE, new LinkedMultiValueMap<>());
@@ -48,7 +49,7 @@ class SpecialistManagementServiceTest {
     }
 
     @Test
-    void buildsAPageWithTheTotalAndTheRequestedPaging() {
+    void shouldBuildPageWithTotalAndPaging() {
         var params = new LinkedMultiValueMap<String, String>();
         params.add("page", "2");
         params.add("page_size", "5");

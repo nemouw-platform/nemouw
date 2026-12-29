@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
+import static com.nemouw.support.Fixtures.OTHER_USER_ID;
 import static com.nemouw.support.Fixtures.USER_ID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
@@ -27,25 +28,25 @@ class SyndicateAccessTest {
     }
 
     @Test
-    void asksWhetherTheJwtSubjectIsStaffOfTheSyndicate() {
+    void shouldAllowStaffOfTheSyndicate() {
         when(membership.isStaff(SYNDICATE_ID, USER_ID)).thenReturn(true);
 
         assertThat(access.isStaffOf(SYNDICATE_ID, jwtOf(USER_ID))).isTrue();
-        assertThat(access.isStaffOf(SYNDICATE_ID, jwtOf(UUID.randomUUID()))).isFalse();
+        assertThat(access.isStaffOf(SYNDICATE_ID, jwtOf(OTHER_USER_ID))).isFalse();
         verify(membership).isStaff(SYNDICATE_ID, USER_ID);
     }
 
     @Test
-    void asksWhetherTheJwtSubjectIsTheOwnerOfTheSyndicate() {
+    void shouldAllowOwnerOfTheSyndicate() {
         when(membership.isOwner(SYNDICATE_ID, USER_ID)).thenReturn(true);
 
         assertThat(access.isOwnerOf(SYNDICATE_ID, jwtOf(USER_ID))).isTrue();
-        assertThat(access.isOwnerOf(SYNDICATE_ID, jwtOf(UUID.randomUUID()))).isFalse();
+        assertThat(access.isOwnerOf(SYNDICATE_ID, jwtOf(OTHER_USER_ID))).isFalse();
         verify(membership).isOwner(SYNDICATE_ID, USER_ID);
     }
 
     @Test
-    void deniesANonJwtPrincipalWithoutAnyQuery() {
+    void shouldDenyNonJwtPrincipal() {
         Authentication notAJwt = new UsernamePasswordAuthenticationToken("user", "password");
 
         assertThat(access.isStaffOf(SYNDICATE_ID, notAJwt)).isFalse();
@@ -54,7 +55,7 @@ class SyndicateAccessTest {
     }
 
     @Test
-    void staysInStepWithTheSpelExpressionsOfTheAccessAnnotations() throws NoSuchMethodException {
+    void shouldMatchSpelExpressionsOfAccessAnnotations() throws NoSuchMethodException {
         assertThat(AdminOrSyndicateOwner.class.getAnnotation(PreAuthorize.class).value())
                 .contains("@syndicateAccess.isOwnerOf(#syndicateId, authentication)");
         assertThat(AdminOrSyndicateStaff.class.getAnnotation(PreAuthorize.class).value())

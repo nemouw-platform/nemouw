@@ -39,7 +39,7 @@ class CaffeineRateLimiterTest {
     }
 
     @Test
-    void allowsRequestsUpToTheBudgetThenRejects() {
+    void shouldAllowRequestsUpToTheBudgetThenRejects() {
         CaffeineRateLimiter limiter = limiterWithLoginBudget(3);
 
         List<Boolean> results = List.of(
@@ -50,7 +50,7 @@ class CaffeineRateLimiterTest {
     }
 
     @Test
-    void rejectionCarriesARetryAfterWithinThePeriod() {
+    void shouldGiveRetryAfterWithinThePeriod() {
         CaffeineRateLimiter limiter = limiterWithLoginBudget(1);
         limiter.tryAcquire(LOGIN, CLIENT_A);
 
@@ -60,7 +60,7 @@ class CaffeineRateLimiterTest {
     }
 
     @Test
-    void givesEachPolicyItsOwnBudget() {
+    void shouldGiveEachPolicyItsOwnBudget() {
         CaffeineRateLimiter limiter = limiterWithLoginBudget(1);
         limiter.tryAcquire(LOGIN, CLIENT_A);
 
@@ -68,7 +68,7 @@ class CaffeineRateLimiterTest {
     }
 
     @Test
-    void givesEachClientItsOwnBudget() {
+    void shouldGiveEachClientItsOwnBudget() {
         CaffeineRateLimiter limiter = limiterWithLoginBudget(1);
         limiter.tryAcquire(LOGIN, CLIENT_A);
 
@@ -76,7 +76,7 @@ class CaffeineRateLimiterTest {
     }
 
     @Test
-    void keepsTheBudgetSpentUntilThePeriodHasPassed() {
+    void shouldKeepBudgetSpentUntilPeriodHasPassed() {
         CaffeineRateLimiter limiter = limiterWithLoginBudget(1);
         limiter.tryAcquire(LOGIN, CLIENT_A);
         clock.advance(Duration.ofSeconds(59));
@@ -85,7 +85,7 @@ class CaffeineRateLimiterTest {
     }
 
     @Test
-    void restoresTheBudgetAfterThePeriod() {
+    void shouldRestoreBudgetAfterPeriod() {
         CaffeineRateLimiter limiter = limiterWithLoginBudget(1);
         limiter.tryAcquire(LOGIN, CLIENT_A);
         clock.advance(Duration.ofMinutes(1));
@@ -94,7 +94,7 @@ class CaffeineRateLimiterTest {
     }
 
     @Test
-    void letsExactlyTheBudgetThroughWhen200RequestsArriveTogetherFromEightThreads() throws InterruptedException {
+    void shouldNotExceedBudgetUnderConcurrentRequests() throws InterruptedException {
         CaffeineRateLimiter limiter = limiterWithLoginBudget(50);
         ExecutorService pool = Executors.newFixedThreadPool(8);
         List<Callable<Decision>> requests = Collections.nCopies(200, () -> limiter.tryAcquire(LOGIN, CLIENT_A));

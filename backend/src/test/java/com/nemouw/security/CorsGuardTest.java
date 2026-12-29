@@ -20,7 +20,7 @@ class CorsGuardTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"staging", "production", "PRODUCTION", "prod", ""})
-    void rejectsLocalhostOriginsOutsideLocalEnvironments(String environment) {
+    void shouldRejectLocalhostOriginsOutsideLocalEnvironments(String environment) {
         assertThatThrownBy(() -> new CorsGuard(withCors(true, "https://app.nemouw.com"), environment))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("allow-localhost-origins");
@@ -28,26 +28,26 @@ class CorsGuardTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"local", "dev", "DEV"})
-    void allowsLocalhostAndPlainHttpInLocalEnvironments(String environment) {
+    void shouldAllowLocalhostAndPlainHttpInLocalEnvironments(String environment) {
         assertThatCode(() -> new CorsGuard(withCors(true, "http://localhost:3000"), environment))
                 .doesNotThrowAnyException();
     }
 
     @Test
-    void rejectsAPlainHttpOriginInProduction() {
+    void shouldRejectPlainHttpOriginInProduction() {
         assertThatThrownBy(() -> new CorsGuard(withCors(false, "http://app.nemouw.com"), "production"))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("http://app.nemouw.com");
     }
 
     @Test
-    void rejectsAWildcardOriginInProduction() {
+    void shouldRejectWildcardOriginInProduction() {
         assertThatThrownBy(() -> new CorsGuard(withCors(false, "https://*.nemouw.com"), "production"))
                 .isInstanceOf(IllegalStateException.class);
     }
 
     @Test
-    void acceptsHttpsOriginsInProduction() {
+    void shouldAcceptHttpsOriginsInProduction() {
         assertThatCode(() -> new CorsGuard(
                 withCors(false, "https://nemouw.com", "https://admin.nemouw.com"), "production"))
                 .doesNotThrowAnyException();

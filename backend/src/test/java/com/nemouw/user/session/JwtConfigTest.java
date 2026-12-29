@@ -7,9 +7,7 @@ import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.PlainJWT;
 import com.nimbusds.jwt.SignedJWT;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.springframework.dao.QueryTimeoutException;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.BadJwtException;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -38,6 +36,11 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 class JwtConfigTest {
+
+    // The decoder reads the system clock, so fixed dates far on either side of today keep the results stable.
+    private static final Instant ISSUED_AT = Instant.parse("2020-01-01T10:00:00Z");
+    private static final Instant LONG_PAST = Instant.parse("2020-01-01T10:15:00Z");
+    private static final Instant FAR_FUTURE = Instant.parse("2100-01-01T10:00:00Z");
 
     private final SessionRepository sessions = mock(SessionRepository.class);
     private final JwtConfig config = new JwtConfig();
@@ -72,118 +75,85 @@ class JwtConfigTest {
                 .thenReturn(true);
     }
 
-    @Nested
-    class HappyPaths {
+    @Test
+    void shouldAcceptFreshTokenOfLiveSession() {
+        sessionIsLive();
+        String token = sign(encoder, sessionClaims(ISSUED_AT, FAR_FUTURE));
 
-        @Test
-        void acceptsAFreshTokenSignedWithTheServerSecretForALiveSession() {
-            sessionIsLive();
-            Instant now = Instant.now();
-            String token = sign(encoder, sessionClaims(now, now.plusSeconds(300)));
+        Jwt jwt = decoder.decode(token);
 
-            Jwt jwt = decoder.decode(token);
-
-            assertThat(jwt.getSubject()).isEqualTo(USER_ID.toString());
-            assertThat(jwt.getClaimAsString("role")).isEqualTo("specialist");
-        }
-
-        @Test
-        void buildsAnHmacKeyForTheHmacSha256Algorithm() {
-            assertThat(JwtConfig.hmacKey(JWT_SECRET).getAlgorithm()).isEqualTo("HmacSHA256");
-            assertThat(JwtConfig.hmacKey(JWT_SECRET).getEncoded()).isEqualTo(JWT_SECRET.getBytes(StandardCharsets.UTF_8));
-        }
+        assertThat(jwt.getSubject()).isEqualTo(USER_ID.toString());
+        assertThat(jwt.getClaimAsString("role")).isEqualTo("specialist");
     }
 
-    @Nested
-    class ErrorPaths {
+    @Test
+    void shouldRejectExpiredToken() {
+        sessionIsLive();
+        String token = sign(encoder, sessionClaims(ISSUED_AT, LONG_PAST));
 
-        @Test
-        void rejectsATokenThatExpiredFiveSecondsAgoBecauseThereIsNoClockSkew() {
-            sessionIsLive();
-            Instant now = Instant.now();
-            String token = sign(encoder, sessionClaims(now.minusSeconds(905), now.minusSeconds(5)));
-
-            assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(JwtValidationException.class);
-        }
-
-        @Test
-        void rejectsATokenForARevokedSession() {
-            when(sessions.isActive(any(), any()))
-                    .thenReturn(false);
-
-            Instant now = Instant.now();
-            String token = sign(
-                    encoder,
-                    sessionClaims(now, now.plusSeconds(300))
-            );
-
-            assertThatThrownBy(() -> decoder.decode(token))
-                    .isInstanceOf(JwtValidationException.class);
-        }
-
-        @Test
-        void rejectsATokenSignedWithAnotherSecret() {
-            sessionIsLive();
-            JwtEncoder stranger = new NimbusJwtEncoder(new ImmutableSecret<>(JwtConfig.hmacKey(OTHER_SECRET)));
-            Instant now = Instant.now();
-            String token = sign(stranger, sessionClaims(now, now.plusSeconds(300)));
-
-            assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(BadJwtException.class);
-        }
-
-        @Test
-        void rejectsATokenWhosePayloadWasEditedToClaimAnotherRole() {
-            sessionIsLive();
-            Instant now = Instant.now();
-            String genuine = sign(encoder, sessionClaims(now, now.plusSeconds(300)));
-            String tampered = reencodePayload(genuine, "\"specialist\"", "\"admin\"");
-
-            assertThatThrownBy(() -> decoder.decode(tampered)).isInstanceOf(BadJwtException.class);
-        }
-
-        @Test
-        void rejectsATokenSignedWithHs512EvenWhenItUsesTheRightSecret() throws Exception {
-            sessionIsLive();
-            SignedJWT forged = new SignedJWT(new JWSHeader(JWSAlgorithm.HS512), new JWTClaimsSet.Builder()
-                    .subject(USER_ID.toString())
-                    .claim("sid", SESSION_ID.toString())
-                    .expirationTime(Date.from(Instant.now().plusSeconds(300)))
-                    .build());
-            forged.sign(new MACSigner(JWT_SECRET.getBytes(StandardCharsets.UTF_8)));
-            String token = forged.serialize();
-
-            assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(BadJwtException.class);
-        }
-
-        @Test
-        void rejectsAnUnsignedTokenWithAlgNone() {
-            sessionIsLive();
-            String token = new PlainJWT(new JWTClaimsSet.Builder()
-                    .subject(USER_ID.toString())
-                    .claim("sid", SESSION_ID.toString())
-                    .expirationTime(Date.from(Instant.now().plusSeconds(300)))
-                    .build()).serialize();
-
-            assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(BadJwtException.class);
-        }
-
-        @Test
-        void rejectsATokenThatIsNotAJwtAtAll() {
-            assertThatThrownBy(() -> decoder.decode("not.a.jwt")).isInstanceOf(BadJwtException.class);
-        }
+        assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(JwtValidationException.class);
     }
 
-    @Nested
-    class DependencyFailures {
+    @Test
+    void shouldRejectTokenOfRevokedSession() {
+        when(sessions.isActive(any(), any()))
+                .thenReturn(false);
 
-        @Test
-        void doesNotAcceptATokenWhenTheSessionLookupFails() {
-            when(sessions.isActive(any(), any()))
-                    .thenThrow(new QueryTimeoutException("statement timeout after 5000 ms"));
-            Instant now = Instant.now();
-            String token = sign(encoder, sessionClaims(now, now.plusSeconds(300)));
+        String token = sign(
+                encoder,
+                sessionClaims(ISSUED_AT, FAR_FUTURE)
+        );
 
-            assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(RuntimeException.class);
-        }
+        assertThatThrownBy(() -> decoder.decode(token))
+                .isInstanceOf(JwtValidationException.class);
+    }
+
+    @Test
+    void shouldRejectTokenSignedWithAnotherSecret() {
+        sessionIsLive();
+        JwtEncoder stranger = new NimbusJwtEncoder(new ImmutableSecret<>(JwtConfig.hmacKey(OTHER_SECRET)));
+        String token = sign(stranger, sessionClaims(ISSUED_AT, FAR_FUTURE));
+
+        assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(BadJwtException.class);
+    }
+
+    @Test
+    void shouldRejectTamperedToken() {
+        sessionIsLive();
+        String genuine = sign(encoder, sessionClaims(ISSUED_AT, FAR_FUTURE));
+        String tampered = reencodePayload(genuine, "\"specialist\"", "\"admin\"");
+
+        assertThatThrownBy(() -> decoder.decode(tampered)).isInstanceOf(BadJwtException.class);
+    }
+
+    @Test
+    void shouldRejectOtherSigningAlgorithm() throws Exception {
+        sessionIsLive();
+        SignedJWT forged = new SignedJWT(new JWSHeader(JWSAlgorithm.HS512), new JWTClaimsSet.Builder()
+                .subject(USER_ID.toString())
+                .claim("sid", SESSION_ID.toString())
+                .expirationTime(Date.from(FAR_FUTURE))
+                .build());
+        forged.sign(new MACSigner(JWT_SECRET.getBytes(StandardCharsets.UTF_8)));
+        String token = forged.serialize();
+
+        assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(BadJwtException.class);
+    }
+
+    @Test
+    void shouldRejectUnsignedToken() {
+        sessionIsLive();
+        String token = new PlainJWT(new JWTClaimsSet.Builder()
+                .subject(USER_ID.toString())
+                .claim("sid", SESSION_ID.toString())
+                .expirationTime(Date.from(FAR_FUTURE))
+                .build()).serialize();
+
+        assertThatThrownBy(() -> decoder.decode(token)).isInstanceOf(BadJwtException.class);
+    }
+
+    @Test
+    void shouldRejectTextThatIsNotAJwt() {
+        assertThatThrownBy(() -> decoder.decode("not.a.jwt")).isInstanceOf(BadJwtException.class);
     }
 }

@@ -1,11 +1,16 @@
 package com.nemouw.common.exception;
 
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.access.AccessDeniedException;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import com.nemouw.common.web.TraceIdFilter;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.StringHttpMessageConverter;
@@ -25,6 +30,8 @@ import tools.jackson.databind.json.JsonMapper;
 import java.util.List;
 import java.util.UUID;
 
+import static com.nemouw.support.Fixtures.USER_ID;
+import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.containsString;
@@ -74,6 +81,11 @@ class GlobalExceptionHandlerWebTest {
             throw Errors.tooManyRequests(30);
         }
 
+        @GetMapping("/oversized")
+        void oversized() {
+            throw new MaxUploadSizeExceededException(1024);
+        }
+
         @GetMapping("/boom")
         void boom() {
             throw new IllegalStateException("jdbc:postgresql://db password=secret");
@@ -96,146 +108,110 @@ class GlobalExceptionHandlerWebTest {
         return mvc.perform(post("/probe/items").contentType(MediaType.APPLICATION_JSON).content(json));
     }
 
-    @Nested
-    class HappyPaths {
-
-        @Test
-        void leavesASuccessfulRequestAlone() throws Exception {
-            postItem("{\"display_name\":\"Dr\",\"code\":\"ab\"}")
-                    .andExpect(status().isOk())
-                    .andExpect(content().string("ok"));
-        }
+    @Test
+    void shouldAnswerApiErrorWithStatusAndCode() throws Exception {
+        mvc.perform(get("/probe/forbidden"))
+                .andExpect(status().isForbidden())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.status").value(403))
+                .andExpect(jsonPath("$.code").value("FORBIDDEN"));
     }
 
-    @Nested
-    class OwnExceptions {
-
-        @Test
-        void answersAnApiExceptionWithItsStatusAndCode() throws Exception {
-            mvc.perform(get("/probe/forbidden"))
-                    .andExpect(status().isForbidden())
-                    .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-                    .andExpect(jsonPath("$.status").value(403))
-                    .andExpect(jsonPath("$.code").value("FORBIDDEN"));
-        }
-
-        @Test
-        void answersAValidationExceptionWithItsFieldErrors() throws Exception {
-            mvc.perform(get("/probe/invalid"))
-                    .andExpect(status().isUnprocessableContent())
-                    .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
-                    .andExpect(jsonPath("$.errors[0].field").value("email"))
-                    .andExpect(jsonPath("$.errors[0].code").value("REQUIRED"));
-        }
-
-        @Test
-        void passesTheRetryAfterHeaderThrough() throws Exception {
-            mvc.perform(get("/probe/limited"))
-                    .andExpect(status().isTooManyRequests())
-                    .andExpect(header().string("Retry-After", "30"));
-        }
+    @Test
+    void shouldListFieldErrors() throws Exception {
+        mvc.perform(get("/probe/invalid"))
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
+                .andExpect(jsonPath("$.errors[0].field").value("email"))
+                .andExpect(jsonPath("$.errors[0].code").value("REQUIRED"));
     }
 
-    @Nested
-    class RequestBodyErrors {
-
-        @Test
-        void saysTheBodyIsRequiredWhenItIsEmpty() throws Exception {
-            mvc.perform(post("/probe/items").contentType(MediaType.APPLICATION_JSON))
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.code").value("MALFORMED_JSON"))
-                    .andExpect(jsonPath("$.message").value("Request body is required"));
-        }
-
-        @Test
-        void saysTheBodyIsNotValidJsonForBrokenJson() throws Exception {
-            postItem("{\"display_name\": ")
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.code").value("MALFORMED_JSON"))
-                    .andExpect(jsonPath("$.message").value("Request body is not valid JSON"));
-        }
-
-        @Test
-        void alsoSaysNotValidJsonForValidJsonWithAWrongTypedField() throws Exception {
-            postItem("{\"display_name\": {\"a\": 1}}")
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.code").value("MALFORMED_JSON"))
-                    .andExpect(jsonPath("$.message").value("Request body is not valid JSON"));
-        }
-
-        @Test
-        void reportsEveryFailedConstraintWithSnakeCaseFieldNames() throws Exception {
-            postItem("{\"display_name\":\"  \",\"code\":\"toolong\"}")
-                    .andExpect(status().isUnprocessableContent())
-                    .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
-                    .andExpect(jsonPath("$.errors[*].field", containsInAnyOrder("display_name", "code")))
-                    .andExpect(jsonPath("$.errors[?(@.field == 'display_name')].code", contains("REQUIRED")))
-                    .andExpect(jsonPath("$.errors[?(@.field == 'code')].code", contains("INVALID_FORMAT")));
-        }
-
-        @Test
-        void namesThePathVariableThatCouldNotBeConverted() throws Exception {
-            mvc.perform(get("/probe/items/not-a-uuid"))
-                    .andExpect(status().isBadRequest())
-                    .andExpect(jsonPath("$.code").value("BAD_REQUEST"))
-                    .andExpect(jsonPath("$.message").value("Invalid value for 'id'"));
-        }
+    @Test
+    void shouldSendRetryAfterHeader() throws Exception {
+        mvc.perform(get("/probe/limited"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().string("Retry-After", "30"));
     }
 
-    @Nested
-    class FrameworkErrors {
-
-        @Test
-        void answersAWrongMethodWith405KeepsTheAllowHeaderAndSendsJson() throws Exception {
-            mvc.perform(post("/probe/items/" + UUID.randomUUID()))
-                    .andExpect(status().isMethodNotAllowed())
-                    .andExpect(header().string("Allow", containsString("GET")))
-                    .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-                    .andExpect(jsonPath("$.code").value("METHOD_NOT_ALLOWED"));
-        }
-
-        @Test
-        void answersAnUnsupportedContentTypeWith415AndSendsJson() throws Exception {
-            mvc.perform(post("/probe/items").contentType(MediaType.TEXT_PLAIN).content("x"))
-                    .andExpect(status().isUnsupportedMediaType())
-                    .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-                    .andExpect(jsonPath("$.code").value("UNSUPPORTED_MEDIA_TYPE"));
-        }
+    @Test
+    void shouldRejectEmptyBody() throws Exception {
+        mvc.perform(post("/probe/items").contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("MALFORMED_JSON"))
+                .andExpect(jsonPath("$.message").value("Request body is required"));
     }
 
-    @Nested
-    class UnexpectedErrors {
-
-        @Test
-        void answersWith500AndNeverShowsTheInternalMessage() throws Exception {
-            mvc.perform(get("/probe/boom"))
-                    .andExpect(status().isInternalServerError())
-                    .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-                    .andExpect(jsonPath("$.code").value("INTERNAL_ERROR"))
-                    .andExpect(jsonPath("$.message").value("Something went wrong"))
-                    .andExpect(content().string(not(containsString("secret"))));
-        }
+    @Test
+    void shouldRejectBrokenJson() throws Exception {
+        postItem("{\"display_name\": ")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("MALFORMED_JSON"))
+                .andExpect(jsonPath("$.message").value("Request body is not valid JSON"));
     }
 
-    @Nested
-    class TraceId {
+    @Test
+    void shouldReportFailedConstraintsInSnakeCase() throws Exception {
+        postItem("{\"display_name\":\"  \",\"code\":\"toolong\"}")
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
+                .andExpect(jsonPath("$.errors[*].field", containsInAnyOrder("display_name", "code")))
+                .andExpect(jsonPath("$.errors[?(@.field == 'display_name')].code", contains("REQUIRED")))
+                .andExpect(jsonPath("$.errors[?(@.field == 'code')].code", contains("INVALID_FORMAT")));
+    }
 
-        @Test
-        void putsTheTraceIdHeaderOfTheResponseInTheBodyOfAnError() throws Exception {
-            ResultActions result = mvc.perform(get("/probe/boom"));
-            String header = result.andReturn().getResponse().getHeader(TraceIdFilter.HEADER);
+    @Test
+    void shouldNameInvalidPathVariable() throws Exception {
+        mvc.perform(get("/probe/items/not-a-uuid"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.message").value("Invalid value for 'id'"));
+    }
 
-            assertThat(header).isNotBlank();
-            result.andExpect(jsonPath("$.trace_id").value(header));
-        }
+    @Test
+    void shouldAnswer405WithAllowHeader() throws Exception {
+        mvc.perform(post("/probe/items/" + USER_ID))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(header().string("Allow", containsString("GET")))
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.code").value("METHOD_NOT_ALLOWED"));
+    }
 
-        @Test
-        void doesTheSameForAFrameworkError() throws Exception {
-            ResultActions result = mvc.perform(post("/probe/items/" + UUID.randomUUID()));
-            String header = result.andReturn().getResponse().getHeader(TraceIdFilter.HEADER);
+    @Test
+    void shouldHideInternalErrorMessage() throws Exception {
+        mvc.perform(get("/probe/boom"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.code").value("INTERNAL_ERROR"))
+                .andExpect(jsonPath("$.message").value("Something went wrong"))
+                .andExpect(content().string(not(containsString("secret"))));
+    }
 
-            assertThat(header).isNotBlank();
-            result.andExpect(jsonPath("$.trace_id").value(header));
-        }
+    @Test
+    void shouldIncludeTraceId() throws Exception {
+        ResultActions result = mvc.perform(get("/probe/boom"));
+        String header = result.andReturn().getResponse().getHeader(TraceIdFilter.HEADER);
+
+        assertThat(header).isNotBlank();
+        result.andExpect(jsonPath("$.trace_id").value(header));
+    }
+
+    @Test
+    void shouldAnswer413ForOversizedUpload() throws Exception {
+        mvc.perform(get("/probe/oversized"))
+                .andExpect(status().isContentTooLarge())
+                .andExpect(jsonPath("$.code").value("FILE_TOO_LARGE"));
+    }
+
+    static Stream<Exception> securityExceptions() {
+        return Stream.of(new BadCredentialsException("bad"), new AccessDeniedException("denied"));
+    }
+
+    /** Spring Security answers these with 401 and 403. */
+    @ParameterizedTest
+    @MethodSource("securityExceptions")
+    void shouldLeaveSecurityExceptionsToSpringSecurity(Exception exception) {
+        Throwable thrown = catchThrowable(() -> new GlobalExceptionHandler().handleUnexpected(exception));
+
+        assertThat(thrown).isSameAs(exception);
     }
 }

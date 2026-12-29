@@ -33,8 +33,19 @@ class SpecialistReviewServiceTest {
     private final SpecialistReviewService service =
             new SpecialistReviewService(specialists, accounts, mock(PublicMediaUrls.class));
 
+    private static SpecialistRow row(SpecialistVerificationStatus status) {
+        return row(status, UserStatus.ACTIVE);
+    }
+
+    private static SpecialistRow row(SpecialistVerificationStatus status, UserStatus userStatus) {
+        OffsetDateTime now = NOW.atOffset(ZoneOffset.UTC);
+        return new SpecialistRow(SPECIALIST_ID, USER_ID, null, null, "M-1001", "dr.amira",
+                null, null, null, null, null, null, null, null, null, null,
+                status.code(), null, null, userStatus.code(), null, null, "USD", now, now);
+    }
+
     @Test
-    void verifiesAPendingSpecialist() {
+    void shouldVerifyPendingSpecialist() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING)));
         when(specialists.findById(SPECIALIST_ID)).thenReturn(Optional.of(row(ACTIVE)));
 
@@ -45,7 +56,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void refusesToVerifyWhenAnotherSpecialistHoldsTheMemberNumber() {
+    void shouldRefuseToVerifyTakenMemberNumber() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING)));
         doThrow(new DuplicateKeyException("uq_specialists_verified_member")).when(specialists)
                 .markVerified(SPECIALIST_ID, REVIEWER_ID);
@@ -54,7 +65,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void verifyingAnAlreadyVerifiedSpecialistChangesNothing() {
+    void shouldKeepVerifiedSpecialistUnchangedWhenVerifiedAgain() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(ACTIVE)));
 
         service.verify(SPECIALIST_ID, REVIEWER_ID);
@@ -63,14 +74,14 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void reportsAnUnknownSpecialistAsNotFound() {
+    void shouldAnswerNotFoundForUnknownSpecialist() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.empty());
 
         assertApiError(() -> service.verify(SPECIALIST_ID, REVIEWER_ID), ErrorCode.NOT_FOUND);
     }
 
     @Test
-    void rejectsWithTheTrimmedReason() {
+    void shouldRejectWithTrimmedReason() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING)));
         when(specialists.findById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING)));
 
@@ -80,7 +91,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void rejectionNeedsAReasonAndTouchesNothingWithoutOne() {
+    void shouldRequireRejectionReason() {
         assertThatThrownBy(() -> service.reject(SPECIALIST_ID, REVIEWER_ID, new SpecialistRejectionRequest("  ")))
                 .isInstanceOf(ValidationException.class);
 
@@ -88,7 +99,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void suspendingChangesTheAccountAndNotTheVerification() {
+    void shouldSuspendAccountWithoutChangingVerification() {
         when(specialists.findById(SPECIALIST_ID))
                 .thenReturn(Optional.of(row(PENDING, UserStatus.ACTIVE)))
                 .thenReturn(Optional.of(row(PENDING, UserStatus.SUSPENDED)));
@@ -103,7 +114,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void unsuspendingChangesTheAccountAndNotTheVerification() {
+    void shouldUnsuspendAccountWithoutChangingVerification() {
         when(specialists.findById(SPECIALIST_ID))
                 .thenReturn(Optional.of(row(ACTIVE, UserStatus.SUSPENDED)))
                 .thenReturn(Optional.of(row(ACTIVE, UserStatus.ACTIVE)));
@@ -118,7 +129,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void surfacesADeletedAccountWhenSuspending() {
+    void shouldRefuseToSuspendDeletedAccount() {
         when(specialists.findById(SPECIALIST_ID)).thenReturn(Optional.of(row(ACTIVE)));
         doThrow(Errors.accountDeleted()).when(accounts).suspend(USER_ID);
 
@@ -126,7 +137,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void verifyingASuspendedAccountIsRefusedAndTouchesNothing() {
+    void shouldRefuseToVerifySuspendedAccount() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING, UserStatus.SUSPENDED)));
 
         assertApiError(() -> service.verify(SPECIALIST_ID, REVIEWER_ID), ErrorCode.ACCOUNT_NOT_REVIEWABLE);
@@ -134,7 +145,7 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void rejectingADeletedAccountIsRefusedAndTouchesNothing() {
+    void shouldRefuseToRejectDeletedAccount() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(PENDING, UserStatus.DELETED)));
 
         assertApiError(() -> service.reject(SPECIALIST_ID, REVIEWER_ID, new SpecialistRejectionRequest("Licence not found")),
@@ -143,22 +154,11 @@ class SpecialistReviewServiceTest {
     }
 
     @Test
-    void keepsTheEarlierVerificationOfASuspendedSpecialistUntouched() {
+    void shouldKeepVerificationOfSuspendedSpecialist() {
         when(specialists.lockById(SPECIALIST_ID)).thenReturn(Optional.of(row(ACTIVE, UserStatus.SUSPENDED)));
 
         assertApiError(() -> service.verify(SPECIALIST_ID, REVIEWER_ID), ErrorCode.ACCOUNT_NOT_REVIEWABLE);
         verify(specialists, never()).markVerified(any(), any());
         verify(specialists, never()).markRejected(any(), any(), any());
-    }
-
-    private static SpecialistRow row(SpecialistVerificationStatus status) {
-        return row(status, UserStatus.ACTIVE);
-    }
-
-    private static SpecialistRow row(SpecialistVerificationStatus status, UserStatus userStatus) {
-        OffsetDateTime now = NOW.atOffset(ZoneOffset.UTC);
-        return new SpecialistRow(SPECIALIST_ID, USER_ID, null, null, "M-1001", "dr.amira",
-                null, null, null, null, null, null, null, null, null, null,
-                status.code(), null, null, userStatus.code(), null, null, "USD", now, now);
     }
 }

@@ -34,6 +34,7 @@ class ConditionService {
 
     @Transactional(readOnly = true)
     List<ConditionResponse> list(Boolean active, String search) {
+        new Validator().noNullCharacter("search", search).throwIfInvalid();
         Specification<Condition> spec = (root, query, cb) -> {
             List<Predicate> filters = new ArrayList<>();
             if (active != null) filters.add(cb.equal(root.get("active"), active));

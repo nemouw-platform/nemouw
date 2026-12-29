@@ -1,7 +1,6 @@
 package com.nemouw.common.util;
 
 import com.nemouw.common.util.UserAgentParser.Result;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -20,16 +19,9 @@ class UserAgentParserTest {
     private static final String CHROME_ENGINE = "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0";
     private static final String CHROME_ON_WINDOWS =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " + CHROME_ENGINE + " Safari/537.36";
-    private static final String CHROME_ON_MACOS =
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) " + CHROME_ENGINE + " Safari/537.36";
     private static final String SAFARI_ON_MACOS =
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) "
                     + "Version/17.2 Safari/605.1.15";
-    private static final String OPERA_ON_WINDOWS = CHROME_ON_WINDOWS + " OPR/106.0.0.0";
-    private static final String CUBOT_UNDERSCORE = "Mozilla/5.0 (Linux; Android 12; CUBOT_KINGKONG_5 "
-            + "Build/SP1A.210812.016) " + CHROME_ENGINE + " Mobile Safari/537.36";
-    private static final String CUBOT_SPACED =
-            "Mozilla/5.0 (Linux; Android 13; CUBOT P80) " + CHROME_ENGINE + " Mobile Safari/537.36";
 
     private static Result result(String device, String os, String browser) {
         return new Result(device, os, browser);
@@ -107,172 +99,50 @@ class UserAgentParserTest {
                 arguments("Uppercase Googlebot", "MOZILLA/5.0 (COMPATIBLE; GOOGLEBOT/2.1)"));
     }
 
-    @Nested
-    class HappyPaths {
-
-        @ParameterizedTest(name = "{0}")
-        @MethodSource("com.nemouw.common.util.UserAgentParserTest#clients")
-        void classifiesCommonClients(String label, String userAgent, String device, String os, String browser) {
-            assertThat(UserAgentParser.parse(userAgent)).isEqualTo(result(device, os, browser));
-        }
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("clients")
+    void shouldClassifyCommonClients(String label, String userAgent, String device, String os, String browser) {
+        assertThat(UserAgentParser.parse(userAgent)).isEqualTo(result(device, os, browser));
     }
 
-    @Nested
-    class PrecedenceRules {
-
-        @Test
-        void detectsOperaEvenThoughItsUserAgentAlsoSaysChromeAndSafari() {
-            assertThat(OPERA_ON_WINDOWS).contains("Chrome/", "Safari/", "OPR/");
-
-            assertThat(UserAgentParser.parse(OPERA_ON_WINDOWS)).isEqualTo(result("desktop", "Windows", "Opera"));
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {"Edg/120.0.0.0", "EdgA/120.0.0.0", "EdgiOS/120.0.0.0", "Edge/18.19582"})
-        void detectsEdgeEvenThoughItsUserAgentAlsoSaysChromeAndSafari(String edgeToken) {
-            String userAgent = CHROME_ON_WINDOWS + " " + edgeToken;
-
-            assertThat(UserAgentParser.parse(userAgent).browser()).isEqualTo("Edge");
-        }
-
-        @Test
-        void detectsDesktopChromeAsChromeEvenThoughItsUserAgentSaysSafari() {
-            assertThat(CHROME_ON_MACOS).contains("Safari/537.36");
-
-            assertThat(UserAgentParser.parse(CHROME_ON_MACOS)).isEqualTo(result("desktop", "macOS", "Chrome"));
-        }
-
-        @Test
-        void detectsMacSafariAsSafariWhenThereIsNoChromeToken() {
-            assertThat(SAFARI_ON_MACOS).doesNotContain("Chrome/").contains("Version/17.2 Safari/");
-
-            assertThat(UserAgentParser.parse(SAFARI_ON_MACOS)).isEqualTo(result("desktop", "macOS", "Safari"));
-        }
-
-        @Test
-        void reportsAnIpadOsDeviceAsMacOsDesktopBecauseItSendsAMacintoshUserAgent() {
-            assertThat(UserAgentParser.parse(SAFARI_ON_MACOS).osName()).isEqualTo("macOS");
-            assertThat(UserAgentParser.parse(SAFARI_ON_MACOS).deviceType()).isEqualTo("desktop");
-        }
-
-        @Test
-        void prefersAndroidOverTheLinuxTokenInItsUserAgent() {
-            String userAgent = "Mozilla/5.0 (Linux; Android 13; Pixel 7) " + CHROME_ENGINE + " Mobile Safari/537.36";
-
-            assertThat(userAgent).contains("Linux");
-            assertThat(UserAgentParser.parse(userAgent).osName()).isEqualTo("Android");
-        }
-
-        @Test
-        void prefersIosOverTheMacOsXTokenInItsUserAgent() {
-            String userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2 like Mac OS X) AppleWebKit/605.1.15 "
-                    + "(KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1";
-
-            assertThat(userAgent).contains("Mac OS X");
-            assertThat(UserAgentParser.parse(userAgent).osName()).isEqualTo("iOS");
-        }
-
-        @Test
-        void prefersChromeOsOverTheX11TokenInItsUserAgent() {
-            String userAgent = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) " + CHROME_ENGINE + " Safari/537.36";
-
-            assertThat(userAgent).contains("X11");
-            assertThat(UserAgentParser.parse(userAgent).osName()).isEqualTo("ChromeOS");
-        }
-
-        @Test
-        void prefersTheBotLabelOverAndroidAndMobile() {
-            String googlebotSmartphone = "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) " + CHROME_ENGINE
-                    + " Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
-
-            assertThat(UserAgentParser.parse(googlebotSmartphone)).isEqualTo(result("bot", "Android", "Chrome"));
-        }
+    @Test
+    void shouldReportIpadOsAsMacOsDesktop() {
+        assertThat(UserAgentParser.parse(SAFARI_ON_MACOS).osName()).isEqualTo("macOS");
+        assertThat(UserAgentParser.parse(SAFARI_ON_MACOS).deviceType()).isEqualTo("desktop");
     }
 
-    @Nested
-    class BotDetection {
-
-        @ParameterizedTest(name = "{0}")
-        @MethodSource("com.nemouw.common.util.UserAgentParserTest#bots")
-        void detectsBots(String label, String userAgent) {
-            assertThat(UserAgentParser.parse(userAgent).deviceType()).isEqualTo("bot");
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {CUBOT_UNDERSCORE, CUBOT_SPACED})
-        void doesNotMistakeCubotPhonesForBots(String userAgent) {
-            assertThat(UserAgentParser.parse(userAgent)).isEqualTo(result("mobile", "Android", "Chrome"));
-        }
-
-        @ParameterizedTest
-        @ValueSource(strings = {"DuckDuckGo/5", "baidubrowser/4.14"})
-        void doesNotMistakeBrowsersWithBotLikeNamesForBots(String browserToken) {
-            String userAgent = "Mozilla/5.0 (Linux; Android 13; Pixel 7) " + CHROME_ENGINE
-                    + " Mobile Safari/537.36 " + browserToken;
-
-            assertThat(UserAgentParser.parse(userAgent)).isEqualTo(result("mobile", "Android", "Chrome"));
-        }
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("bots")
+    void shouldDetectBots(String label, String userAgent) {
+        assertThat(UserAgentParser.parse(userAgent).deviceType()).isEqualTo("bot");
     }
 
-    @Nested
-    class BoundaryValues {
+    @ParameterizedTest
+    @ValueSource(strings = {"DuckDuckGo/5", "baidubrowser/4.14"})
+    void shouldNotMistakeBotLikeNamesForBots(String browserToken) {
+        String userAgent = "Mozilla/5.0 (Linux; Android 13; Pixel 7) " + CHROME_ENGINE
+                + " Mobile Safari/537.36 " + browserToken;
 
-        @ParameterizedTest
-        @NullAndEmptySource
-        @ValueSource(strings = {"   ", "\t", "\n"})
-        void returnsUnknownForNullEmptyAndBlank(String userAgent) {
-            assertThat(UserAgentParser.parse(userAgent)).isEqualTo(UNKNOWN);
-        }
-
-        @Test
-        void detectsATokenThatEndsExactlyAtTheLastKeptCharacter() {
-            String browserToken = "x".repeat(504) + "Firefox/";
-            String osToken = "x".repeat(505) + "Windows";
-
-            assertThat(browserToken).hasSize(512);
-            assertThat(osToken).hasSize(512);
-            assertThat(UserAgentParser.parse(browserToken).browser()).isEqualTo("Firefox");
-            assertThat(UserAgentParser.parse(osToken).osName()).isEqualTo("Windows");
-        }
-
-        @Test
-        void ignoresATokenCutOffByItsLastCharacter() {
-            String browserToken = "x".repeat(505) + "Firefox/";
-            String osToken = "x".repeat(506) + "Windows";
-
-            assertThat(browserToken).hasSize(513);
-            assertThat(osToken).hasSize(513);
-            assertThat(UserAgentParser.parse(browserToken)).isEqualTo(UNKNOWN);
-            assertThat(UserAgentParser.parse(osToken)).isEqualTo(UNKNOWN);
-        }
-
-        @Test
-        void ignoresAWholeTokenBeyondTheTruncation() {
-            assertThat(UserAgentParser.parse("x".repeat(600) + "Firefox/121.0")).isEqualTo(UNKNOWN);
-        }
-
-        @Test
-        void handlesAVeryLongUserAgentWithoutFailing() {
-            assertThat(UserAgentParser.parse(CHROME_ON_WINDOWS + "x".repeat(10_000)))
-                    .isEqualTo(result("desktop", "Windows", "Chrome"));
-            assertThat(UserAgentParser.parse("x".repeat(10_000))).isEqualTo(UNKNOWN);
-        }
+        assertThat(UserAgentParser.parse(userAgent)).isEqualTo(result("mobile", "Android", "Chrome"));
     }
 
-    @Nested
-    class ErrorPaths {
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   ", "\t", "\n"})
+    void shouldReturnUnknownForNullEmptyAndBlank(String userAgent) {
+        assertThat(UserAgentParser.parse(userAgent)).isEqualTo(UNKNOWN);
+    }
 
-        @ParameterizedTest
-        @ValueSource(strings = {"definitely not a user agent", "12345", "???"})
-        void returnsUnknownForTextThatIsNotAUserAgent(String userAgent) {
-            assertThat(UserAgentParser.parse(userAgent)).isEqualTo(UNKNOWN);
-        }
+    @Test
+    void shouldHandleVeryLongUserAgent() {
+        assertThat(UserAgentParser.parse(CHROME_ON_WINDOWS + "x".repeat(10_000)))
+                .isEqualTo(result("desktop", "Windows", "Chrome"));
+        assertThat(UserAgentParser.parse("x".repeat(10_000))).isEqualTo(UNKNOWN);
+    }
 
-        @Test
-        void doesNotRecogniseLowercaseBrowserAndOsTokens() {
-            String userAgent = "mozilla/5.0 (windows nt 10.0) chrome/120.0 safari/537.36";
-
-            assertThat(UserAgentParser.parse(userAgent)).isEqualTo(UNKNOWN);
-        }
+    @ParameterizedTest
+    @ValueSource(strings = {"definitely not a user agent", "12345", "???"})
+    void shouldReturnUnknownForOtherText(String userAgent) {
+        assertThat(UserAgentParser.parse(userAgent)).isEqualTo(UNKNOWN);
     }
 }

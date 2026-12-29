@@ -13,8 +13,17 @@ class QuerySqlTest {
             new Field("email", TEXT, "u.email"),
             new Field("age", NUMBER, "u.age"));
 
+    private static QuerySql.Statement list(String... kv) {
+        MultiValueMap<String, String> m = new LinkedMultiValueMap<>();
+        for (int i = 0; i < kv.length; i += 2) m.add(kv[i], kv[i + 1]);
+        Validator v = new Validator();
+        QuerySpec spec = QueryParser.parse(FIELDS, m, v, 50);
+        v.throwIfInvalid();
+        return QuerySql.list("u.id, u.email", "users u", "u.deleted_at IS NULL", spec, FIELDS, "u.created_at DESC", "u.id");
+    }
+
     @Test
-    void baseRestrictionAlwaysApplies() {
+    void shouldAlwaysApplyBaseRestriction() {
         QuerySql.Statement s = list();
 
         assertThat(s.dataSql()).contains("WHERE (u.deleted_at IS NULL)");
@@ -22,7 +31,7 @@ class QuerySqlTest {
     }
 
     @Test
-    void filtersNarrowAndValuesAreBound() {
+    void shouldBindFilterValues() {
         QuerySql.Statement s = list("filter[email]", "x'; drop table users;--", "filter[age][gte]", "5");
 
         assertThat(s.dataSql()).doesNotContain("drop table").contains("lower(u.email) IN (:ff0)")
@@ -31,29 +40,20 @@ class QuerySqlTest {
     }
 
     @Test
-    void defaultOrderThenTieBreaker() {
+    void shouldUseDefaultOrderThenTieBreaker() {
         assertThat(list().dataSql()).contains("ORDER BY u.created_at DESC, u.id");
     }
 
     @Test
-    void requestedSortReplacesDefaultAndKeepsTieBreaker() {
+    void shouldReplaceDefaultOrderAndKeepTieBreaker() {
         assertThat(list("sort", "-age").dataSql()).contains("ORDER BY u.age DESC NULLS LAST, u.id")
                 .doesNotContain("u.created_at");
     }
 
     @Test
-    void containsEscapesLikeWildcards() {
+    void shouldEscapeLikeWildcards() {
         QuerySql.Statement s = list("filter[email][contains]", "50%_off");
 
         assertThat(s.params().get("ff0")).isEqualTo("50\\%\\_off");
-    }
-
-    private static QuerySql.Statement list(String... kv) {
-        MultiValueMap<String, String> m = new LinkedMultiValueMap<>();
-        for (int i = 0; i < kv.length; i += 2) m.add(kv[i], kv[i + 1]);
-        Validator v = new Validator();
-        QuerySpec spec = QueryParser.parse(FIELDS, m, v, 50);
-        v.throwIfInvalid();
-        return QuerySql.list("u.id, u.email", "users u", "u.deleted_at IS NULL", spec, FIELDS, "u.created_at DESC", "u.id");
     }
 }

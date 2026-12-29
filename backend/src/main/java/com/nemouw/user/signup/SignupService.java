@@ -68,7 +68,7 @@ class SignupService {
 
         EmailIdentity exist = users.findByEmail(email).orElse(null);
         if (exist != null) {
-            if (exist.userStatus() != UserStatus.PENDING) throw Errors.emailTaken();
+            if (!canRestart(exist)) throw Errors.emailTaken();
             int wait = tokens.secondsUntilAllowed(exist.identifierId(), VerificationPurpose.SIGNUP_OTP);
             if (wait > 0) throw Errors.tooManyRequests(wait);
         }
@@ -83,6 +83,12 @@ class SignupService {
         IssuedOtp issued = registration.otp();
         emailSender.sendSignupOtp(email, issued.code(), tokens.otpTtl(), LocaleCode.orDefault(req.locale()));
         return new SignupResponse(email, issued.expiresAt());
+    }
+
+    /** Only an unfinished signup can start over. An invited account is pending too, but signup must not touch it. */
+    private static boolean canRestart(EmailIdentity identity) {
+        return identity.userStatus() == UserStatus.PENDING
+                && UserRole.tryFrom(identity.roleCode()).filter(SELF_REGISTERABLE::contains).isPresent();
     }
 
     private Registration registerNew(UserRole role, String firstName, String lastName, String email) {
@@ -101,7 +107,7 @@ class SignupService {
         UUID userId = existing.userId();
 
         // Lock first, then trust the locked status instead of the earlier unlocked read
-        if (users.lockStatus(userId).orElse(null) != UserStatus.PENDING) {
+        if (!canRestart(existing) || users.lockStatus(userId).orElse(null) != UserStatus.PENDING) {
             throw Errors.emailTaken();
         }
 

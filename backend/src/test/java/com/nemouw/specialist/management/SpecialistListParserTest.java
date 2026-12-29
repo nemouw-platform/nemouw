@@ -33,7 +33,7 @@ class SpecialistListParserTest {
     }
 
     @Test
-    void defaultsToTheFirstPageOfTwentyWithNoFilters() {
+    void shouldDefaultToFirstPageOfTwenty() {
         ListQuery<Filter> query = SpecialistListParser.forAdmin(params());
 
         assertThat(query.pagination()).isEqualTo(new Pagination(1, 20));
@@ -41,7 +41,7 @@ class SpecialistListParserTest {
     }
 
     @Test
-    void readsEveryAdminFilter() {
+    void shouldReadEveryAdminFilter() {
         ListQuery<Filter> query = SpecialistListParser.forAdmin(params(
                 "verification_status", "pending", "user_status", "suspended", "syndicate_id", ID.toString(),
                 "specialty_id", ID.toString(), "country_id", ID.toString(), "page", "3", "page_size", "50"));
@@ -52,7 +52,7 @@ class SpecialistListParserTest {
     }
 
     @Test
-    void ignoresScopeFiltersOnASyndicateList() {
+    void shouldIgnoreScopeFiltersOnSyndicateList() {
         ListQuery<Filter> query = SpecialistListParser.forSyndicate(SYNDICATE, params(
                 "syndicate_id", ID.toString(), "specialty_id", ID.toString(), "country_id", "not-a-uuid"));
 
@@ -60,7 +60,7 @@ class SpecialistListParserTest {
     }
 
     @Test
-    void scopesASyndicateListToTheSyndicateFromThePath() {
+    void shouldScopeListToSyndicateFromPath() {
         ListQuery<Filter> query = SpecialistListParser.forSyndicate(SYNDICATE, params("verification_status", "active"));
 
         assertThat(query.filter().syndicateId()).isEqualTo(SYNDICATE);
@@ -68,29 +68,29 @@ class SpecialistListParserTest {
     }
 
     @Test
-    void trimsAndLowercasesTheSearchText() {
+    void shouldNormalizeSearchText() {
         assertThat(SpecialistListParser.forAdmin(params("search", "  Dr.Jane ")).filter().search())
                 .isEqualTo("dr.jane");
     }
 
     @Test
-    void treatsABlankSearchAsNoSearch() {
+    void shouldTreatBlankSearchAsNoSearch() {
         assertThat(SpecialistListParser.forAdmin(params("search", "   ")).filter().search()).isNull();
     }
 
     @Test
-    void reportsEveryBadParameterAtOnce() {
+    void shouldReportEveryBadParameterAtOnce() {
         assertRejectedFields(params("verification_status", "nope", "user_status", "nope", "syndicate_id", "x"),
                 "verification_status", "user_status", "syndicate_id");
     }
 
     @Test
-    void rejectsPagingOutsideTheAllowedRange() {
+    void shouldRejectPagingOutsideRange() {
         assertRejectedFields(params("page", "0", "page_size", "101"), "page", "page_size");
     }
 
     @Test
-    void rejectsASearchLongerThanTheLimit() {
+    void shouldRejectSearchOverTheLimit() {
         assertRejectedFields(params("search", "a".repeat(101)), "search");
     }
 }

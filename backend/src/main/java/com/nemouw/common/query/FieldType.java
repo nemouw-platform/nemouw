@@ -31,6 +31,7 @@ public enum FieldType {
             case UUID -> java.util.UUID.fromString(v);
             case TEXT, ENUM -> {
                 if (v.isEmpty() || v.length() > 100) throw new IllegalArgumentException("must be 1 to 100 characters");
+                if (v.indexOf('\0') >= 0) throw new IllegalArgumentException("must not contain null characters");
                 yield v;
             }
             case NUMBER -> new BigDecimal(v);

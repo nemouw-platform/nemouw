@@ -37,8 +37,16 @@ class EmailSenderTest {
         return captured;
     }
 
+    private void verifyNothingWasSent() {
+        try {
+            verify(transport, never()).send(any());
+        } catch (Exception e) {
+            throw new AssertionError(e);
+        }
+    }
+
     @Test
-    void buildsTheResetLinkFromTheConfiguredBaseUrlWithTheTokenInTheFragment() {
+    void shouldPutResetTokenInLinkFragment() {
         AtomicReference<Map<String, Object>> variables = captureTemplateVariables();
 
         sender.sendPasswordReset(TO, "Zx9-Kq2_mT7vLb4NwR1pYc8HdJ5sUe0AfG3iOa6BkQ", RESET_TTL, LocaleCode.EN);
@@ -49,7 +57,7 @@ class EmailSenderTest {
     }
 
     @Test
-    void urlEncodesATokenThatContainsReservedCharacters() {
+    void shouldUrlEncodeReservedCharactersInToken() {
         AtomicReference<Map<String, Object>> variables = captureTemplateVariables();
 
         sender.sendPasswordReset(TO, "a+b/c=d", RESET_TTL, LocaleCode.EN);
@@ -58,7 +66,7 @@ class EmailSenderTest {
     }
 
     @Test
-    void passesTheOtpCodeAndItsTenMinuteLifetimeToTheTemplate() {
+    void shouldPassOtpCodeAndLifetimeToTemplate() {
         AtomicReference<Map<String, Object>> variables = captureTemplateVariables();
 
         sender.sendSignupOtp(TO, "482913", OTP_TTL, LocaleCode.FR);
@@ -67,7 +75,7 @@ class EmailSenderTest {
     }
 
     @Test
-    void doesNotFailTheUsersRequestWhenTheTemplateCannotBeRendered() {
+    void shouldNotFailRequestWhenTemplateCannotBeRendered() {
         captureTemplateVariables();
 
         assertThatCode(() -> sender.sendSignupOtp(TO, "482913", OTP_TTL, LocaleCode.EN))
@@ -76,7 +84,7 @@ class EmailSenderTest {
     }
 
     @Test
-    void handsTheRenderedMailToTheTransportWithTheConfiguredSender() throws Exception {
+    void shouldSendRenderedMailFromConfiguredSender() throws Exception {
         when(templates.render(any(), any(), any()))
                 .thenReturn(new EmailTemplates.Rendered("Your code: 482913", "<p>482913</p>", "482913"));
         when(transport.send(any())).thenReturn("msg-1");
@@ -88,20 +96,12 @@ class EmailSenderTest {
     }
 
     @Test
-    void doesNotFailTheUsersRequestWhenTheTransportFails() throws Exception {
+    void shouldNotFailRequestWhenTransportFails() throws Exception {
         when(templates.render(any(), any(), any()))
                 .thenReturn(new EmailTemplates.Rendered("subject", "<p>html</p>", "text"));
         when(transport.send(any())).thenThrow(new IOException("resend is down"));
 
         assertThatCode(() -> sender.sendPasswordReset(TO, "token", OTP_TTL, LocaleCode.EN))
                 .doesNotThrowAnyException();
-    }
-
-    private void verifyNothingWasSent() {
-        try {
-            verify(transport, never()).send(any());
-        } catch (Exception e) {
-            throw new AssertionError(e);
-        }
     }
 }

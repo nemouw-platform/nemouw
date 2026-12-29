@@ -12,24 +12,24 @@ class VisitorHasherTest {
     private final VisitorHasher hasher = new VisitorHasher(props());
 
     @Test
-    void givesTheSameVisitorTheSameHash() {
+    void shouldGiveSameVisitorTheSameHash() {
         assertThat(hasher.hash(VISITOR)).isEqualTo(hasher.hash(VISITOR));
     }
 
     @Test
-    void givesDifferentVisitorsDifferentHashes() {
+    void shouldGiveDifferentVisitorsDifferentHashes() {
         assertThat(hasher.hash(VISITOR)).isNotEqualTo(hasher.hash("another-visitor-id"));
     }
 
     @Test
-    void returns64LowercaseHexCharactersAndNeverTheRawId() {
+    void shouldNeverReturnRawVisitorId() {
         String hash = hasher.hash(VISITOR);
 
         assertThat(hash).matches("^[0-9a-f]{64}$").doesNotContain(VISITOR);
     }
 
     @Test
-    void dependsOnTheSecret() {
+    void shouldDependOnSecret() {
         VisitorHasher other = new VisitorHasher(propsWithAnalyticsSecret("d".repeat(40)));
 
         assertThat(other.hash(VISITOR)).isNotEqualTo(hasher.hash(VISITOR));

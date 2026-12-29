@@ -83,7 +83,7 @@ paths:
         "400":
           $ref: "#/components/responses/MalformedJson"
         "409":
-          description: The email belongs to a non-pending account
+          description: The email belongs to a non-pending account, or to an invited account that is not activated yet
           content:
             application/json:
               schema:
@@ -424,7 +424,10 @@ paths:
       tags:
         - Admins
       summary: Suspend an admin
-      description: Blocks login. Reversible with `unsuspendAdmin`.
+      description: |
+        Blocks login. Reversible with `unsuspendAdmin`.
+
+        `409` for a pending account and for your own account.
       x-required-roles:
         - admin
       parameters:
@@ -440,6 +443,23 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          description: The target is a pending account or your own account
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                pending:
+                  value:
+                    status: 409
+                    code: INVALID_TARGET
+                    message: A pending account cannot be suspended
+                self:
+                  value:
+                    status: 409
+                    code: INVALID_TARGET
+                    message: You cannot suspend your own account
   "/admins/{userId}/unsuspend":
     post:
       operationId: unsuspendAdmin
@@ -559,7 +579,7 @@ paths:
       description: |
         Sets `UserStatus` to `suspended`, blocking login. Specialist verification is unchanged. Suspended accounts are never purged.
 
-        `409` for admin targets (use `suspendAdmin`) and deleted accounts.
+        `409` for admin targets (use `suspendAdmin`), pending accounts and deleted accounts.
       x-required-roles:
         - admin
       parameters:
@@ -576,7 +596,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         "409":
-          description: The target is an admin or a deleted account
+          description: The target is an admin, a pending account or a deleted account
           content:
             application/json:
               schema:
@@ -720,6 +740,8 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Condition"
+        "422":
+          $ref: "#/components/responses/ValidationError"
     post:
       operationId: createCondition
       tags:

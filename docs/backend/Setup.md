@@ -95,7 +95,9 @@ Changing a file in `backend/src/main/java` or `backend/pom.xml` rebuilds and res
 docker compose run --rm backend mvn test
 ```
 
-This starts the database if needed and runs all tests. `NemouwBackendApplicationTests` loads the full application, so it needs the `.env` files from step 1 and uses the same dev database as the running app.
+This runs all unit tests. None of them needs the database.
+
+The integration tests run only in CI, see [Testing](testing/README.md).
 
 Run one test class:
 

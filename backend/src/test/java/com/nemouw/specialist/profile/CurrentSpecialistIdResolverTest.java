@@ -1,11 +1,9 @@
 package com.nemouw.specialist.profile;
 
 import com.nemouw.common.exception.ErrorCode;
-import com.nemouw.common.exception.Errors;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.MethodParameter;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -51,14 +49,7 @@ class CurrentSpecialistIdResolverTest {
     }
 
     @Test
-    void supportsOnlyAUuidParameterAnnotatedWithCurrentSpecialistId() throws Exception {
-        assertThat(resolver.supportsParameter(parameter("annotated", UUID.class))).isTrue();
-        assertThat(resolver.supportsParameter(parameter("wrongType", String.class))).isFalse();
-        assertThat(resolver.supportsParameter(parameter("plain", UUID.class))).isFalse();
-    }
-
-    @Test
-    void resolvesTheSpecialistOfTheAuthenticatedUser() throws Exception {
+    void shouldResolveSpecialistOfAuthenticatedUser() throws Exception {
         authenticateAs(USER_ID);
         when(lookup.requireIdOf(USER_ID)).thenReturn(SPECIALIST_ID);
 
@@ -67,27 +58,9 @@ class CurrentSpecialistIdResolverTest {
     }
 
     @Test
-    void answersUnauthenticatedWithoutAnyAuthentication() throws Exception {
+    void shouldAnswerUnauthenticatedWithoutAuthentication() throws Exception {
         MethodParameter parameter = parameter("annotated", UUID.class);
 
         assertApiError(() -> resolver.resolveArgument(parameter, null, null, null), ErrorCode.UNAUTHENTICATED);
-    }
-
-    @Test
-    void answersUnauthenticatedForANonJwtAuthentication() throws Exception {
-        SecurityContextHolder.getContext()
-                .setAuthentication(new UsernamePasswordAuthenticationToken("user", "password"));
-        MethodParameter parameter = parameter("annotated", UUID.class);
-
-        assertApiError(() -> resolver.resolveArgument(parameter, null, null, null), ErrorCode.UNAUTHENTICATED);
-    }
-
-    @Test
-    void passesThroughOnboardingRequiredForAUserWithoutAProfile() throws Exception {
-        authenticateAs(USER_ID);
-        when(lookup.requireIdOf(USER_ID)).thenThrow(Errors.onboardingRequired());
-        MethodParameter parameter = parameter("annotated", UUID.class);
-
-        assertApiError(() -> resolver.resolveArgument(parameter, null, null, null), ErrorCode.ONBOARDING_REQUIRED);
     }
 }

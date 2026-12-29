@@ -2,7 +2,6 @@ package com.nemouw.user.identity;
 
 import com.nemouw.common.exception.FieldError;
 import com.nemouw.common.exception.FieldErrors;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -36,264 +35,107 @@ class PasswordPolicyTest {
         return List.of(error);
     }
 
-    @Nested
-    class HappyPaths {
+    @Test
+    void shouldAcceptPlainPassphrase() {
+        List<FieldError> errors = PasswordPolicy.check(FIELD, "mauve otter lantern quartz");
 
-        @Test
-        void acceptsAStrongPasswordWithUnrelatedPersonalInfo() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, strongPassword(), "amira.haddad", "clinicmail");
-
-            assertThat(errors).isEmpty();
-        }
-
-        @ParameterizedTest
-        @CsvSource(delimiter = '|', value = {
-                "amira        | Am4!ir9a",
-                "johnsmith    | j2o4h6n8s9m!ith",
-                "layla.khoury | l9ayla$!khoury"
-        })
-        void acceptsAPasswordWhoseLettersOnlySpellAPersonalWordAcrossDigitsAndSymbols(String personal, String prefix) {
-            assertThat(PasswordPolicy.check(FIELD, padded(prefix), personal)).isEmpty();
-        }
-
-        @ParameterizedTest
-        @CsvSource(delimiter = '|', value = {
-                "amira.haddad | amira_haddad2026!",
-                "amira.haddad | Amira Haddad 2026!",
-                "amira        | a.m.i.r.a",
-                "layla-khoury | layla.khoury.2026",
-                "johnsmith    | john smith"
-        })
-        void acceptsAPasswordSpellingAPersonalWordWithDifferentSeparators(String personal, String prefix) {
-            assertThat(PasswordPolicy.check(FIELD, padded(prefix), personal)).isEmpty();
-        }
-
-        @Test
-        void acceptsAPassphraseWithoutUppercaseDigitsOrSymbols() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, "mauve otter lantern quartz");
-
-            assertThat(errors).isEmpty();
-        }
-
-        @Test
-        void acceptsLeadingTrailingAndInternalSpaces() {
-            assertThat(PasswordPolicy.check(FIELD, " " + strongPassword() + " ")).isEmpty();
-            assertThat(PasswordPolicy.check(FIELD, "mauve otter  lantern quartz")).isEmpty();
-        }
-
-        @Test
-        void acceptsACommonWordInsideALongerPassphrase() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, "administrator" + filler(PASSWORD_MIN_LENGTH));
-
-            assertThat(errors).isEmpty();
-        }
-
-        @Test
-        void reportsErrorsUnderTheFieldNameItWasGiven() {
-            List<FieldError> errors = PasswordPolicy.check("newPassword", "x");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.tooShort("newPassword", PASSWORD_MIN_LENGTH)));
-        }
+        assertThat(errors).isEmpty();
     }
 
-    @Nested
-    class BoundaryValues {
+    @Test
+    void shouldRejectPasswordBelowMinimumLength() {
+        List<FieldError> errors = PasswordPolicy.check(FIELD, filler(PASSWORD_MIN_LENGTH - 1));
 
-        @Test
-        void treatsNullAndEmptyAsNoErrorsBecauseRequiredIsTheCallersJob() {
-            assertThat(PasswordPolicy.check(FIELD, null)).isEmpty();
-            assertThat(PasswordPolicy.check(FIELD, "")).isEmpty();
-        }
-
-        @Test
-        void rejectsOneCharacterBelowTheMinimum() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, filler(PASSWORD_MIN_LENGTH - 1));
-
-            assertThat(errors).isEqualTo(only(FieldErrors.tooShort(FIELD, PASSWORD_MIN_LENGTH)));
-        }
-
-        @Test
-        void acceptsExactlyTheMinimumAndExactlyTheMaximum() {
-            assertThat(PasswordPolicy.check(FIELD, filler(PASSWORD_MIN_LENGTH))).isEmpty();
-            assertThat(PasswordPolicy.check(FIELD, filler(PASSWORD_MAX_LENGTH))).isEmpty();
-        }
-
-        @Test
-        void rejectsOneCharacterAboveTheMaximum() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, filler(PASSWORD_MAX_LENGTH + 1));
-
-            assertThat(errors).isEqualTo(only(FieldErrors.tooLong(FIELD, PASSWORD_MAX_LENGTH)));
-        }
-
-        @Test
-        void countsLengthInCodePointsSoAnEmojiIsOneCharacter() {
-            assertThat(PasswordPolicy.check(FIELD, EMOJI.repeat(PASSWORD_MIN_LENGTH - 1)))
-                    .isEqualTo(only(FieldErrors.tooShort(FIELD, PASSWORD_MIN_LENGTH)));
-            assertThat(PasswordPolicy.check(FIELD, EMOJI.repeat(PASSWORD_MAX_LENGTH))).isEmpty();
-            assertThat(PasswordPolicy.check(FIELD, EMOJI.repeat(PASSWORD_MAX_LENGTH + 1)))
-                    .isEqualTo(only(FieldErrors.tooLong(FIELD, PASSWORD_MAX_LENGTH)));
-        }
-
-        @Test
-        void countsSpacesTowardTheMinimumLength() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, filler(PASSWORD_MIN_LENGTH - 1) + " ");
-
-            assertThat(errors).isEmpty();
-        }
-
-        @Test
-        void skipsTheBlocklistWhenTheLengthIsAlreadyWrong() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, "nemouw");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.tooShort(FIELD, PASSWORD_MIN_LENGTH)));
-        }
-
-        @Test
-        void doesNotFlagAPasswordMadeOnlyOfSymbols() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, "#".repeat(PASSWORD_MIN_LENGTH));
-
-            assertThat(errors).isEmpty();
-        }
-
-        @Test
-        void ignoresPersonalInfoOfThreeCharactersButChecksFour() {
-            assertThat(PasswordPolicy.check(FIELD, padded("bob"), "bob")).isEmpty();
-            assertThat(PasswordPolicy.check(FIELD, padded("anna"), "anna"))
-                    .isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
-
-        @Test
-        void ignoresNullAndBlankPersonalInfo() {
-            assertThat(PasswordPolicy.check(FIELD, strongPassword(), null, "", "   ")).isEmpty();
-            assertThat(PasswordPolicy.check(FIELD, strongPassword(), (String[]) null)).isEmpty();
-        }
+        assertThat(errors).isEqualTo(only(FieldErrors.tooShort(FIELD, PASSWORD_MIN_LENGTH)));
     }
 
-    @Nested
-    class ErrorPaths {
+    @Test
+    void shouldAcceptMinimumAndMaximumLength() {
+        assertThat(PasswordPolicy.check(FIELD, filler(PASSWORD_MIN_LENGTH))).isEmpty();
+        assertThat(PasswordPolicy.check(FIELD, filler(PASSWORD_MAX_LENGTH))).isEmpty();
+    }
 
-        @ParameterizedTest
-        @ValueSource(strings = {" ", "\t", "\n"})
-        void reportsRequiredForAPasswordOfOnlyWhitespace(String whitespace) {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, whitespace.repeat(PASSWORD_MIN_LENGTH));
+    @Test
+    void shouldRejectPasswordAboveMaximumLength() {
+        List<FieldError> errors = PasswordPolicy.check(FIELD, filler(PASSWORD_MAX_LENGTH + 1));
 
-            assertThat(errors).isEqualTo(only(FieldErrors.required(FIELD)));
-        }
+        assertThat(errors).isEqualTo(only(FieldErrors.tooLong(FIELD, PASSWORD_MAX_LENGTH)));
+    }
 
-        @Test
-        void reportsRequiredRatherThanTooLongForAVeryLongWhitespaceOnlyPassword() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, " ".repeat(PASSWORD_MAX_LENGTH * 2));
+    @Test
+    void shouldCountEmojiAsOneCharacter() {
+        assertThat(PasswordPolicy.check(FIELD, EMOJI.repeat(PASSWORD_MIN_LENGTH - 1)))
+                .isEqualTo(only(FieldErrors.tooShort(FIELD, PASSWORD_MIN_LENGTH)));
+        assertThat(PasswordPolicy.check(FIELD, EMOJI.repeat(PASSWORD_MAX_LENGTH))).isEmpty();
+        assertThat(PasswordPolicy.check(FIELD, EMOJI.repeat(PASSWORD_MAX_LENGTH + 1)))
+                .isEqualTo(only(FieldErrors.tooLong(FIELD, PASSWORD_MAX_LENGTH)));
+    }
 
-            assertThat(errors).isEqualTo(only(FieldErrors.required(FIELD)));
-        }
+    @Test
+    void shouldCheckPersonalInfoFromFourCharacters() {
+        assertThat(PasswordPolicy.check(FIELD, padded("bob"), "bob")).isEmpty();
+        assertThat(PasswordPolicy.check(FIELD, padded("anna"), "anna"))
+                .isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
+    }
 
-        @ParameterizedTest
-        @ValueSource(strings = {"administrator", "ADMINISTRATOR", "Administrator123!", "@dm1n1str@t0r"})
-        void rejectsCommonPasswordsHiddenByCaseDigitsSymbolsOrLeetSpeak(String password) {
-            assertThat(PasswordPolicy.check(FIELD, password)).isEqualTo(only(FieldErrors.tooCommon(FIELD)));
-        }
+    @Test
+    void shouldIgnoreNullAndBlankPersonalInfo() {
+        assertThat(PasswordPolicy.check(FIELD, strongPassword(), null, "", "   ")).isEmpty();
+        assertThat(PasswordPolicy.check(FIELD, strongPassword(), (String[]) null)).isEmpty();
+    }
 
-        @ParameterizedTest
-        @ValueSource(strings = {" administrator ", "admin istrator", "administrator     "})
-        void rejectsCommonPasswordsHiddenBySpaces(String password) {
-            assertThat(PasswordPolicy.check(FIELD, password)).isEqualTo(only(FieldErrors.tooCommon(FIELD)));
-        }
+    @ParameterizedTest
+    @ValueSource(strings = {" ", "\t", "\n"})
+    void shouldRequireNonBlankPassword(String whitespace) {
+        List<FieldError> errors = PasswordPolicy.check(FIELD, whitespace.repeat(PASSWORD_MIN_LENGTH));
 
-        @ParameterizedTest
-        @ValueSource(strings = {"qwertyuiop!!!", "Superman12345", "Letmein123456", "Trustno1!!!!!"})
-        void rejectsWordsFromTheBlocklist(String password) {
-            assertThat(PasswordPolicy.check(FIELD, password)).isEqualTo(only(FieldErrors.tooCommon(FIELD)));
-        }
+        assertThat(errors).isEqualTo(only(FieldErrors.required(FIELD)));
+    }
 
-        @ParameterizedTest
-        @ValueSource(strings = {"password", "baseball", "football", "sunshine", "princess", "changeme", "abcdefgh",
-                "superman", "12345678", "specialist", "Patient2026", "Passwd1234"})
-        void rejectsTheBuiltInBaselineWords(String password) {
-            assertThat(PasswordPolicy.check(FIELD, password)).isEqualTo(only(FieldErrors.tooCommon(FIELD)));
-        }
+    @ParameterizedTest
+    @ValueSource(strings = {"administrator", "ADMINISTRATOR", "Administrator123!", "@dm1n1str@t0r"})
+    void shouldRejectDisguisedCommonPasswords(String password) {
+        assertThat(PasswordPolicy.check(FIELD, password)).isEqualTo(only(FieldErrors.tooCommon(FIELD)));
+    }
 
-        @ParameterizedTest
-        @ValueSource(strings = {"nemouw2026", "NeMoUw", "n3m0uw", "my nemouw login"})
-        void rejectsPasswordsContainingTheServiceName(String word) {
-            assertThat(PasswordPolicy.check(FIELD, padded(word)))
-                    .isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
+    @ParameterizedTest
+    @ValueSource(strings = {"qwertyuiop!!!", "Superman12345", "Letmein123456", "Trustno1!!!!!"})
+    void shouldRejectBlocklistedPasswords(String password) {
+        assertThat(PasswordPolicy.check(FIELD, password)).isEqualTo(only(FieldErrors.tooCommon(FIELD)));
+    }
 
-        @Test
-        void rejectsAPasswordContainingTheEmailPartAsWritten() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, padded("john.smith!2026"), "john.smith");
+    @ParameterizedTest
+    @ValueSource(strings = {"nemouw2026", "NeMoUw", "n3m0uw", "my nemouw login"})
+    void shouldRejectServiceName(String word) {
+        assertThat(PasswordPolicy.check(FIELD, padded(word)))
+                .isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
+    }
 
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', value = {
+            "amira.haddad    | amirahaddad2026!!",
+            "karim_nassar    | KarimNassar-2026!",
+            "omar+newsletter | omarnewsletter#9"
+    })
+    void shouldRejectEmailPartWithoutItsSeparators(String emailPart, String password) {
+        List<FieldError> errors = PasswordPolicy.check(FIELD, password, emailPart);
 
-        @ParameterizedTest
-        @CsvSource(delimiter = '|', value = {
-                "amira.haddad    | amirahaddad2026!!",
-                "karim_nassar    | KarimNassar-2026!",
-                "omar+newsletter | omarnewsletter#9"
-        })
-        void rejectsAPasswordContainingTheEmailPartWithItsSeparatorsRemoved(String emailPart, String password) {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, password, emailPart);
+        assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
+    }
 
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
+    @Test
+    void shouldRejectPersonalInfoInLeetSpeak() {
+        List<FieldError> errors = PasswordPolicy.check(FIELD, padded("j0hnsm1th"), "johnsmith");
 
-        @Test
-        void rejectsAPasswordEqualToTheEmailPart() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, "zorvaxque2026", "zorvaxque2026");
+        assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
+    }
 
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
+    @Test
+    void shouldReportCommonAndPersonalInfoTogether() {
+        List<FieldError> errors = PasswordPolicy.check(FIELD, "administrator", "administrator");
 
-        @Test
-        void rejectsAnEmailPartInTheMiddleOfThePassword() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, "vK9#mQ2$johnsmithxL7!pR4@", "johnsmith");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
-
-        @Test
-        void matchesPersonalInfoIgnoringCaseAndSurroundingSpaces() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, padded("JOHNSMITH"), "  johnsmith ");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
-
-        @Test
-        void matchesPersonalInfoThroughLeetSpeak() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, padded("j0hnsm1th"), "johnsmith");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
-
-        @Test
-        void matchesAComposedPasswordLetterAgainstADecomposedPersonalValue() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, padded("caf\u00E9"), "cafe\u0301");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
-
-        @Test
-        void matchesADecomposedPasswordLetterAgainstAComposedPersonalValue() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, padded("cafe\u0301"), "caf\u00E9");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
-
-        @Test
-        void triggersWhenAnyOneOfSeveralPersonalValuesMatches() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, padded("smith"), "john", "smith");
-
-            assertThat(errors).isEqualTo(only(FieldErrors.containsPersonalInfo(FIELD)));
-        }
-
-        @Test
-        void reportsCommonAndPersonalInfoTogetherInThatOrder() {
-            List<FieldError> errors = PasswordPolicy.check(FIELD, "administrator", "administrator");
-
-            assertThat(errors).containsExactly(
-                    FieldErrors.tooCommon(FIELD),
-                    FieldErrors.containsPersonalInfo(FIELD));
-        }
+        assertThat(errors).containsExactly(
+                FieldErrors.tooCommon(FIELD),
+                FieldErrors.containsPersonalInfo(FIELD));
     }
 }

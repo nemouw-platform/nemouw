@@ -40,7 +40,7 @@ class AnalyticsEventServiceTest {
     }
 
     @Test
-    void storesTheEventWithAHashedVisitorAndTodaysBeirutDate() {
+    void shouldStoreEventWithHashedVisitorAndBeirutDate() {
         givenDiscoverable();
 
         service.record("dr.jane", new AnalyticsEventRequest("profile_view", VISITOR));
@@ -49,7 +49,7 @@ class AnalyticsEventServiceTest {
     }
 
     @Test
-    void storesAWhatsappClick() {
+    void shouldStoreWhatsappClick() {
         givenDiscoverable();
 
         service.record("dr.jane", new AnalyticsEventRequest("whatsapp_click", VISITOR));
@@ -58,7 +58,7 @@ class AnalyticsEventServiceTest {
     }
 
     @Test
-    void storesAnAnonymousEventWithoutAHash() {
+    void shouldStoreAnonymousEventWithoutHash() {
         givenDiscoverable();
 
         service.record("dr.jane", new AnalyticsEventRequest("profile_view", null));
@@ -67,7 +67,7 @@ class AnalyticsEventServiceTest {
     }
 
     @Test
-    void looksUpTheUsernameTrimmedAndLowercased() {
+    void shouldLookUpNormalizedUsername() {
         givenDiscoverable();
 
         service.record("  Dr.Jane ", new AnalyticsEventRequest("profile_view", null));
@@ -76,35 +76,35 @@ class AnalyticsEventServiceTest {
     }
 
     @Test
-    void answersNotFoundForASpecialistWhoIsNotDiscoverableWithoutStoring() {
+    void shouldAnswerNotFoundForHiddenSpecialist() {
         assertApiError(() -> service.record("dr.jane", new AnalyticsEventRequest("profile_view", VISITOR)),
                 ErrorCode.NOT_FOUND);
         verify(analytics, never()).insert(any(), any(), anyString(), any());
     }
 
     @Test
-    void requiresAnEventType() {
+    void shouldRequireEventType() {
         assertRejectedFields(new AnalyticsEventRequest(null, VISITOR), "event_type");
     }
 
     @Test
-    void rejectsAnUnknownEventType() {
+    void shouldRejectUnknownEventType() {
         assertRejectedFields(new AnalyticsEventRequest("page_scroll", VISITOR), "event_type");
     }
 
     @Test
-    void rejectsAVisitorIdThatIsTooShortOrHasForbiddenCharacters() {
+    void shouldRejectMalformedVisitorId() {
         assertRejectedFields(new AnalyticsEventRequest("profile_view", "short"), "visitor_id");
         assertRejectedFields(new AnalyticsEventRequest("profile_view", "has spaces in it!!"), "visitor_id");
     }
 
     @Test
-    void rejectsAVisitorIdLongerThan64Characters() {
+    void shouldRejectVisitorIdOver64Characters() {
         assertRejectedFields(new AnalyticsEventRequest("profile_view", "a".repeat(65)), "visitor_id");
     }
 
     @Test
-    void reportsEveryBadFieldAtOnce() {
+    void shouldReportEveryBadFieldAtOnce() {
         assertRejectedFields(new AnalyticsEventRequest("nope", "x"), "event_type", "visitor_id");
     }
 }

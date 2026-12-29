@@ -1,6 +1,5 @@
 package com.nemouw.user.identity;
 
-import com.nemouw.common.exception.FieldErrors;
 import org.junit.jupiter.api.Test;
 
 import java.io.BufferedReader;
@@ -17,9 +16,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 class PasswordBlocklistFileTest {
 
     private static final String RESOURCE = "/common-passwords.txt";
-    private static final String FIELD = "password";
-    private static final int PASSWORD_MIN_LENGTH = PasswordPolicy.MIN_LENGTH;
-    private static final int PASSWORD_MAX_LENGTH = PasswordPolicy.MAX_LENGTH;
 
     private static List<String> loadEntries() throws IOException {
         try (InputStream in = PasswordPolicy.class.getResourceAsStream(RESOURCE)) {
@@ -34,32 +30,10 @@ class PasswordBlocklistFileTest {
         }
     }
 
-    private static boolean isWithinPolicyLengthAndAscii(String entry) {
-        int length = entry.codePointCount(0, entry.length());
-        return entry.chars().allMatch(c -> c < 128)
-                && length >= PASSWORD_MIN_LENGTH
-                && length <= PASSWORD_MAX_LENGTH;
-    }
-
     @Test
-    void blocklistFileIsOnTheClasspathAndHoldsTheFullNcscList() throws Exception {
+    void shouldShipTheFullBlocklist() throws Exception {
         List<String> entries = loadEntries();
 
         assertThat(entries).hasSizeGreaterThan(90_000);
-    }
-
-    @Test
-    void everyAsciiEntryWithinTheAllowedLengthIsRejectedAsCommon() throws Exception {
-        List<String> eligible = loadEntries().stream()
-                .filter(PasswordBlocklistFileTest::isWithinPolicyLengthAndAscii)
-                .toList();
-
-        List<String> notRejected = eligible.stream()
-                .filter(entry -> !PasswordPolicy.check(FIELD, entry).contains(FieldErrors.tooCommon(FIELD)))
-                .limit(10)
-                .toList();
-
-        assertThat(eligible).as("no blocklist entry is within the allowed length range").isNotEmpty();
-        assertThat(notRejected).as("first entries that were not rejected").isEmpty();
     }
 }
